@@ -258,6 +258,7 @@ button.stat { font: inherit; }
 .pvb { min-width: 4.4em; }
 .mini-stats { display: flex; gap: 12px; flex-wrap: wrap; font-size: .85rem; color: var(--muted); }
 .mini-stats b { color: var(--ink); }
+.mini-stats .excede b { color: var(--warn); }
 .esp.curta { grid-template-columns: 2.4em 1fr; }
 .abas button { font-size: .72rem; }
 @media (max-width: 520px) { .grade2.resp { grid-template-columns: 1fr; } }
@@ -306,9 +307,9 @@ const MAGIAS_RAW = [
 ["pasmar","Pasmar","Daze",null,"Brd0 FM0|Enc|Padrão|Curto|V,S,M|1 rodada|Von anula|Humanoide de até 4 DV perde a próxima ação."],
 ["ler-magias","Ler Magias","Read Magic",null,"Brd0 Clr0 Drd0 FM0 Pal1 Rgr1|Adv|Padrão|Pessoal|V,S,F|10 min/nível||Lê pergaminhos e grimórios."],
 ["toque-arrepiante","Toque Arrepiante","Chill Touch","0|Nec|1 ação|36 m|V,S|1 rodada||Bx,Fe,Ma|Ataque à distância: 1d8 necrótico; o alvo não recupera PV até seu próximo turno.","FM1|Nec|Padrão|Toque|V,S|Instantânea|Fort parcial|Um toque por nível: 1d6 e 1 de dano de FOR (Fort evita a FOR)."],
-["shillelagh","Shillelagh","Shillelagh","0|Tra|1 ação bônus|Toque|V,S,M|1 min||Dr|Bordão ou clava usa seu atributo de magia e causa 1d8.","Drd1|Tra|Padrão|Toque|V,S,DF|1 min/nível|Von anula (objeto)|Clava/bordão vira arma +1 com dano de duas categorias maior."],
-["produzir-chama","Produzir Chama","Produce Flame","0|Con|1 ação|Pessoal|V,S|10 min||Dr|Chama na mão ilumina; pode arremessar (ataque, 1d8 de fogo).","Drd1|Evo|Padrão|0 m|V,S|1 min/nível||Chama na mão: toque ou arremesso causa 1d6 +1/nível (máx. +5)."],
-["poupar-moribundos","Poupar os Moribundos","Spare the Dying","0|Nec|1 ação|Toque|V,S|Instantânea||Cl|Criatura viva com 0 PV fica estável.",null],
+["shillelagh","Bordão Místico","Shillelagh","0|Tra|1 ação bônus|Toque|V,S,M|1 min||Dr|Bordão ou clava usa seu atributo de magia e causa 1d8.","Drd1|Tra|Padrão|Toque|V,S,DF|1 min/nível|Von anula (objeto)|Clava/bordão vira arma +1 com dano de duas categorias maior."],
+["produzir-chama","Criar Chamas","Produce Flame","0|Con|1 ação|Pessoal|V,S|10 min||Dr|Chama na mão ilumina; pode arremessar (ataque, 1d8 de fogo).","Drd1|Evo|Padrão|0 m|V,S|1 min/nível||Chama na mão: toque ou arremesso causa 1d6 +1/nível (máx. +5)."],
+["poupar-moribundos","Estabilizar","Spare the Dying","0|Nec|1 ação|Toque|V,S|Instantânea||Cl|Criatura viva com 0 PV fica estável.",null],
 ["curar-ferimentos-minimos","Curar Ferimentos Mínimos","Cure Minor Wounds",null,"Clr0 Drd0|Con|Padrão|Toque|V,S|Instantânea|Von metade (inofensiva)|Cura 1 PV."],
 ["zombaria-viciosa","Zombaria Viciosa","Vicious Mockery","0|Enc|1 ação|18 m|V|Instantânea||Ba|Insulto mágico: SAB ou 1d4 psíquico e desvantagem no próximo ataque.",null],
 ["rajada-de-veneno","Rajada de Veneno","Poison Spray","0|Con|1 ação|3 m|V,S|Instantânea||Bx,Dr,Fe,Ma|Alvo faz CON ou sofre 1d12 de veneno.",null],
@@ -331,18 +332,18 @@ const MAGIAS_RAW = [
 ["bencao","Bênção","Bless","1|Enc|1 ação|9 m|V,S,M|1 min|C|Cl,Pa|Até 3 criaturas somam 1d4 a ataques e testes de resistência.","Clr1 Pal1|Enc|Padrão|15 m|V,S,DF|1 min/nível||Aliados ganham +1 de moral em ataques e contra medo."],
 ["perdicao","Perdição","Bane","1|Enc|1 ação|9 m|V,S,M|1 min|C|Ba,Cl|Até 3 criaturas fazem CAR ou subtraem 1d4 de ataques e resistências.","Clr1|Enc|Padrão|15 m|V,S,DF|1 min/nível|Von anula|Inimigos sofrem −1 em ataques e contra medo."],
 ["escudo-da-fe","Escudo da Fé","Shield of Faith","1|Abj|1 ação bônus|18 m|V,S,M|10 min|C|Cl,Pa|+2 na CA de uma criatura.","Clr1|Abj|Padrão|Toque|V,S,M|1 min/nível|Von anula (inofensiva)|+2 de deflexão na CA (+1 a cada 6 níveis, máx. +5)."],
-["protecao-mal","Proteção contra o Mal","Protection from Evil","1|Abj|1 ação|Toque|V,S,M|10 min|C|Bx,Cl,Ma,Pa|Aberrações, celestiais, elementais, fadas, corruptores e mortos-vivos atacam o alvo com desvantagem.","Clr1 Pal1 FM1|Abj|Padrão|Toque|V,S,M/DF|1 min/nível|Von anula (inofensiva)|+2 na CA e resistências contra o mal; bloqueia possessão."],
+["protecao-mal","Proteção contra o Bem e Mal","Protection from Evil and Good","1|Abj|1 ação|Toque|V,S,M|10 min|C|Bx,Cl,Ma,Pa|Aberrações, celestiais, elementais, fadas, corruptores e mortos-vivos atacam o alvo com desvantagem.","Clr1 Pal1 FM1|Abj|Padrão|Toque|V,S,M/DF|1 min/nível|Von anula (inofensiva)|+2 na CA e resistências contra o mal; bloqueia possessão."],
 ["recuo-acelerado","Recuo Acelerado","Expeditious Retreat","1|Tra|1 ação bônus|Pessoal|V,S|10 min|C|Bx,Fe,Ma|Pode Disparar como ação bônus.","Brd1 FM1|Tra|Padrão|Pessoal|V,S|1 min/nível||+9 m no deslocamento base."],
 ["queda-suave","Queda Suave","Feather Fall","1|Tra|1 reação|18 m|V,M|1 min||Ba,Fe,Ma|Até 5 criaturas caem devagar, sem dano de queda.","Brd1 FM1|Tra|Ação livre|Curto|V|até pousar|Von anula|Criaturas ou objetos caem devagar, sem dano."],
 ["disfarcar-se","Disfarçar-se","Disguise Self","1|Ilu|1 ação|Pessoal|V,S|1 h||Ba,Fe,Ma|Muda sua aparência e suas roupas.","Brd1 FM1|Ilu|Padrão|Pessoal|V,S|10 min/nível||Muda sua aparência (+10 em Disfarce)."],
 ["compreender-idiomas","Compreender Idiomas","Comprehend Languages","1|Adv|1 ação|Pessoal|V,S,M|1 h|R|Ba,Bx,Fe,Ma|Entende qualquer idioma falado ou escrito.","Brd1 Clr1 FM1|Adv|Padrão|Pessoal|V,S,M/DF|10 min/nível||Entende idiomas falados e escritos (não fala)."],
 ["nevoa","Névoa Obscurecente","Fog Cloud / Obscuring Mist","1|Con|1 ação|36 m|V,S|1 h|C|Dr,Fe,Ma,Pt|Esfera de névoa de 6 m de raio que bloqueia a visão.","Clr1 Drd1 FM1|Con|Padrão|6 m|V,S|1 min/nível||Névoa ao seu redor dá camuflagem."],
-["enredar","Constrição","Entangle","1|Con|1 ação|27 m|V,S|1 min|C|Dr,Pt|Plantas num quadrado de 6 m: FOR ou fica impedido.","Drd1 Rgr1|Tra|Padrão|Longo|V,S,DF|1 min/nível|Ref parcial|Plantas prendem criaturas num raio de 12 m."],
+["enredar","Constrição","Entangle","1|Con|1 ação|27 m|V,S|1 min|C|Dr|Plantas num quadrado de 6 m: FOR ou fica impedido.","Drd1 Rgr1|Tra|Padrão|Longo|V,S,DF|1 min/nível|Ref parcial|Plantas prendem criaturas num raio de 12 m."],
 ["bom-fruto","Bom Fruto","Goodberry","1|Tra|1 ação|Toque|V,S,M|Instantânea||Dr,Pt|10 frutinhas: cada uma cura 1 PV e alimenta por um dia.","Drd1|Tra|Padrão|Toque|V,S,DF|1 dia/nível||2d4 frutas; cada uma cura 1 PV e alimenta."],
 ["falar-com-animais","Falar com Animais","Speak with Animals","1|Adv|1 ação|Pessoal|V,S|10 min|R|Ba,Dr,Pt|Entende e conversa com animais.","Brd3 Drd1 Rgr1|Adv|Padrão|Pessoal|V,S|1 min/nível||Conversa com animais."],
 ["marca-do-cacador","Marca do Caçador","Hunter's Mark","1|Adv|1 ação bônus|27 m|V|1 h|C|Pt|+1d6 de dano no alvo marcado e vantagem para rastreá-lo.",null],
 ["comando","Comando","Command","1|Enc|1 ação|18 m|V|1 rodada||Cl,Pa|Ordem de uma palavra; SAB ou obedece no próximo turno.","Clr1|Enc|Padrão|Curto|V|1 rodada|Von anula|Ordem de uma palavra: aproxime, fuja, caia, pare, largue."],
-["identificar","Identificar","Identify","1|Adv|1 min|Toque|V,S,M|Instantânea|R|Ba,Ma|Revela as propriedades de um item mágico ou magia ativa.","Brd1 FM1|Adv|1 h|Toque|V,S,M|Instantânea||Revela as propriedades de um item mágico."],
+["identificar","Identificação","Identify","1|Adv|1 min|Toque|V,S,M|Instantânea|R|Ba,Ma|Revela as propriedades de um item mágico ou magia ativa.","Brd1 FM1|Adv|1 h|Toque|V,S,M|Instantânea||Revela as propriedades de um item mágico."],
 ["alarme","Alarme","Alarm","1|Abj|1 min|9 m|V,S,M|8 h|R|Ma,Pt|A área avisa (mental ou sonoro) quando alguém entra.","Rgr1 FM1|Abj|Padrão|Curto|V,S,F/DF|2 h/nível||Área de 6 m avisa quando alguém entra."],
 ["onda-trovejante","Onda Trovejante","Thunderwave","1|Evo|1 ação|Pessoal (cubo 4,5 m)|V,S|Instantânea||Ba,Dr,Fe,Ma|CON ou 2d8 de trovão e empurrado 3 m. +1d8 por nível acima.",null],
 ["raio-guiador","Raio Guiador","Guiding Bolt","1|Evo|1 ação|36 m|V,S|1 rodada||Cl|Ataque: 4d6 radiante; o próximo ataque contra o alvo tem vantagem.",null],
@@ -350,7 +351,7 @@ const MAGIAS_RAW = [
 ["salto","Salto","Jump","1|Tra|1 ação|Toque|V,S,M|1 min||Dr,Fe,Ma,Pt|Triplica a distância de salto.","Drd1 Rgr1 FM1|Tra|Padrão|Toque|V,S,M|1 min/nível||+10 em Saltar (+20 no 5º, +30 no 9º)."],
 ["servo-invisivel","Servo Invisível","Unseen Servant","1|Con|1 ação|18 m|V,S,M|1 h|R|Ba,Bx,Ma|Força invisível faz tarefas simples.","Brd1 FM1|Con|Padrão|Curto|V,S,M|1 h/nível||Força invisível obedece ordens simples."],
 ["santuario","Santuário","Sanctuary","1|Abj|1 ação bônus|9 m|V,S,M|1 min||Cl|Quem quiser atacar o alvo faz SAB ou escolhe outro alvo.","Clr1|Abj|Padrão|Toque|V,S,DF|1 rodada/nível|Von anula|Inimigos precisam de Von para atacar o alvo."],
-["disco-flutuante","Disco Flutuante","Floating Disk","1|Con|1 ação|9 m|V,S,M|1 h|R|Ma|Disco carrega até 250 kg e te segue.","FM1|Evo|Padrão|Curto|V,S,M|1 h/nível||Disco carrega 50 kg por nível."],
+["disco-flutuante","Disco Flutuante de Tenser","Tenser's Floating Disk","1|Con|1 ação|9 m|V,S,M|1 h|R|Ma|Disco carrega até 250 kg e te segue.","FM1|Evo|Padrão|Curto|V,S,M|1 h/nível||Disco carrega 50 kg por nível."],
 ["invisibilidade","Invisibilidade","Invisibility","2|Ilu|1 ação|Toque|V,S,M|1 h|C|Ba,Bx,Fe,Ma|Alvo fica invisível até atacar ou conjurar.","Brd2 FM2|Ilu|Padrão|Toque|V,S,M/DF|1 min/nível|Von anula|Alvo invisível até atacar."],
 ["imobilizar-pessoa","Imobilizar Pessoa","Hold Person","2|Enc|1 ação|18 m|V,S,M|1 min|C|Ba,Bx,Cl,Dr,Fe,Ma|Humanoide faz SAB ou fica paralisado; repete o teste a cada turno.","Brd2 Clr2 FM3|Enc|Padrão|Médio|V,S,F/DF|1 rodada/nível|Von anula|Humanoide paralisado; novo teste a cada rodada."],
 ["passo-nebuloso","Passo Nebuloso","Misty Step","2|Con|1 ação bônus|Pessoal|V|Instantânea||Bx,Fe,Ma|Teleporta até 9 m para um lugar que você vê.",null],
@@ -362,16 +363,16 @@ const MAGIAS_RAW = [
 ["arma-espiritual","Arma Espiritual","Spiritual Weapon","2|Evo|1 ação bônus|18 m|V,S|1 min||Cl|Arma flutuante ataca com ação bônus: 1d8 + mod. de energia.","Clr2|Evo|Padrão|Médio|V,S,DF|1 rodada/nível|Nenhuma|Arma de energia ataca com seu BBA: 1d8 +1 a cada 3 níveis."],
 ["silencio","Silêncio","Silence","2|Ilu|1 ação|36 m|V,S|10 min|CR|Ba,Cl,Pt|Esfera de 6 m sem som; impede magias verbais.","Brd2 Clr2|Ilu|Rodada completa|Longo|V,S|1 min/nível|Von anula|Raio de 6 m sem som."],
 ["patas-de-aranha","Patas de Aranha","Spider Climb","2|Tra|1 ação|Toque|V,S,M|1 h|C|Bx,Fe,Ma|Anda por paredes e tetos com as mãos livres.","Drd2 FM2|Tra|Padrão|Toque|V,S,M|10 min/nível||Escala paredes e tetos (6 m)."],
-["aprimorar-atributo","Aprimorar Atributo / Força do Touro","Enhance Ability / Bull's Strength","2|Tra|1 ação|Toque|V,S,M|1 h|C|Ba,Cl,Dr,Fe|Vantagem nos testes de um atributo escolhido.","Clr2 Drd2 Pal2 FM2|Tra|Padrão|Toque|V,S,M/DF|1 min/nível|Von anula (inofensiva)|+4 de aprimoramento em FOR (há versões para os outros atributos)."],
+["aprimorar-atributo","Aprimorar Habilidade / Força do Touro","Enhance Ability / Bull's Strength","2|Tra|1 ação|Toque|V,S,M|1 h|C|Ba,Cl,Dr,Fe|Vantagem nos testes de um atributo escolhido.","Clr2 Drd2 Pal2 FM2|Tra|Padrão|Toque|V,S,M/DF|1 min/nível|Von anula (inofensiva)|+4 de aprimoramento em FOR (há versões para os outros atributos)."],
 ["reflexos","Reflexos","Mirror Image","2|Ilu|1 ação|Pessoal|V,S|1 min||Bx,Fe,Ma|Três cópias ilusórias desviam ataques.","Brd2 FM2|Ilu|Padrão|Pessoal|V,S|1 min/nível||1d4 +1 a cada 3 níveis imagens (máx. 8) confundem atacantes."],
 ["nublar","Nublar","Blur","2|Ilu|1 ação|Pessoal|V|1 min|C|Fe,Ma|Ataques contra você têm desvantagem.","Brd2 FM2|Ilu|Padrão|Toque|V|1 min/nível|Von anula (inofensiva)|Camuflagem (20% de chance de errar)."],
 ["arrombar","Arrombar","Knock","2|Tra|1 ação|18 m|V|Instantânea||Ba,Fe,Ma|Abre fechadura, tranca ou porta presa (faz barulho).","FM2|Tra|Padrão|Médio|V|Instantânea||Abre portas trancadas ou presas."],
 ["pele-de-arvore","Pele de Árvore","Barkskin","2|Tra|1 ação|Toque|V,S,M|1 h|C|Dr,Pt|A CA do alvo não fica abaixo de 16.","Drd2 Rgr2|Tra|Padrão|Toque|V,S,DF|10 min/nível|Nenhuma|+2 de armadura natural (+1 a cada 3 níveis acima do 3º, máx. +5)."],
-["oracao-de-cura","Oração de Cura","Prayer of Healing","2|Evo|10 min|9 m|V|Instantânea||Cl|Até 6 criaturas curam 2d8 + mod.",null],
-["auxilio","Auxílio","Aid","2|Abj|1 ação|9 m|V,S,M|8 h||Cl,Pa|Até 3 criaturas ganham +5 PV máximos e atuais.","Clr2|Enc|Padrão|Toque|V,S,DF|1 min/nível||+1 em ataques e contra medo, e 1d8 +1/nível PV temporários."],
+["oracao-de-cura","Oração Curativa","Prayer of Healing","2|Evo|10 min|9 m|V|Instantânea||Cl|Até 6 criaturas curam 2d8 + mod.",null],
+["auxilio","Ajuda","Aid","2|Abj|1 ação|9 m|V,S,M|8 h||Cl,Pa|Até 3 criaturas ganham +5 PV máximos e atuais.","Clr2|Enc|Padrão|Toque|V,S,DF|1 min/nível||+1 em ataques e contra medo, e 1d8 +1/nível PV temporários."],
 ["zona-da-verdade","Zona da Verdade","Zone of Truth","2|Enc|1 ação|18 m|V,S|10 min||Ba,Cl,Pa|Quem falha em CAR na área não consegue mentir.","Clr2 Pal2|Enc|Padrão|Curto|V,S,DF|1 min/nível|Von anula|Criaturas na área não podem mentir."],
 ["sugestao","Sugestão","Suggestion","2|Enc|1 ação|9 m|V,M|8 h|C|Ba,Bx,Fe,Ma|Sugere uma ação razoável; SAB ou obedece.","Brd2 FM3|Enc|Padrão|Curto|V,M|1 h/nível|Von anula|Alvo segue uma sugestão razoável."],
-["flecha-acida","Flecha Ácida","Acid Arrow","2|Evo|1 ação|27 m|V,S,M|Instantânea||Ma|Ataque: 4d4 de ácido agora e 2d4 no fim do próximo turno.","FM2|Con|Padrão|Longo|V,S,M,F|1 rodada +1 a cada 3 níveis|Nenhuma|Toque à distância: 2d4 de ácido por rodada."],
+["flecha-acida","Flecha Ácida de Melf","Melf's Acid Arrow","2|Evo|1 ação|27 m|V,S,M|Instantânea||Ma|Ataque: 4d4 de ácido agora e 2d4 no fim do próximo turno.","FM2|Con|Padrão|Longo|V,S,M,F|1 rodada +1 a cada 3 níveis|Nenhuma|Toque à distância: 2d4 de ácido por rodada."],
 ["esfera-flamejante","Esfera Flamejante","Flaming Sphere","2|Con|1 ação|18 m|V,S,M|1 min|C|Dr,Ma|Esfera rola e queima: 2d6 de fogo, DES metade.","Drd2 FM2|Evo|Padrão|Médio|V,S,M/DF|1 rodada/nível|Ref anula|Bola rola 9 m por rodada: 2d6 de fogo."],
 ["localizar-objeto","Localizar Objeto","Locate Object","2|Adv|1 ação|Pessoal|V,S,M|10 min|C|Ba,Cl,Dr,Ma,Pa,Pt|Sente a direção de um objeto conhecido a até 300 m.","Brd2 Clr3 FM2|Adv|Padrão|Longo|V,S,F/DF|1 min/nível||Sente a direção de um objeto."],
 ["raio-lunar","Raio Lunar","Moonbeam","2|Evo|1 ação|36 m|V,S,M|1 min|C|Dr|Cilindro de luz: CON ou 2d10 radiante; você pode movê-lo.",null],
@@ -390,10 +391,10 @@ const MAGIAS_RAW = [
 ["animar-mortos","Animar Mortos","Animate Dead","3|Nec|1 min|3 m|V,S,M|Instantânea||Cl,Ma|Cria um esqueleto ou zumbi que obedece por 24 h.","Clr3 FM4|Nec|Padrão|Toque|V,S,M|Instantânea||Cria mortos-vivos, até 2 DV por nível (ônix)."],
 ["respirar-na-agua","Respirar na Água","Water Breathing","3|Tra|1 ação|9 m|V,S,M|24 h|R|Dr,Fe,Ma,Pt|Até 10 criaturas respiram debaixo d'água.","Clr3 Drd3 FM3|Tra|Padrão|Toque|V,S,M/DF|2 h/nível (dividido)|Von anula (inofensiva)|Criaturas respiram na água."],
 ["falar-com-mortos","Falar com os Mortos","Speak with Dead","3|Nec|1 ação|3 m|V,S,M|10 min||Ba,Cl|Um cadáver responde a 5 perguntas.","Clr3|Nec|10 min|3 m|V,S,DF|1 min/nível|Von anula|Cadáver responde 1 pergunta a cada 2 níveis."],
-["clarividencia","Clarividência","Clairvoyance","3|Adv|10 min|1,6 km|V,S,M|10 min|C|Ba,Cl,Fe,Ma|Sensor invisível vê ou ouve um lugar conhecido.","Brd3 FM3|Adv|10 min|Longo|V,S,F/DF|1 min/nível||Vê ou ouve um lugar distante."],
+["clarividencia","Clarividência","Clairvoyance","3|Adv|10 min|1,5 km|V,S,M|10 min|C|Ba,Cl,Fe,Ma|Sensor invisível vê ou ouve um lugar conhecido.","Brd3 FM3|Adv|10 min|Longo|V,S,F/DF|1 min/nível||Vê ou ouve um lugar distante."],
 ["medo","Medo","Fear","3|Ilu|1 ação|Pessoal (cone 9 m)|V,S,M|1 min|C|Ba,Bx,Fe,Ma|Cone: SAB ou amedrontado; larga o que segura e foge.","Brd3 FM4|Nec|Padrão|9 m (cone)|V,S,M|1 rodada/nível|Von parcial|Criaturas no cone fogem apavoradas."],
 ["padrao-hipnotico","Padrão Hipnótico","Hypnotic Pattern","3|Ilu|1 ação|36 m|S,M|1 min|C|Ba,Bx,Fe,Ma|Cubo de 9 m: SAB ou enfeitiçado e incapacitado.","Brd2 FM2|Ilu|Padrão|Médio|V,S,M|Conc. +2 rodadas|Von anula|Fascina 2d4 + nível DV de criaturas."],
-["invocar-relampago","Invocar Relâmpago","Call Lightning","3|Con|1 ação|36 m|V,S|10 min|C|Dr|Nuvem lança raios: 3d10 elétrico, DES metade, a cada turno.","Drd3|Evo|Rodada completa|Médio|V,S|1 min/nível|Ref metade|Um raio de 3d6 por rodada (até 1 por nível, máx. 10)."],
+["invocar-relampago","Convocar Relâmpagos","Call Lightning","3|Con|1 ação|36 m|V,S|10 min|C|Dr|Nuvem lança raios: 3d10 elétrico, DES metade, a cada turno.","Drd3|Evo|Rodada completa|Médio|V,S|1 min/nível|Ref metade|Um raio de 3d6 por rodada (até 1 por nível, máx. 10)."],
 ["luz-do-dia","Luz do Dia","Daylight","3|Evo|1 ação|18 m|V,S|1 h||Cl,Dr,Fe,Pa,Pt|Esfera de 18 m de luz plena; dissipa escuridão mágica de 3º ou menos.","Brd3 Clr3 Drd3 Pal3 FM3|Evo|Padrão|Toque|V,S|10 min/nível||Luz do dia num raio de 18 m."],
 ["circulo-magico","Círculo Mágico","Magic Circle","3|Abj|1 min|3 m|V,S,M|1 h||Bx,Cl,Ma,Pa|Cilindro que barra um tipo de criatura (celestial, fada, corruptor...).","Clr3 Pal3 FM3|Abj|Padrão|Toque|V,S,M/DF|10 min/nível||Proteção contra o Mal num raio de 3 m (ou prisão)."],
 ["muralha-de-vento","Muralha de Vento","Wind Wall","3|Evo|1 ação|36 m|V,S,M|1 min|C|Dr,Pt|Muralha de vento forte: 3d8 de concussão e desvia projéteis.","Clr3 Drd3 Rgr2 FM3|Evo|Padrão|Médio|V,S,M/DF|1 rodada/nível|Nenhuma|Desvia flechas, gases e criaturas pequenas."],
@@ -403,7 +404,7 @@ const MAGIAS_RAW = [
 ["metamorfose","Metamorfose","Polymorph","4|Tra|1 ação|18 m|V,S,M|1 h|C|Ba,Dr,Fe,Ma|Transforma uma criatura em fera de ND igual ou menor (SAB anula).","FM4|Tra|Padrão|Toque|V,S,M|1 min/nível|Fort anula|Alvo voluntário assume outra forma (até 15 DV)."],
 ["muralha-de-fogo","Muralha de Fogo","Wall of Fire","4|Evo|1 ação|36 m|V,S,M|1 min|C|Dr,Fe,Ma|A muralha queima: 5d8 de fogo ao surgir e para quem passar.","Drd5 FM4|Evo|Padrão|Médio|V,S,M/DF|Conc. +1 rodada/nível||Calor de 2d4 a até 3 m; atravessar: 2d6 +1/nível."],
 ["tempestade-de-gelo","Tempestade de Gelo","Ice Storm","4|Evo|1 ação|90 m|V,S,M|Instantânea||Dr,Fe,Ma|Cilindro de 6 m: 2d8 de concussão + 4d6 de frio, DES metade.","Drd4 FM4|Evo|Padrão|Longo|V,S,M/DF|1 rodada|Nenhuma|Granizo: 3d6 de concussão + 2d6 de frio."],
-["liberdade-de-movimento","Liberdade de Movimento","Freedom of Movement","4|Abj|1 ação|Toque|V,S,M|1 h||Ba,Cl,Dr,Pt|Terreno difícil e magia não reduzem seu deslocamento; escapa de agarrões.","Brd4 Clr4 Drd4 Rgr4|Abj|Padrão|Toque|V,S,M,DF|10 min/nível|Von anula (inofensiva)|Move-se normalmente apesar de magias que prendem."],
+["liberdade-de-movimento","Movimentação Livre","Freedom of Movement","4|Abj|1 ação|Toque|V,S,M|1 h||Ba,Cl,Dr,Pt|Terreno difícil e magia não reduzem seu deslocamento; escapa de agarrões.","Brd4 Clr4 Drd4 Rgr4|Abj|Padrão|Toque|V,S,M,DF|10 min/nível|Von anula (inofensiva)|Move-se normalmente apesar de magias que prendem."],
 ["confusao","Confusão","Confusion","4|Enc|1 ação|27 m|V,S,M|1 min|C|Ba,Dr,Fe,Ma|Esfera de 3 m: SAB ou age ao acaso (d10).","Brd3 FM4|Enc|Padrão|Médio|V,S,M/DF|1 rodada/nível|Von anula|Criaturas num raio de 4,5 m agem ao acaso."],
 ["pele-de-pedra","Pele de Pedra","Stoneskin","4|Abj|1 ação|Toque|V,S,M|1 h|C|Dr,Fe,Ma,Pt|Resistência a dano de concussão, corte e perfuração não mágico.","Drd5 FM4|Abj|Padrão|Toque|V,S,M|10 min/nível|Von anula (inofensiva)|RD 10/adamante (absorve até 10/nível, máx. 150)."],
 ["adivinhacao","Adivinhação","Divination","4|Adv|1 ação|Pessoal|V,S,M|Instantânea|R|Cl|Uma pergunta sobre algo que acontecerá nos próximos 7 dias.","Clr4|Adv|10 min|Pessoal|V,S,M|Instantânea||Conselho útil sobre uma ação planejada."],
@@ -422,12 +423,12 @@ const MAGIAS_RAW = [
 ["restauracao-maior","Restauração Maior","Greater Restoration","5|Abj|1 ação|Toque|V,S,M|Instantânea||Ba,Cl,Dr|Remove exaustão, encantamento, petrificação, maldição ou redução.","Clr7|Con|10 min|Toque|V,S,XP|Instantânea|Von anula (inofensiva)|Remove dano e dreno de atributo, níveis negativos e efeitos mentais."],
 ["teletransporte","Teletransporte","Teleport","7|Con|1 ação|3 m|V|Instantânea||Ba,Fe,Ma|Leva você e até 8 criaturas a um destino conhecido.","FM5|Con|Padrão|Pessoal e toque|V|Instantânea|Nenhuma|Até 160 km por nível, com chance de erro."],
 ["desintegrar","Desintegrar","Disintegrate","6|Tra|1 ação|18 m|V,S,M|Instantânea||Fe,Ma|DES ou 10d6+40 de energia; a 0 PV vira pó.","FM6|Tra|Padrão|Médio|V,S,M/DF|Instantânea|Fort parcial|Raio: 2d6 por nível (máx. 40d6); 5d6 se passar."],
-["curar","Curar","Heal","6|Evo|1 ação|18 m|V,S|Instantânea||Cl,Dr|Cura 70 PV e remove cegueira, surdez e doenças.","Clr6 Drd7|Con|Padrão|Toque|V,S|Instantânea|Von anula (inofensiva)|Cura 10 PV por nível (máx. 150) e várias condições."],
+["curar","Cura Completa","Heal","6|Evo|1 ação|18 m|V,S|Instantânea||Cl,Dr|Cura 70 PV e remove cegueira, surdez e doenças.","Clr6 Drd7|Con|Padrão|Toque|V,S|Instantânea|Von anula (inofensiva)|Cura 10 PV por nível (máx. 150) e várias condições."],
 ["corrente-de-relampagos","Corrente de Relâmpagos","Chain Lightning","6|Evo|1 ação|45 m|V,S,M|Instantânea||Fe,Ma|O raio salta para até 4 alvos: 10d8 elétrico, DES metade.","FM6|Evo|Padrão|Longo|V,S,F|Instantânea|Ref metade|1d6/nível (máx. 20d6) no alvo; metade em um alvo extra por nível."],
 ["globo-de-invulnerabilidade","Globo de Invulnerabilidade","Globe of Invulnerability","6|Abj|1 ação|Pessoal (3 m)|V,S,M|1 min|C|Fe,Ma|Magias de 5º nível ou menor não entram na esfera.","FM6|Abj|Padrão|3 m|V,S,M|1 rodada/nível||Barra magias de 4º nível ou menor."],
 ["visao-da-verdade","Visão da Verdade","True Seeing","6|Adv|1 ação|Toque|V,S,M|1 h||Ba,Bx,Cl,Fe,Ma|Visão verdadeira a 36 m.","Clr5 Drd7 FM6|Adv|Padrão|Toque|V,S,M|1 min/nível|Von anula (inofensiva)|Vê através de ilusões e transformações."],
-["banquete-dos-herois","Banquete dos Heróis","Heroes' Feast","6|Con|10 min|9 m|V,S,M|Instantânea||Cl,Dr|Banquete: cura, imunidade a medo e veneno, +2d10 PV máx. por 24 h.","Brd6 Clr6|Con|10 min|Curto|V,S,DF|1 h +12 h|Nenhuma|Banquete: cura, +1 em ataques, imunidade a medo e veneno."],
-["prejudicar","Prejudicar","Harm","6|Nec|1 ação|18 m|V,S|Instantânea||Cl|CON ou 14d6 necrótico e PV máximo reduzido.","Clr6|Nec|Padrão|Toque|V,S|Instantânea|Von metade|10 de dano por nível (máx. 150)."],
+["banquete-dos-herois","Banquete de Heróis","Heroes' Feast","6|Con|10 min|9 m|V,S,M|Instantânea||Cl,Dr|Banquete: cura, imunidade a medo e veneno, +2d10 PV máx. por 24 h.","Brd6 Clr6|Con|10 min|Curto|V,S,DF|1 h +12 h|Nenhuma|Banquete: cura, +1 em ataques, imunidade a medo e veneno."],
+["prejudicar","Doença Plena","Harm","6|Nec|1 ação|18 m|V,S|Instantânea||Cl|CON ou 14d6 necrótico e PV máximo reduzido.","Clr6|Nec|Padrão|Toque|V,S|Instantânea|Von metade|10 de dano por nível (máx. 150)."],
 ["dedo-da-morte","Dedo da Morte","Finger of Death","7|Nec|1 ação|18 m|V,S|Instantânea||Bx,Fe,Ma|CON ou 7d8+30 necrótico; quem morre vira zumbi.","Drd8 FM7|Nec|Padrão|Curto|V,S|Instantânea|Fort parcial|Mata o alvo; se passar, 3d6 +1/nível."],
 ["ressurreicao","Ressurreição","Resurrection","7|Nec|1 h|Toque|V,S,M|Instantânea||Ba,Cl|Revive quem morreu há até 100 anos.","Clr7|Con|10 min|Toque|V,S,M,DF|Instantânea||Revive morto há até 10 anos/nível."],
 ["viagem-planar","Viagem Planar","Plane Shift","7|Con|1 ação|Toque|V,S,M|Instantânea||Bx,Cl,Dr,Fe,Ma|Leva até 8 criaturas para outro plano.","Clr5 FM7|Con|Padrão|Toque|V,S,F|Instantânea|Von anula|Leva até 8 criaturas para outro plano."],
@@ -437,11 +438,232 @@ const MAGIAS_RAW = [
 ["labirinto","Labirinto","Maze","8|Con|1 ação|18 m|V,S|10 min|C|Ma|Prende o alvo num semiplano labiríntico.","FM8|Con|Padrão|Curto|V,S|Ver texto|Nenhuma|Alvo preso num labirinto extradimensional."],
 ["explosao-solar","Explosão Solar","Sunburst","8|Evo|1 ação|45 m|V,S,M|Instantânea||Dr,Fe,Ma|Esfera de 18 m: 12d6 radiante e cegueira, CON metade.","Drd8 FM8|Evo|Padrão|Longo|V,S,M/DF|Instantânea|Ref parcial|Cega e causa 6d6 (1d6/nível a mortos-vivos)."],
 ["desejo","Desejo","Wish","9|Con|1 ação|Pessoal|V|Instantânea||Fe,Ma|Copia qualquer magia de 8º ou menos, ou altera a realidade (com riscos).","FM9|Uni|Padrão|Ver texto|V,XP|Ver texto|Ver texto|Altera a realidade; custa 5.000 XP."],
-["chuva-de-meteoros","Chuva de Meteoros","Meteor Swarm","9|Evo|1 ação|1,6 km|V,S|Instantânea||Fe,Ma|Quatro explosões: 20d6 de fogo + 20d6 de concussão, DES metade.","FM9|Evo|Padrão|Longo|V,S|Instantânea|Ref metade|Quatro esferas: 2d6 de impacto + 6d6 de fogo cada."],
+["chuva-de-meteoros","Chuva de Meteoros","Meteor Swarm","9|Evo|1 ação|1,5 km|V,S|Instantânea||Fe,Ma|Quatro explosões: 20d6 de fogo + 20d6 de concussão, DES metade.","FM9|Evo|Padrão|Longo|V,S|Instantânea|Ref metade|Quatro esferas: 2d6 de impacto + 6d6 de fogo cada."],
 ["palavra-de-poder-matar","Palavra de Poder Matar","Power Word Kill","9|Enc|1 ação|18 m|V|Instantânea||Ba,Bx,Fe,Ma|Mata uma criatura com 100 PV ou menos.","FM9|Enc|Padrão|Curto|V|Instantânea|Nenhuma|Mata uma criatura com 100 PV ou menos."],
 ["parar-o-tempo","Parar o Tempo","Time Stop","9|Tra|1 ação|Pessoal|V|Instantânea||Fe,Ma|Você ganha 1d4+1 turnos seguidos.","FM9|Tra|Padrão|Pessoal|V|1d4+1 rodadas||Você age 1d4+1 rodadas com o tempo parado."],
 ["ressurreicao-verdadeira","Ressurreição Verdadeira","True Resurrection","9|Nec|1 h|Toque|V,S,M|Instantânea||Cl,Dr|Revive quem morreu há até 200 anos, mesmo sem corpo.","Clr9|Con|10 min|Toque|V,S,M,DF|Instantânea||Revive mesmo sem corpo, sem perder nível."],
 ["portal","Portal","Gate","9|Con|1 ação|18 m|V,S,M|1 min|C|Cl,Fe,Ma|Abre um portal para outro plano; pode trazer uma criatura pelo nome.","Clr9 FM9|Con|Padrão|Médio|V,S,XP|Conc., até 1 rodada/nível||Portal planar ou invocação."]
+];
+
+// Magias do Livro do Jogador 5e que não estavam no banco principal (gerado por verificacao/gerar_phb.py).
+// Dados de regra conferidos no livro; resumos próprios. 6º campo "so5e" = versão 3.5 ainda não cadastrada.
+const MAGIAS_PHB_RAW = [
+["amizade", "Amizade", "Friends", "0|Enc|1 ação|Pessoal|S,M|Até 1 min|C|Ba,Bx,Fe,Ma|Vantagem em testes de Carisma contra uma criatura; depois ela percebe e fica hostil.", null, "so5e"],
+["ataque-certeiro", "Ataque Certeiro", "True Strike", "0|Adv|1 ação|9 m|S|Até 1 rodada|C|Ba,Bx,Fe,Ma|Concentra-se no alvo: vantagem no seu primeiro ataque contra ele no próximo turno.", null, "so5e"],
+["chicote-de-espinhos", "Chicote de Espinhos", "Thorn Whip", "0|Tra|1 ação|9 m|V,S,M|Instantânea||Dr|Ataque corpo a corpo a 9 m: 1d6 perfurante e puxa o alvo 3 m. Sobe com o nível.", null, "so5e"],
+["druidismo", "Druidismo", "Druidcraft", "0|Tra|1 ação|9 m|V,S|Instantânea||Dr|Pequenos efeitos da natureza: prever o tempo, fazer flor brotar, acender ou apagar chama pequena.", null, "so5e"],
+["globos-de-luz", "Globos de Luz", "Dancing Lights", "0|Evo|1 ação|36 m|V,S,M|Até 1 min|C|Ba,Fe,Ma|Até quatro luzes flutuantes (ou uma forma brilhante) que você move 18 m por turno.", null, "so5e"],
+["protecao-contra-laminas", "Proteção contra Lâminas", "Blade Ward", "0|Abj|1 ação|Pessoal|V,S|1 rodada||Ba,Bx,Fe,Ma|Até seu próximo turno, resistência a dano de concussão, corte e perfuração de armas.", null, "so5e"],
+["amizade-animal", "Amizade Animal", "Animal Friendship", "1|Enc|1 ação|9 m|V,S,M|24 h||Ba,Dr,Pt|Fera com INT 3 ou menos faz SAB ou fica enfeitiçada por 24 h.", null, "so5e"],
+["armadura-de-agathys", "Armadura de Agathys", "Armor of Agathys", "1|Abj|1 ação|Pessoal|V,S,M|1 h||Bx|5 PV temporários; quem te acertar corpo a corpo sofre 5 de frio. +5 por nível acima.", null, "so5e"],
+["auxilio-divino", "Auxílio Divino", "Divine Favor", "1|Evo|1 ação bônus|Pessoal|V,S|Até 1 min|C|Pa|Seus ataques com arma causam +1d4 radiante.", null, "so5e"],
+["bracos-de-hadar", "Braços de Hadar", "Arms of Hadar", "1|Con|1 ação|Pessoal (3 m de raio)|V,S|Instantânea||Bx|Tentáculos ao seu redor (3 m): FOR ou 2d6 necrótico e sem reações.", null, "so5e"],
+["bruxaria", "Bruxaria", "Hex", "1|Enc|1 ação bônus|18 m|V,S,M|Até 1 h|C|Bx|Amaldiçoa o alvo: +1d6 necrótico nos seus acertos e desvantagem num atributo escolhido.", null, "so5e"],
+["convocar-familiar", "Convocar Familiar", "Find Familiar", "1|Con|1 hora|3 m|V,S,M|Instantânea|R|Ma|Ganha um familiar espírito em forma animal; vê pelos olhos dele e pode conjurar toques por ele.", null, "so5e"],
+["destruicao-colerica", "Destruição Colérica", "Wrathful Smite", "1|Evo|1 ação bônus|Pessoal|V|Até 1 min|C|Pa|Próximo acerto corpo a corpo: +1d6 psíquico e SAB ou amedrontado.", null, "so5e"],
+["destruicao-lancinante", "Destruição Lancinante", "Searing Smite", "1|Evo|1 ação bônus|Pessoal|V|Até 1 min|C|Pa|Próximo acerto: +1d6 de fogo e o alvo pega fogo (1d6 por turno até apagar).", null, "so5e"],
+["destruicao-trovejante", "Destruição Trovejante", "Thunderous Smite", "1|Evo|1 ação bônus|Pessoal|V|Até 1 min|C|Pa|Próximo acerto: +2d6 de trovão, FOR ou empurrado 3 m e caído.", null, "so5e"],
+["detectar-veneno-e-doenca", "Detectar Veneno e Doença", "Detect Poison and Disease", "1|Adv|1 ação|Pessoal|V,S,M|Até 10 min|CR|Cl,Dr,Pa,Pt|Sente venenos, criaturas venenosas e doenças a até 9 m.", null, "so5e"],
+["detectar-o-bem-e-mal", "Detectar o Bem e Mal", "Detect Evil and Good", "1|Adv|1 ação|Pessoal|V,S|Até 10 min|C|Cl,Pa|Sente aberrações, celestiais, elementais, fadas, corruptores e mortos-vivos a até 9 m.", null, "so5e"],
+["duelo-compelido", "Duelo Compelido", "Compelled Duel", "1|Enc|1 ação bônus|9 m|V|Até 1 min|C|Pa|SAB ou o alvo tem desvantagem para atacar outros e não consegue se afastar de você.", null, "so5e"],
+["escrita-ilusoria", "Escrita Ilusória", "Illusory Script", "1|Ilu|1 minuto|Toque|S,M|10 dias|R|Ba,Bx,Ma|Mensagem que só os escolhidos leem; os outros veem texto falso ou rabiscos.", null, "so5e"],
+["falar-com-plantas", "Falar com Plantas", "Speak with Plants", "1|Adv|1 ação|Pessoal (9 m de raio)|V,S|10 min|R|Ba,Dr|Plantas respondem a perguntas e terreno difícil vegetal pode ser liberado.", null, "so5e"],
+["fogo-das-fadas", "Fogo das Fadas", "Faerie Fire", "1|Evo|1 ação|18 m|V|Até 1 min|C|Ba,Dr|Cubo de 6 m: DES ou brilha; ataques contra quem brilha têm vantagem e invisibilidade some.", null, "so5e"],
+["golpe-constritor", "Golpe Constritor", "Ensnaring Strike", "1|Con|1 ação bônus|Pessoal|V|Até 1 min|C|Pt|Próximo acerto: FOR ou contido por vinhas, sofrendo 1d6 perfurante por turno.", null, "so5e"],
+["heroismo", "Heroísmo", "Heroism", "1|Enc|1 ação|Toque|V,S|Até 1 min|C|Ba,Pa|Alvo fica imune a amedrontado e ganha PV temporários iguais ao seu mod. a cada turno.", null, "so5e"],
+["imagem-silenciosa", "Imagem Silenciosa", "Silent Image", "1|Ilu|1 ação|18 m|V,S,M|Até 10 min|C|Ba,Fe,Ma|Imagem visual de até um cubo de 4,5 m que você pode mover. Investigação revela.", null, "so5e"],
+["leque-cromatico", "Leque Cromático", "Color Spray", "1|Ilu|1 ação|Pessoal (cone de 4,5 m)|V,S,M|1 rodada||Fe,Ma|Cone de 4,5 m: 6d10 PV de criaturas ficam cegas, das de menos PV para as de mais.", null, "so5e"],
+["orbe-cromatica", "Orbe Cromática", "Chromatic Orb", "1|Evo|1 ação|27 m|V,S,M|Instantânea||Fe,Ma|Ataque à distância: 3d8 do tipo escolhido (ácido, frio, fogo, elétrico, veneno, trovão).", null, "so5e"],
+["passos-longos", "Passos Longos", "Longstrider", "1|Tra|1 ação|Toque|V,S,M|1 h||Ba,Dr,Ma,Pt|+3 m de deslocamento por 1 hora.", null, "so5e"],
+["purificar-alimentos", "Purificar Alimentos", "Purify Food and Drink", "1|Tra|1 ação|3 m|V,S|Instantânea|R|Cl,Dr,Pa|Remove veneno e doença de comida e bebida numa esfera de 1,5 m.", null, "so5e"],
+["raio-adoecente", "Raio Adoecente", "Ray of Sickness", "1|Nec|1 ação|18 m|V,S|Instantânea||Fe,Ma|Ataque à distância: 2d8 de veneno e CON ou envenenado.", null, "so5e"],
+["raio-de-bruxa", "Raio de Bruxa", "Witch Bolt", "1|Evo|1 ação|9 m|V,S,M|Até 1 min|C|Bx,Fe,Ma|Ataque: 1d12 elétrico; nos turnos seguintes, ação para causar 1d12 de novo.", null, "so5e"],
+["repreensao-infernal", "Repreensão Infernal", "Hellish Rebuke", "1|Evo|1 reação|18 m|V,S|Instantânea||Bx|Reação a quem te feriu: DES ou 2d10 de fogo (metade se passar).", null, "so5e"],
+["riso-histerico-de-tasha", "Riso Histérico de Tasha", "Tasha's Hideous Laughter", "1|Enc|1 ação|9 m|V,S,M|Até 1 min|C|Ba,Ma|SAB ou cai no chão rindo, incapacitado; repete o teste ao sofrer dano.", null, "so5e"],
+["saraivada-de-espinhos", "Saraivada de Espinhos", "Hail of Thorns", "1|Con|1 ação bônus|Pessoal|V|Até 1 min|C|Pt|Próximo ataque à distância explode em espinhos: 1d10 perfurante em volta, DES metade.", null, "so5e"],
+["sussurros-dissonantes", "Sussurros Dissonantes", "Dissonant Whispers", "1|Enc|1 ação|18 m|V|Instantânea||Ba|SAB ou 3d6 psíquico e o alvo usa a reação para fugir de você.", null, "so5e"],
+["vitalidade-falsa", "Vitalidade Falsa", "False Life", "1|Nec|1 ação|Pessoal|V,S,M|1 h||Bx,Ma|Ganha 1d4+4 PV temporários. +5 por nível acima.", null, "so5e"],
+["area-escorregadia", "Área Escorregadia", "Grease", "1|Con|1 ação|18 m|V,S,M|1 min||Ma|Quadrado de 3 m de graxa: terreno difícil, DES ou cai.", null, "so5e"],
+["acalmar-emocoes", "Acalmar Emoções", "Calm Emotions", "2|Enc|1 ação|18 m|V,S|Até 1 min|C|Ba,Cl|Esfera de 6 m: CAR ou suprime medo e encantamento, ou deixa de ser hostil.", null, "so5e"],
+["alterar-se", "Alterar-se", "Alter Self", "2|Tra|1 ação|Pessoal|V,S|Até 1 h|C|Fe,Ma|Muda a aparência, ganha armas naturais ou adapta-se à água.", null, "so5e"],
+["arma-magica", "Arma Mágica", "Magic Weapon", "2|Tra|1 ação bônus|Toque|V,S|Até 1 h|C|Ma,Pa|Arma vira mágica com +1 em ataque e dano (+2 no 4º, +3 no 6º).", null, "so5e"],
+["augurio", "Augúrio", "Augury", "2|Adv|1 minuto|Pessoal|V,S,M|Instantânea|R|Cl|Prevê se uma ação nos próximos 30 min trará bem, mal, os dois ou nada.", null, "so5e"],
+["aumentar-reduzir", "Aumentar/Reduzir", "Enlarge/Reduce", "2|Tra|1 ação|9 m|V,S,M|Até 1 min|C|Fe,Ma|Dobra ou reduz o tamanho: +1d4 ou −1d4 de dano e vantagem ou desvantagem em FOR.", null, "so5e"],
+["aura-magica-de-nystul", "Aura Mágica de Nystul", "Nystul's Magic Aura", "2|Ilu|1 ação|Toque|V,S,M|24 h||Ma|Disfarça a aura mágica de um objeto ou criatura contra adivinhações.", null, "so5e"],
+["boca-encantada", "Boca Encantada", "Magic Mouth", "2|Ilu|1 minuto|9 m|V,S,M|Até ser dissipada|R|Ba,Ma|Objeto fala uma mensagem quando uma condição definida acontece.", null, "so5e"],
+["cativar", "Cativar", "Enthrall", "2|Enc|1 ação|18 m|V,S|1 min||Ba,Bx|SAB ou o alvo tem desvantagem em Percepção para notar outros enquanto você fala.", null, "so5e"],
+["cegueira-surdez", "Cegueira/Surdez", "Blindness/Deafness", "2|Nec|1 ação|9 m|V|1 min||Ba,Cl,Fe,Ma|CON ou o alvo fica cego ou surdo por 1 minuto; repete o teste a cada turno.", null, "so5e"],
+["chama-continua", "Chama Continua", "Continual Flame", "2|Evo|1 ação|Toque|V,S,M|Até ser dissipada||Cl,Ma|Chama que não queima nem se apaga, como uma tocha permanente.", null, "so5e"],
+["convocar-montaria", "Convocar Montaria", "Find Steed", "2|Con|10 minutos|9 m|V,S|Instantânea||Pa|Convoca um espírito em forma de montaria leal e inteligente.", null, "so5e"],
+["cordao-de-flechas", "Cordão de Flechas", "Cordon of Arrows", "2|Tra|1 ação|1,5 m|V,S,M|8 h||Pt|Até 4 munições guardam uma área e atacam quem entrar (1d6 perfurante).", null, "so5e"],
+["coroa-da-loucura", "Coroa da Loucura", "Crown of Madness", "2|Enc|1 ação|36 m|V,S|Até 1 min|C|Ba,Bx,Ma|Humanoide faz SAB ou ataca quem você escolher antes de se mover.", null, "so5e"],
+["crescer-espinhos", "Crescer Espinhos", "Spike Growth", "2|Tra|1 ação|45 m|V,S,M|Até 10 min|C|Pt|Área de 6 m de raio: terreno difícil e 2d4 perfurante a cada 1,5 m andado.", null, "so5e"],
+["detectar-pensamentos", "Detectar Pensamentos", "Detect Thoughts", "2|Adv|1 ação|Pessoal|V,S,M|Até 1 min|C|Ba,Fe,Ma|Lê pensamentos superficiais; pode sondar mais fundo (SAB resiste).", null, "so5e"],
+["encontrar-armadilhas", "Encontrar Armadilhas", "Find Traps", "2|Adv|1 ação|36 m|V,S|Instantânea||Cl,Dr,Pt|Sente a presença de armadilhas à vista, sem saber onde estão.", null, "so5e"],
+["esquentar-metal", "Esquentar Metal", "Heat Metal", "2|Tra|1 ação|18 m|V,S,M|Até 1 min|C|Ba,Dr|Objeto de metal fica em brasa: 2d8 de fogo e desvantagem se segurar.", null, "so5e"],
+["forca-fantasmagorica", "Força Fantasmagórica", "Phantasmal Force", "2|Ilu|1 ação|18 m|V,S,M|Até 1 min|C|Ba,Fe,Ma|INT ou o alvo vê uma ilusão real para ele, que causa 1d6 psíquico por turno.", null, "so5e"],
+["levitacao", "Levitação", "Levitate", "2|Tra|1 ação|18 m|V,S,M|Até 10 min|C|Fe,Ma|Criatura ou objeto flutua até 6 m e sobe ou desce sob seu comando.", null, "so5e"],
+["localizar-animais-ou-plantas", "Localizar Animais ou Plantas", "Locate Animals or Plants", "2|Adv|1 ação|Pessoal|V,S,M|Instantânea|R|Ba,Dr,Pt|Descobre a direção e a distância do animal ou planta mais próximo do tipo dito.", null, "so5e"],
+["lufada-de-vento", "Lufada de Vento", "Gust of Wind", "2|Evo|1 ação|Pessoal (linha de 18 m)|V,S,M|Até 1 min|C|Dr,Fe,Ma|Linha de vento de 18 m: FOR ou empurrado 4,5 m; dispersa gases.", null, "so5e"],
+["lamina-flamejante", "Lâmina Flamejante", "Flame Blade", "2|Evo|1 ação bônus|Pessoal|V,S,M|Até 10 min|C|Dr|Espada de fogo na mão: ataque mágico corpo a corpo, 3d6 de fogo.", null, "so5e"],
+["marca-da-punicao", "Marca da Punição", "Branding Smite", "2|Evo|1 ação bônus|Pessoal|V|Até 1 min|C|Pa|Próximo acerto: +2d6 radiante e o alvo brilha, sem poder ficar invisível.", null, "so5e"],
+["mensageiro-animal", "Mensageiro Animal", "Animal Messenger", "2|Enc|1 ação|9 m|V,S,M|24 h|R|Ba,Dr,Pt|Animal Miúdo leva uma mensagem curta a um local e destinatário descritos.", null, "so5e"],
+["nuvem-de-adagas", "Nuvem de Adagas", "Cloud of Daggers", "2|Con|1 ação|18 m|V,S,M|Até 1 min|C|Ba,Bx,Fe,Ma|Cubo de 1,5 m de adagas giratórias: 4d4 cortante a quem entrar ou começar ali.", null, "so5e"],
+["passos-sem-pegadas", "Passos sem Pegadas", "Pass without Trace", "2|Abj|1 ação|Pessoal|V,S,M|Até 1 h|C|Dr,Pt|Você e aliados a 9 m ganham +10 em Furtividade e não deixam rastros.", null, "so5e"],
+["protecao-contra-veneno", "Proteção contra Veneno", "Protection from Poison", "2|Abj|1 ação|Toque|V,S|1 h||Cl,Dr,Pa,Pt|Neutraliza um veneno; vantagem contra veneno e resistência a dano de veneno.", null, "so5e"],
+["raio-do-enfraquecimento", "Raio do Enfraquecimento", "Ray of Enfeeblement", "2|Nec|1 ação|18 m|V,S|Até 1 min|C|Bx,Ma|Ataque: ataques com arma de FOR do alvo causam metade do dano.", null, "so5e"],
+["repouso-tranquilo", "Repouso Tranquilo", "Gentle Repose", "2|Nec|1 ação|Toque|V,S,M|10 dias|R|Cl,Ma|Cadáver não apodrece nem vira morto-vivo por 10 dias.", null, "so5e"],
+["sentido-bestial", "Sentido Bestial", "Beast Sense", "2|Adv|1 ação|Toque|S|Até 1 h|CR|Dr,Pt|Vê e ouve pelos sentidos de uma fera voluntária.", null, "so5e"],
+["tranca-arcana", "Tranca Arcana", "Arcane Lock", "2|Abj|1 ação|Toque|V,S,M|Até ser dissipada||Ma|Tranca mágica numa porta ou baú; só você e os escolhidos abrem.", null, "so5e"],
+["truque-de-corda", "Truque de Corda", "Rope Trick", "2|Tra|1 ação|Toque|V,S,M|1 h||Ma|Corda leva a um espaço extradimensional para até 8 criaturas por 1 hora.", null, "so5e"],
+["visao-no-escuro", "Visão no Escuro", "Darkvision", "2|Tra|1 ação|Toque|V,S,M|8 h||Dr,Fe,Ma,Pt|Alvo enxerga no escuro a até 18 m por 8 horas.", null, "so5e"],
+["vinculo-protetor", "Vínculo Protetor", "Warding Bond", "2|Abj|1 ação|Toque|V,S,M|1 h||Cl|Alvo ganha +1 CA e resistências; você sofre o mesmo dano que ele.", null, "so5e"],
+["ampliar-plantas", "Ampliar Plantas", "Plant Growth", "3|Tra|1 ação ou 8 horas|45 m|V,S|Instantânea||Ba,Dr,Pt|Plantas viram matagal (terreno muito difícil) ou ficam férteis por um ano.", null, "so5e"],
+["andar-na-agua", "Andar na Água", "Water Walk", "3|Tra|1 ação|9 m|V,S,M|1 h|R|Cl,Dr,Fe,Pt|Até 10 criaturas andam sobre água e líquidos como se fosse chão.", null, "so5e"],
+["arma-elemental", "Arma Elemental", "Elemental Weapon", "3|Tra|1 ação|Toque|V,S|Até 1 h|C|Pa|Arma vira +1 e causa +1d4 do tipo elemental escolhido.", null, "so5e"],
+["aura-de-vitalidade", "Aura de Vitalidade", "Aura of Vitality", "3|Evo|1 ação|Pessoal (9 m de raio)|V|Até 1 min|C|Pa|Aura de 9 m: com ação bônus, cura 2d6 em uma criatura.", null, "so5e"],
+["conjurar-animais", "Conjurar Animais", "Conjure Animals", "3|Con|1 ação|18 m|V,S|Até 1 h|C|Dr,Pt|Invoca espíritos feéricos em forma de feras (ex.: uma de ND 2 ou oito de ND 1/4).", null, "so5e"],
+["conjurar-rajada", "Conjurar Rajada", "Conjure Barrage", "3|Con|1 ação|Pessoal (cone de 18 m)|V,S,M|Instantânea||Pt|Arremessa uma arma e ela vira cone de 18 m: DES ou dano da arma +3d8.", null, "so5e"],
+["criar-alimentos", "Criar Alimentos", "Create Food and Water", "3|Con|1 ação|9 m|V,S|Instantânea||Cl,Pa|Cria comida e água para 15 humanoides ou 5 montarias por um dia.", null, "so5e"],
+["destruicao-cegante", "Destruição Cegante", "Blinding Smite", "3|Evo|1 ação bônus|Pessoal|V|Até 1 min|C|Pa|Próximo acerto: +3d8 radiante e CON ou cego.", null, "so5e"],
+["dificultar-deteccao", "Dificultar Detecção", "Nondetection", "3|Abj|1 ação|Toque|V,S,M|8 h||Ba,Ma,Pt|Alvo fica oculto de magias de adivinhação e sensores por 8 horas.", null, "so5e"],
+["enviar-mensagem", "Enviar Mensagem", "Sending", "3|Evo|1 ação|Ilimitado|V,S,M|1 rodada||Ba,Cl,Ma|Mensagem de 25 palavras a uma criatura conhecida, que pode responder.", null, "so5e"],
+["flecha-relampejante", "Flecha Relampejante", "Lightning Arrow", "3|Tra|1 ação bônus|Pessoal|V,S|Até 1 min|C|Pt|Próximo ataque à distância vira raio: 4d8 elétrico e 2d8 em volta (DES metade).", null, "so5e"],
+["fome-de-hadar", "Fome de Hadar", "Hunger of Hadar", "3|Con|1 ação|45 m|V,S,M|Até 1 min|C|Bx|Esfera de 6 m de escuridão gélida: cegueira, 2d6 de frio e 2d6 ácido por turno.", null, "so5e"],
+["forjar-morte", "Forjar Morte", "Feign Death", "3|Nec|1 ação|Toque|V,S,M|1 h|R|Ba,Cl,Dr,Ma|Criatura voluntária parece morta e ganha resistência a quase todo dano.", null, "so5e"],
+["forma-gasosa", "Forma Gasosa", "Gaseous Form", "3|Tra|1 ação|Toque|V,S,M|Até 1 h|C|Bx,Fe,Ma|Vira névoa: voo de 3 m, passa por frestas, resistência a dano não mágico.", null, "so5e"],
+["glifo-de-vigilancia", "Glifo de Vigilância", "Glyph of Warding", "3|Abj|1 hora|Toque|V,S,M|Até ser dissipada ou ativada||Ba,Cl,Ma|Glifo escondido explode (5d8) ou guarda uma magia quando ativado.", null, "so5e"],
+["idiomas", "Idiomas", "Tongues", "3|Adv|1 ação|Toque|V,M|1 h||Ba,Bx,Cl,Fe,Ma|Alvo entende e fala qualquer idioma por 1 hora.", null, "so5e"],
+["imagem-maior", "Imagem Maior", "Major Image", "3|Ilu|1 ação|36 m|V,S,M|Até 10 min|C|Ba,Bx,Fe,Ma|Ilusão de até cubo de 6 m com som, cheiro e temperatura.", null, "so5e"],
+["manto-do-cruzado", "Manto do Cruzado", "Crusader's Mantle", "3|Evo|1 ação|Pessoal|V|Até 1 min|C|Pa|Aliados a 9 m causam +1d4 radiante com ataques de arma.", null, "so5e"],
+["mesclar-se-as-rochas", "Mesclar-se às Rochas", "Meld into Stone", "3|Tra|1 ação|Toque|V,S|8 h|R|Cl,Dr|Entra numa pedra grande e fica escondido dentro dela.", null, "so5e"],
+["montaria-fantasmagorica", "Montaria Fantasmagórica", "Phantom Steed", "3|Ilu|1 minuto|9 m|V,S|1 h|R|Ma|Cavalo quase real que anda 30 m por turno, por 1 hora.", null, "so5e"],
+["nevasca", "Nevasca", "Sleet Storm", "3|Con|1 ação|45 m|V,S,M|Até 1 min|C|Dr,Fe,Ma|Cilindro de 12 m de granizo: terreno difícil, DES ou cai, quebra concentração.", null, "so5e"],
+["nevoa-fetida", "Névoa Fétida", "Stinking Cloud", "3|Con|1 ação|27 m|V,S,M|Até 1 min|C|Ba,Fe,Ma|Esfera de 6 m de gás: CON ou perde a ação, nauseado.", null, "so5e"],
+["palavra-curativa-em-massa", "Palavra Curativa em Massa", "Mass Healing Word", "3|Evo|1 ação bônus|18 m|V|Instantânea||Ba,Cl|Ação bônus: até 6 criaturas curam 1d4 + mod.", null, "so5e"],
+["pequena-cabana-de-leomund", "Pequena Cabana de Leomund", "Leomund's Tiny Hut", "3|Evo|1 minuto|Pessoal (hemisfério de 3 m de raio)|V,S,M|8 h|R|Ba,Ma|Domo de 3 m que protege até 9 criaturas por 8 horas.", null, "so5e"],
+["piscar", "Piscar", "Blink", "3|Tra|1 ação|Pessoal|V,S|1 min||Fe,Ma|Ao fim de cada turno, 50% de chance de sumir para o Plano Etéreo até o próximo.", null, "so5e"],
+["protecao-contra-energia", "Proteção contra Energia", "Protection from Energy", "3|Abj|1 ação|Toque|V,S|Até 1 h|C|Cl,Dr,Fe,Ma,Pt|Resistência a um tipo: ácido, frio, fogo, elétrico ou trovão.", null, "so5e"],
+["sinal-de-esperanca", "Sinal de Esperança", "Beacon of Hope", "3|Abj|1 ação|9 m|V,S|Até 1 min|C|Cl|Aliados têm vantagem em SAB e contra a morte, e curas são máximas.", null, "so5e"],
+["arca-secreta-de-leomund", "Arca Secreta de Leomund", "Leomund's Secret Chest", "4|Con|1 ação|Toque|V,S,M|Instantânea||Ma|Esconde um baú no Plano Etéreo e o chama de volta com a réplica.", null, "so5e"],
+["aura-de-pureza", "Aura de Pureza", "Aura of Purity", "4|Abj|1 ação|Pessoal (9 m de raio)|V|Até 10 min|C|Pa|Aliados a 9 m: resistência a veneno e vantagem contra várias condições.", null, "so5e"],
+["aura-de-vida", "Aura de Vida", "Aura of Life", "4|Abj|1 ação|Pessoal (9 m de raio)|V|Até 10 min|C|Pa|Aliados a 9 m: resistência a necrótico; quem está a 0 PV recupera 1.", null, "so5e"],
+["compulsao", "Compulsão", "Compulsion", "4|Enc|1 ação|9 m|V,S|Até 1 min|C|Ba|Quem falhar em SAB se move na direção que você mandar.", null, "so5e"],
+["conjurar-elementais-menores", "Conjurar Elementais Menores", "Conjure Minor Elementals", "4|Con|1 minuto|27 m|V,S|Até 1 h|C|Dr,Ma|Invoca elementais (ex.: um de ND 2 ou oito de ND 1/4).", null, "so5e"],
+["conjurar-seres-da-floresta", "Conjurar Seres da Floresta", "Conjure Woodland Beings", "4|Con|1 ação|18 m|V,S,M|Até 1 h|C|Dr,Pt|Invoca criaturas feéricas (ex.: uma de ND 2 ou oito de ND 1/4).", null, "so5e"],
+["controlar-a-agua", "Controlar a Água", "Control Water", "4|Tra|1 ação|90 m|V,S,M|Até 10 min|C|Cl,Dr,Ma|Controla água num cubo de 30 m: inundar, separar, redirecionar ou redemoinho.", null, "so5e"],
+["cao-fiel-de-mordenkainen", "Cão Fiel de Mordenkainen", "Mordenkainen's Faithful Hound", "4|Con|1 ação|9 m|V,S,M|8 h||Ma|Cão invisível guarda a área, late e morde invasores (4d8).", null, "so5e"],
+["destruicao-estonteante", "Destruição Estonteante", "Staggering Smite", "4|Evo|1 ação bônus|Pessoal|V|Até 1 min|C|Pa|Próximo acerto: +4d6 psíquico e SAB ou fica desorientado.", null, "so5e"],
+["dominar-besta", "Dominar Besta", "Dominate Beast", "4|Enc|1 ação|18 m|V,S|Até 1 min|C|Dr,Fe|Fera faz SAB ou fica sob seu controle telepático.", null, "so5e"],
+["escudo-de-fogo", "Escudo de Fogo", "Fire Shield", "4|Evo|1 ação|Pessoal|V,S,M|10 min||Ma|Chamas te protegem de frio ou fogo e queimam quem te bate (2d8).", null, "so5e"],
+["esfera-resiliente-de-otiluke", "Esfera Resiliente de Otiluke", "Otiluke's Resilient Sphere", "4|Evo|1 ação|9 m|V,S,M|Até 1 min|C|Ma|Esfera de energia prende uma criatura; nada entra nem sai.", null, "so5e"],
+["fabricar", "Fabricar", "Fabricate", "4|Tra|10 minutos|36 m|V,S|Instantânea||Ma|Transforma matéria-prima em objetos prontos (sem perícia não faz itens finos).", null, "so5e"],
+["guardiao-da-fe", "Guardião da Fé", "Guardian of Faith", "4|Con|1 ação|9 m|V|8 h||Cl|Guardião espectral causa 20 radiante a inimigos que chegam perto (até 60 no total).", null, "so5e"],
+["inseto-gigante", "Inseto Gigante", "Giant Insect", "4|Tra|1 ação|9 m|V,S|Até 10 min|C|Dr|Transforma insetos em versões gigantes que obedecem você.", null, "so5e"],
+["localizar-criatura", "Localizar Criatura", "Locate Creature", "4|Adv|1 ação|Pessoal|V,S,M|Até 1 h|C|Ba,Cl,Dr,Ma,Pa,Pt|Sente a direção de uma criatura conhecida a até 300 m.", null, "so5e"],
+["malogro", "Malogro", "Blight", "4|Nec|1 ação|9 m|V,S|Instantânea||Bx,Dr,Fe,Ma|CON ou 8d8 necrótico; plantas sofrem o máximo.", null, "so5e"],
+["moldar-rochas", "Moldar Rochas", "Stone Shape", "4|Tra|1 ação|Toque|V,S,M|Instantânea||Cl,Dr,Ma|Molda pedra de até 1,5 m como quiser (porta, arma, passagem).", null, "so5e"],
+["olho-arcano", "Olho Arcano", "Arcane Eye", "4|Adv|1 ação|9 m|V,S,M|Até 1 h|C|Ma|Olho invisível flutuante que você move e através do qual enxerga.", null, "so5e"],
+["protecao-contra-a-morte", "Proteção contra a Morte", "Death Ward", "4|Abj|1 ação|Toque|V,S|8 h||Cl,Pa|A primeira vez que cairia a 0 PV, fica com 1 PV.", null, "so5e"],
+["santuario-particular-de-mordenkainen", "Santuário Particular de Mordenkainen", "Mordenkainen's Private Sanctum", "4|Abj|10 minutos|36 m|V,S,M|24 h||Ma|Área protegida contra escuta, visão, teletransporte e magia.", null, "so5e"],
+["tentaculos-negros-de-evard", "Tentáculos Negros de Evard", "Evard's Black Tentacles", "4|Con|1 ação|27 m|V,S,M|Até 1 min|C|Ma|Tentáculos num quadrado de 6 m: DES ou contido e 3d6 de concussão.", null, "so5e"],
+["terreno-alucinogeno", "Terreno Alucinógeno", "Hallucinatory Terrain", "4|Ilu|10 minutos|90 m|V,S,M|24 h||Ba,Bx,Dr,Ma|Faz um terreno parecer outro (campo vira pântano, estrada vira penhasco).", null, "so5e"],
+["vinha-esmagadora", "Vinha Esmagadora", "Grasping Vine", "4|Con|1 ação bônus|9 m|V,S|Até 1 min|C|Dr,Pt|Vinha puxa uma criatura 6 m por turno com ação bônus (DES evita).", null, "so5e"],
+["aljava-veloz", "Aljava Veloz", "Swift Quiver", "5|Tra|1 ação bônus|Toque|V,S,M|Até 1 min|C|Pt|Munição infinita e dois ataques à distância com ação bônus.", null, "so5e"],
+["animar-objetos", "Animar Objetos", "Animate Objects", "5|Tra|1 ação|36 m|V,S|Até 1 min|C|Ba,Fe,Ma|Até 10 objetos ganham vida e atacam como você mandar.", null, "so5e"],
+["caminhar-em-arvores", "Caminhar em Árvores", "Tree Stride", "5|Con|1 ação|Pessoal|V,S|Até 1 min|C|Dr,Pt|Entra numa árvore e sai de outra a até 150 m.", null, "so5e"],
+["comunhao-com-a-natureza", "Comunhão com a Natureza", "Commune with Nature", "5|Adv|1 minuto|Pessoal|V,S|Instantânea|R|Dr,Pt|Conhece o terreno em 4,5 km: águas, criaturas, plantas, poder.", null, "so5e"],
+["conhecimento-lendario", "Conhecimento Lendário", "Legend Lore", "5|Adv|10 minutos|Pessoal|V,S,M|Instantânea||Ba,Cl,Ma|Descobre lendas importantes sobre uma pessoa, lugar ou objeto.", null, "so5e"],
+["conjurar-elemental", "Conjurar Elemental", "Conjure Elemental", "5|Con|1 ação|27 m|V,S,M|Até 1 h|C|Dr,Ma|Invoca um elemental de ND 5 ou menos que obedece enquanto você se concentra.", null, "so5e"],
+["conjurar-saraivada", "Conjurar Saraivada", "Conjure Volley", "5|Con|1 ação|45 m|V,S,M|Instantânea||Pt|Munição vira chuva em cilindro de 12 m: DES ou 8d8.", null, "so5e"],
+["consagrar", "Consagrar", "Hallow", "5|Evo|24 horas|Toque|V,S,M|Até ser dissipada||Cl|Área sagrada de 18 m: barra criaturas e ganha um efeito extra escolhido.", null, "so5e"],
+["contato-extraplanar", "Contato Extraplanar", "Contact Other Plane", "5|Adv|1 minuto|Pessoal|V|1 min|R|Bx,Ma|Faz 5 perguntas a uma entidade; INT ou sofre 6d6 psíquico e loucura.", null, "so5e"],
+["criar-passagem", "Criar Passagem", "Passwall", "5|Tra|1 ação|9 m|V,S,M|1 h||Ma|Abre uma passagem em parede de madeira, gesso ou pedra.", null, "so5e"],
+["criacao", "Criação", "Creation", "5|Ilu|1 minuto|9 m|V,S,M|Especial||Fe,Ma|Cria um objeto inanimado de matéria vegetal ou mineral, temporário.", null, "so5e"],
+["circulo-de-poder", "Círculo de Poder", "Circle of Power", "5|Abj|1 ação|Pessoal (9 m de raio)|V|Até 10 min|C|Pa|Aliados a 9 m: vantagem contra magia e sem dano em sucesso parcial.", null, "so5e"],
+["circulo-de-teletransporte", "Círculo de Teletransporte", "Teleportation Circle", "5|Con|1 minuto|3 m|V,M|1 rodada||Ba,Fe,Ma|Abre um portal até um círculo de teletransporte conhecido.", null, "so5e"],
+["cupula-antivida", "Cúpula Antivida", "Antilife Shell", "5|Abj|1 ação|Pessoal (3 m de raio)|V,S|Até 1 h|C|Dr|Barreira de 3 m que impede criaturas vivas (não mortos-vivos) de passar.", null, "so5e"],
+["despertar", "Despertar", "Awaken", "5|Tra|8 horas|Toque|V,S,M|Instantânea||Ba,Dr|Fera ou planta ganha INT 10, fala e fica amigável por 30 dias.", null, "so5e"],
+["despistar", "Despistar", "Mislead", "5|Ilu|1 ação|Pessoal|S|Até 1 h|C|Ba,Ma|Você fica invisível e cria um duplo ilusório que você controla.", null, "so5e"],
+["destruicao-banidora", "Destruição Banidora", "Banishing Smite", "5|Abj|1 ação bônus|Pessoal|V|Até 1 min|C|Pa|Próximo acerto: +5d10 de energia; se cair a 50 PV ou menos, é banido.", null, "so5e"],
+["dissipar-o-bem-e-mal", "Dissipar o Bem e Mal", "Dispel Evil and Good", "5|Abj|1 ação|Pessoal|V,S,M|Até 1 min|C|Cl,Pa|Desvantagem para tipos extraplanares atacarem você; pode banir ou libertar.", null, "so5e"],
+["ligacao-telepatica-de-rary", "Ligação Telepática de Rary", "Rary's Telepathic Bond", "5|Adv|1 ação|9 m|V,S,M|1 h|R|Ma|Conecta até 8 criaturas por telepatia por 1 hora.", null, "so5e"],
+["missao", "Missão", "Geas", "5|Enc|1 minuto|18 m|V|30 dias||Ba,Cl,Dr,Ma,Pa|SAB ou obedece uma ordem por 30 dias; sofre 5d10 psíquico se desobedecer.", null, "so5e"],
+["modificar-memoria", "Modificar Memória", "Modify Memory", "5|Enc|1 ação|9 m|V,S|Até 1 min|C|Ba,Ma|SAB ou você altera memórias das últimas 24 horas do alvo.", null, "so5e"],
+["muralha-de-energia", "Muralha de Energia", "Wall of Force", "5|Evo|1 ação|36 m|V,S,M|Até 10 min|C|Ma|Muralha invisível e indestrutível por dano.", null, "so5e"],
+["mao-de-bigby", "Mão de Bigby", "Bigby's Hand", "5|Evo|1 ação|36 m|V,S,M|Até 1 min|C|Ma|Mão grande de energia que soca (4d8), empurra, agarra ou protege.", null, "so5e"],
+["onda-destrutiva", "Onda Destrutiva", "Destructive Wave", "5|Evo|1 ação|Pessoal (9 m de raio)|V|Instantânea||Pa|Ao seu redor (9 m): 5d6 de trovão + 5d6 radiante ou necrótico, CON metade e cai.", null, "so5e"],
+["praga", "Praga", "Contagion", "5|Nec|1 ação|Toque|V,S|7 dias||Cl,Dr|Ataque corpo a corpo: doença escolhida após falhar em 3 testes de CON.", null, "so5e"],
+["praga-de-insetos", "Praga de Insetos", "Insect Plague", "5|Con|1 ação|90 m|V,S,M|Até 10 min|C|Cl,Dr,Fe|Enxame em esfera de 6 m: CON ou 4d10 perfurante.", null, "so5e"],
+["reencarnacao", "Reencarnação", "Reincarnate", "5|Tra|1 hora|Toque|V,S,M|Instantânea||Dr|Revive quem morreu há até 10 dias num corpo de raça aleatória.", null, "so5e"],
+["similaridade", "Similaridade", "Seeming", "5|Ilu|1 ação|9 m|V,S|8 h||Ba,Fe,Ma|Muda a aparência de quantas criaturas quiser por 8 horas.", null, "so5e"],
+["sonho", "Sonho", "Dream", "5|Ilu|1 minuto|Especial|V,S,M|8 h||Ba,Bx,Ma|Entra nos sonhos de alguém para conversar ou causar pesadelo (3d6).", null, "so5e"],
+["telecinesia", "Telecinésia", "Telekinesis", "5|Tra|1 ação|18 m|V,S|Até 10 min|C|Fe,Ma|Move criatura ou objeto grande com a mente (teste resistido de FOR).", null, "so5e"],
+["ancora-planar", "Âncora Planar", "Planar Binding", "5|Abj|1 hora|18 m|V,S,M|24 h||Ba,Cl,Dr,Ma|Prende um celestial, elemental, fada ou corruptor ao seu serviço.", null, "so5e"],
+["aliado-planar", "Aliado Planar", "Planar Ally", "6|Con|10 minutos|18 m|V,S|Instantânea||Cl|Pede ajuda a uma entidade, que envia um servo em troca de pagamento.", null, "so5e"],
+["ataque-visual", "Ataque Visual", "Eyebite", "6|Nec|1 ação|Pessoal|V,S|Até 1 min|C|Ba,Bx,Fe,Ma|Seus olhos fazem um alvo por turno dormir, fugir ou adoecer (SAB).", null, "so5e"],
+["barreira-de-laminas", "Barreira de Lâminas", "Blade Barrier", "6|Evo|1 ação|24 m|V,S|Até 10 min|C|Cl|Muralha de lâminas giratórias: DES ou 6d10 cortante.", null, "so5e"],
+["caminhar-no-vento", "Caminhar no Vento", "Wind Walk", "6|Tra|1 minuto|9 m|V,S,M|8 h||Dr|Você e até 10 viram nuvem e voam a 90 m por turno.", null, "so5e"],
+["carne-para-pedra", "Carne para Pedra", "Flesh to Stone", "6|Tra|1 ação|18 m|V,S,M|Até 1 min|C|Bx,Ma|CON ou o alvo vai sendo petrificado ao falhar em 3 testes.", null, "so5e"],
+["conjurar-fada", "Conjurar Fada", "Conjure Fey", "6|Con|1 ação|27 m|V,S|Até 1 h|C|Bx,Dr|Invoca uma criatura feérica de ND 6 ou menos.", null, "so5e"],
+["contingencia", "Contingência", "Contingency", "6|Evo|10 minutos|Pessoal|V,S,M|10 dias||Ma|Guarda uma magia de até 5º nível para disparar sozinha numa condição.", null, "so5e"],
+["criar-mortos-vivos", "Criar Mortos-Vivos", "Create Undead", "6|Nec|1 minuto|3 m|V,S,M|Instantânea||Bx,Cl,Ma|Cria até 3 carniçais que obedecem por 24 horas.", null, "so5e"],
+["circulo-da-morte", "Círculo da Morte", "Circle of Death", "6|Nec|1 ação|45 m|V,S,M|Instantânea||Bx,Fe,Ma|Esfera de 18 m: 8d6 necrótico, CON metade.", null, "so5e"],
+["danca-irresistivel-de-otto", "Dança Irresistível de Otto", "Otto's Irresistible Dance", "6|Enc|1 ação|9 m|V|Até 1 min|C|Ba,Ma|O alvo dança sem parar: desvantagens e sem ação de movimento.", null, "so5e"],
+["encontrar-o-caminho", "Encontrar o Caminho", "Find the Path", "6|Adv|1 minuto|Pessoal =====PAG 242===== 241|V,S,M|Até 1 dia|C|Ba,Cl,Dr|Sabe o caminho mais curto e direto até um lugar fixo.", null, "so5e"],
+["esfera-congelante-de-otiluke", "Esfera Congelante de Otiluke", "Otiluke's Freezing Sphere", "6|Evo|1 ação|90 m|V,S,M|Instantânea||Ma|Explosão de frio em 18 m: 10d6, CON metade; pode congelar água.", null, "so5e"],
+["ilusao-programada", "Ilusão Programada", "Programmed Illusion", "6|Ilu|1 ação|36 m|V,S,M|Até ser dissipada||Ba,Ma|Ilusão que dispara quando uma condição acontece.", null, "so5e"],
+["invocacao-instantanea-de-drawmij", "Invocação Instantânea de Drawmij", "Drawmij's Instant Summons", "6|Con|1 minuto|Toque|V,S,M|Até ser dissipada|R|Ma|Marca um objeto e o chama para a sua mão quando quiser.", null, "so5e"],
+["mover-terra", "Mover Terra", "Move Earth", "6|Tra|1 ação|36 m|V,S,M|Até 2 h|C|Dr,Fe,Ma|Molda terra, areia ou argila num quadrado de até 12 m.", null, "so5e"],
+["muralha-de-espinhos", "Muralha de Espinhos", "Wall of Thorns", "6|Con|1 ação|36 m|V,S,M|Até 10 min|C|Dr|Muralha de espinhos: 7d8 perfurante, DES metade; terreno difícil.", null, "so5e"],
+["muralha-de-gelo", "Muralha de Gelo", "Wall of Ice", "6|Evo|1 ação|36 m|V,S,M|Até 10 min|C|Ma|Muralha de gelo: 10d6 de frio ao surgir; atravessar causa 5d6.", null, "so5e"],
+["palavra-de-recordacao", "Palavra de Recordação", "Word of Recall", "6|Con|1 ação|1,5 m|V|Instantânea||Cl|Leva você e até 5 aliados de volta a um santuário preparado.", null, "so5e"],
+["portal-arcano", "Portal Arcano", "Arcane Gate", "6|Con|1 ação|150 m|V,S|Até 10 min|C|Bx,Fe,Ma|Liga dois portais a até 150 m um do outro.", null, "so5e"],
+["proibicao", "Proibição", "Forbiddance", "6|Abj|10 minutos|Toque|V,S,M|1 dia|R|Cl|Área protegida contra teletransporte e que fere certos tipos de criatura (5d10).", null, "so5e"],
+["proteger-fortaleza", "Proteger Fortaleza", "Guards and Wards", "6|Abj|10 minutos|Toque|V,S,M|24 h||Ba,Ma|Protege um prédio com névoa, teias, portas ilusórias e outras defesas.", null, "so5e"],
+["raio-solar", "Raio Solar", "Sunbeam", "6|Evo|1 ação|Pessoal (linha de 18 m)|V,S,M|Até 1 min|C|Dr,Fe,Ma|Linha de luz de 18 m: 6d8 radiante e CON ou cego; repete a cada turno.", null, "so5e"],
+["recipiente-arcano", "Recipiente Arcano", "Magic Jar", "6|Nec|1 minuto|Pessoal|V,S,M|Até ser dissipada||Ma|Seu espírito sai do corpo para um recipiente e pode possuir outros.", null, "so5e"],
+["sugestao-em-massa", "Sugestão em Massa", "Mass Suggestion", "6|Enc|1 ação|18 m|V,M|24 h||Ba,Bx,Fe,Ma|Até 12 criaturas fazem SAB ou seguem uma sugestão por 24 horas.", null, "so5e"],
+["teletransporte-por-arvores", "Teletransporte por Árvores", "Transport via Plants", "6|Con|1 ação|3 m|V,S|1 rodada||Dr|Liga uma planta grande a outra a qualquer distância no mesmo plano.", null, "so5e"],
+["bola-de-fogo-controlavel", "Bola de Fogo Controlável", "Delayed Blast Fireball", "7|Evo|1 ação|45 m|V,S,M|Até 1 min|C|Fe,Ma|Esfera que cresce +1d6 por turno até explodir (12d6 de fogo).", null, "so5e"],
+["conjurar-celestial", "Conjurar Celestial", "Conjure Celestial", "7|Con|1 ação|27 m|V,S|Até 1 h|C|Cl|Invoca um celestial de ND 4 ou menos.", null, "so5e"],
+["espada-de-mordenkainen", "Espada de Mordenkainen", "Mordenkainen's Sword", "7|Evo|1 ação|18 m|V,S,M|Até 1 min|C|Ba,Ma|Espada de energia flutuante ataca por 3d10 de energia.", null, "so5e"],
+["forma-eterea", "Forma Etérea", "Etherealness", "7|Tra|1 ação|Pessoal|V,S|Até 8 h||Ba,Bx,Cl,Fe,Ma|Entra no Plano Etéreo e se move por ele por até 8 horas.", null, "so5e"],
+["isolamento", "Isolamento", "Sequester", "7|Tra|1 ação|Toque|V,S,M|Até ser dissipada||Ma|Esconde uma criatura ou objeto de adivinhação; a criatura fica em animação suspensa.", null, "so5e"],
+["mansao-magnifica-de-mordenkainen", "Mansão Magnifica de Mordenkainen", "Mordenkainen's Magnificent Mansion", "7|Con|1 minuto|90 m|V,S,M|24 h||Ba,Ma|Abre uma mansão extradimensional com servos e banquete.", null, "so5e"],
+["miragem", "Miragem", "Mirage Arcane", "7|Ilu|10 minutos|Visão|V,S|10 dias||Ba,Dr,Ma|Faz um terreno de 1,5 km parecer, soar e ser sentido como outro.", null, "so5e"],
+["palavra-divina", "Palavra Divina", "Divine Word", "7|Evo|1 ação bônus|9 m|V|Instantânea||Cl|Palavra de poder: ensurdece, cega, atordoa ou mata conforme os PV do alvo.", null, "so5e"],
+["prisao-de-energia", "Prisão de Energia", "Forcecage", "7|Evo|1 ação|30 m|V,S,M|1 h||Ba,Bx,Ma|Gaiola ou caixa de energia invisível prende criaturas.", null, "so5e"],
+["projetar-imagem", "Projetar Imagem", "Project Image", "7|Ilu|1 ação|750 km|V,S,M|Até 1 dia|C|Ba,Ma|Cria uma cópia ilusória sua a até 800 km, por onde vê e fala.", null, "so5e"],
+["rajada-prismatica", "Rajada Prismática", "Prismatic Spray", "7|Evo|1 ação|Pessoal (cone de 18 m)|V,S|Instantânea||Fe,Ma|Cone de 18 m de raios de cores com efeitos aleatórios (d8).", null, "so5e"],
+["regeneracao", "Regeneração", "Regenerate", "7|Tra|1 minuto|Toque|V,S,M|1 h||Ba,Cl,Dr|Cura 4d8+15, depois 1 PV por turno, e regenera membros.", null, "so5e"],
+["simulacro", "Simulacro", "Simulacrum", "7|Ilu|12 horas|Toque|V,S,M|Até ser dissipada||Ma|Cria uma cópia ilusória de uma fera ou humanoide que obedece você.", null, "so5e"],
+["simbolo", "Símbolo", "Symbol", "7|Abj|1 minuto|Toque|V,S,M|Até ser dissipada ou ativada||Ba,Cl,Ma|Glifo que dispara um efeito (morte, discórdia, medo, sono...).", null, "so5e"],
+["tempestade-de-fogo", "Tempestade de Fogo", "Fire Storm", "7|Evo|1 ação|45 m|V,S|Instantânea||Cl,Dr,Fe|Até dez cubos de 3 m de chamas: 7d10 de fogo, DES metade.", null, "so5e"],
+["antipatia-simpatia", "Antipatia/Simpatia", "Antipathy/Sympathy", "8|Enc|1 hora|18 m|V,S,M|10 dias||Dr,Ma|Repele ou atrai um tipo de criatura para um objeto ou área por 10 dias.", null, "so5e"],
+["aura-sagrada", "Aura Sagrada", "Holy Aura", "8|Abj|1 ação|Pessoal|V,S,M|Até 1 min|C|Cl|Aliados têm vantagem em resistências e inimigos atacam com desvantagem.", null, "so5e"],
+["campo-antimagia", "Campo Antimagia", "Antimagic Field", "8|Abj|1 ação|Pessoal (3 m de raio)|V,S,M|Até 1 h|C|Cl,Ma|Esfera de 3 m ao seu redor onde magia não funciona.", null, "so5e"],
+["clone", "Clone", "Clone", "8|Nec|1 hora|Toque|V,S,M|Instantânea||Ma|Cresce um corpo reserva que recebe sua alma se você morrer.", null, "so5e"],
+["controlar-o-clima", "Controlar o Clima", "Control Weather", "8|Tra|10 minutos|Pessoal (7,5 km de raio)|V,S,M|Até 8 h|C|Cl,Dr,Ma|Muda o clima numa área de 8 km.", null, "so5e"],
+["dominar-monstro", "Dominar Monstro", "Dominate Monster", "8|Enc|1 ação|18 m|V,S|Até 1 h|C|Ba,Bx,Fe,Ma|Qualquer criatura faz SAB ou fica sob seu controle telepático.", null, "so5e"],
+["enfraquecer-intelecto", "Enfraquecer Intelecto", "Feeblemind", "8|Enc|1 ação|45 m|V,S,M|Instantânea||Ba,Bx,Dr,Ma|4d6 psíquico e INT ou INT e CAR viram 1.", null, "so5e"],
+["formas-animais", "Formas Animais", "Animal Shapes", "8|Tra|1 ação|9 m|V,S|Até 24 h|C|Dr|Transforma criaturas voluntárias em feras por 24 horas.", null, "so5e"],
+["limpar-a-mente", "Limpar a Mente", "Mind Blank", "8|Abj|1 ação|Toque|V,S|24 h||Ba,Ma|Imune a dano psíquico, leitura de mente, adivinhação e enfeitiçar por 24 horas.", null, "so5e"],
+["loquacidade", "Loquacidade", "Glibness", "8|Tra|1 ação|Pessoal|V|1 h||Ba,Bx|Testes de Carisma ficam no mínimo 15 e mentiras passam por magia.", null, "so5e"],
+["nuvem-incendiaria", "Nuvem Incendiária", "Incendiary Cloud", "8|Con|1 ação|45 m|V,S|Até 1 min|C|Fe,Ma|Nuvem de brasas de 6 m: 10d8 de fogo, DES metade; move-se 3 m por turno.", null, "so5e"],
+["semiplano", "Semiplano", "Demiplane", "8|Con|1 ação|18 m|V|1 h||Bx,Ma|Porta para um semiplano vazio de 9 m de lado.", null, "so5e"],
+["telepatia", "Telepatia", "Telepathy", "8|Adv|1 ação|Ilimitado|V,S,M|24 h||Ma|Conversa mentalmente com uma criatura conhecida no mesmo plano.", null, "so5e"],
+["tsunami", "Tsunami", "Tsunami", "8|Con|1 minuto|Visão|V,S|Até 6 rodadas|C|Dr|Muralha de água de até 90 m de largura: 6d10 de concussão e arrasta.", null, "so5e"],
+["alterar-forma", "Alterar Forma", "Shapechange", "9|Tra|1 ação|Pessoal|V,S,M|Até 1 h|C|Dr,Ma|Vira qualquer criatura de ND até seu nível e pode trocar de forma.", null, "so5e"],
+["aprisionamento", "Aprisionamento", "Imprisonment", "9|Abj|1 minuto|9 m|V,S,M|Até ser dissipada||Bx,Ma|SAB ou o alvo fica preso para sempre (sono, labirinto, corrente...).", null, "so5e"],
+["cura-completa-em-massa", "Cura Completa em Massa", "Mass Heal", "9|Evo|1 ação|18 m|V,S|Instantânea||Cl|Distribui 700 PV de cura entre criaturas e remove condições.", null, "so5e"],
+["encarnacao-fantasmagorica", "Encarnação Fantasmagórica", "Weird", "9|Ilu|1 ação|36 m|V,S|Até 1 min|C|Ma|Pesadelo em massa: SAB ou 4d10 psíquico por turno e amedrontado.", null, "so5e"],
+["metamorfose-verdadeira", "Metamorfose Verdadeira", "True Polymorph", "9|Tra|1 ação|9 m|V,S,M|Até 1 h|C|Ba,Bx,Ma|Transforma criatura em outra criatura ou objeto, e pode ser permanente.", null, "so5e"],
+["muralha-prismatica", "Muralha Prismática", "Prismatic Wall", "9|Abj|1 ação|18 m|V,S|10 min||Ma|Muralha de sete camadas de cor, cada uma com um efeito e uma resistência.", null, "so5e"],
+["palavra-de-poder-curar", "Palavra de Poder Curar", "Power Word Heal", "9|Evo|1 ação|Toque|V,S|Instantânea||Ba|Cura todos os PV e remove enfeitiçado, amedrontado, paralisado e atordoado.", null, "so5e"],
+["projecao-astral", "Projeção Astral", "Astral Projection", "9|Nec|1 hora|3 m|V,S,M|Especial||Bx,Cl,Ma|Você e até 8 projetam o corpo astral para o Plano Astral.", null, "so5e"],
+["sexto-sentido", "Sexto Sentido", "Foresight", "9|Adv|1 minuto|Toque|V,S,M|8 h||Ba,Bx,Dr,Ma|Por 8 horas o alvo tem vantagem em tudo e ataques contra ele têm desvantagem.", null, "so5e"],
+["tempestade-da-vinganca", "Tempestade da Vingança", "Storm of Vengeance", "9|Con|1 ação|Visão|V,S|Até 1 min|C|Dr|Tempestade de 110 m com trovões, ácido, raios e granizo por turnos.", null, "so5e"]
 ];
 
 // Regras das duas edições: classes, raças, perícias, tabelas de magia e o conversor.
@@ -469,12 +691,37 @@ const CLASSES_5E = {
 const RACAS_5E = {
   "Humano": { FOR: 1, DES: 1, CON: 1, INT: 1, SAB: 1, CAR: 1 }, "Anão": { CON: 2 }, "Elfo": { DES: 2 },
   "Halfling": { DES: 2 }, "Gnomo": { INT: 2 }, "Meio-Elfo": { CAR: 2, DES: 1, CON: 1 },
-  "Meio-Orc": { FOR: 2, CON: 1 }, "Draconato": { FOR: 2, CAR: 1 }, "Tiefling": { CAR: 2, INT: 1 }
+  "Meio-Orc": { FOR: 2, CON: 1 }, "Draconato": { FOR: 2, CAR: 1 }, "Tiefling": { CAR: 2, INT: 1 },
+  // sub-raças do Livro do Jogador (a raça genérica acima fica para fichas antigas)
+  "Anão da Colina": { CON: 2, SAB: 1 }, "Anão da Montanha": { CON: 2, FOR: 2 },
+  "Alto Elfo": { DES: 2, INT: 1 }, "Elfo da Floresta": { DES: 2, SAB: 1 }, "Elfo Negro (Drow)": { DES: 2, CAR: 1 },
+  "Halfling Pés-Leves": { DES: 2, CAR: 1 }, "Halfling Robusto": { DES: 2, CON: 1 },
+  "Gnomo da Floresta": { INT: 2, DES: 1 }, "Gnomo das Rochas": { INT: 2, CON: 1 }
+};
+const RACA_BASE = { "Anão da Colina": "Anão", "Anão da Montanha": "Anão", "Alto Elfo": "Elfo", "Elfo da Floresta": "Elfo", "Elfo Negro (Drow)": "Elfo",
+  "Halfling Pés-Leves": "Halfling", "Halfling Robusto": "Halfling", "Gnomo da Floresta": "Gnomo", "Gnomo das Rochas": "Gnomo" };
+const deslocRaca5e = r => ({ "Anão": "7,5 m", "Halfling": "7,5 m", "Gnomo": "7,5 m" })[RACA_BASE[r] || r] || (r === "Elfo da Floresta" ? "10,5 m" : "9 m");
+// Antecedentes do Livro do Jogador: as duas perícias que cada um dá
+const ANTECEDENTES_5E = {
+  "Acólito": ["Intuição", "Religião"], "Artesão de Guilda": ["Intuição", "Persuasão"], "Artista": ["Acrobacia", "Atuação"],
+  "Charlatão": ["Enganação", "Prestidigitação"], "Criminoso": ["Enganação", "Furtividade"], "Eremita": ["Medicina", "Religião"],
+  "Forasteiro": ["Atletismo", "Sobrevivência"], "Herói do Povo": ["Adestrar Animais", "Sobrevivência"], "Marinheiro": ["Atletismo", "Percepção"],
+  "Nobre": ["História", "Persuasão"], "Órfão": ["Furtividade", "Prestidigitação"], "Sábio": ["Arcanismo", "História"], "Soldado": ["Atletismo", "Intimidação"]
+};
+// Truques e magias conhecidas (5e) por nível 1..20
+const CONHECIDAS_5E = {
+  "Bardo": { t: [2, 2, 2, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4], m: [4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 15, 15, 16, 18, 19, 19, 20, 22, 22, 22] },
+  "Bruxo": { t: [2, 2, 2, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4], m: [2, 3, 4, 5, 6, 7, 8, 9, 10, 10, 11, 11, 12, 12, 13, 13, 14, 14, 15, 15] },
+  "Feiticeiro": { t: [4, 4, 4, 5, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6], m: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 12, 13, 13, 14, 14, 15, 15, 15, 15] },
+  "Patrulheiro": { m: [0, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10, 11, 11] },
+  "Clérigo": { t: [3, 3, 3, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5] },
+  "Druida": { t: [2, 2, 2, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4] },
+  "Mago": { t: [3, 3, 3, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5] }
 };
 const PERICIAS_5E = [
   ["Acrobacia", "DES"], ["Arcanismo", "INT"], ["Atletismo", "FOR"], ["Atuação", "CAR"], ["Enganação", "CAR"],
   ["Furtividade", "DES"], ["História", "INT"], ["Intimidação", "CAR"], ["Intuição", "SAB"], ["Investigação", "INT"],
-  ["Lidar com Animais", "SAB"], ["Medicina", "SAB"], ["Natureza", "INT"], ["Percepção", "SAB"], ["Persuasão", "CAR"],
+  ["Adestrar Animais", "SAB"], ["Medicina", "SAB"], ["Natureza", "INT"], ["Percepção", "SAB"], ["Persuasão", "CAR"],
   ["Prestidigitação", "DES"], ["Religião", "INT"], ["Sobrevivência", "SAB"]
 ];
 const prof5 = n => 2 + Math.floor((Math.max(1, n) - 1) / 4);
@@ -623,7 +870,7 @@ function recursosDaClasse(p) {
         add("recuperacao-arcana", `Recuperação Arcana (até ${Math.ceil(n / 2)} níveis de espaço)`, 1, "longo", { info: "Num descanso curto, uma vez por dia." });
         break;
       case "Monge":
-        if (n >= 2) add("ki", `Pontos de Ki (CD ${8 + prof5(n) + m("SAB")})`, n, "curto", { pool: true });
+        if (n >= 2) add("ki", `Pontos de Chi (CD ${8 + prof5(n) + m("SAB")})`, n, "curto", { pool: true });
         out.push({ chave: "artes-marciais", nome: `Artes Marciais d${porNivel(n, [[1, 4], [5, 6], [11, 8], [17, 10]])}`, max: 0, recarga: "longo", info: "Dado de dano desarmado do monge." });
         break;
       case "Paladino":
@@ -634,7 +881,7 @@ function recursosDaClasse(p) {
       case "Patrulheiro":
         break;
       case "Bruxo":
-        if (n >= 11) out.push({ chave: "arcano-info", nome: "Arcanos Místicos", max: 0, recarga: "longo", info: "Controlados na aba Magias, junto do pacto." });
+        if (n >= 11) out.push({ chave: "arcano-info", nome: "Arcana Mística", max: 0, recarga: "longo", info: "Controlados na aba Magias, junto do pacto." });
         break;
     }
   } else {
@@ -711,7 +958,7 @@ const MAPA_PERICIAS = { // 5e -> lista 3.5
   "Acrobacia": ["Acrobacia", "Equilíbrio", "Arte da Fuga"], "Arcanismo": ["Conhecimento (arcano)", "Identificar Magia"],
   "Atletismo": ["Escalar", "Natação", "Saltar"], "Atuação": ["Atuação"], "Enganação": ["Blefar", "Disfarce"],
   "Furtividade": ["Furtividade", "Esconder-se"], "História": ["Conhecimento (história)"], "Intimidação": ["Intimidar"],
-  "Intuição": ["Sentir Motivação"], "Investigação": ["Procurar", "Decifrar Escrita"], "Lidar com Animais": ["Adestrar Animais", "Cavalgar"],
+  "Intuição": ["Sentir Motivação"], "Investigação": ["Procurar", "Decifrar Escrita"], "Adestrar Animais": ["Adestrar Animais", "Cavalgar"],
   "Medicina": ["Cura"], "Natureza": ["Conhecimento (natureza)"], "Percepção": ["Observar", "Ouvir"], "Persuasão": ["Diplomacia", "Obter Informação"],
   "Prestidigitação": ["Prestidigitação", "Abrir Fechaduras", "Operar Mecanismo"], "Religião": ["Conhecimento (religião)", "Conhecimento (planos)"],
   "Sobrevivência": ["Sobrevivência"]
@@ -745,7 +992,11 @@ function converter(orig, magiasIdx) {
   if (orig.subclasse) rel.mestre.push(`Subclasse/arquétipo “${orig.subclasse}” não tem equivalente direto: anote como talentos ou escolha uma no destino.`);
 
   // Raça e atributos
-  const rOrig = (orig.ed === "5e" ? RACAS_5E : RACAS_35)[orig.raca], rDest = (para === "5e" ? RACAS_5E : RACAS_35)[orig.raca];
+  const tbDest = para === "5e" ? RACAS_5E : RACAS_35;
+  const rOrig = (orig.ed === "5e" ? RACAS_5E : RACAS_35)[orig.raca];
+  if (!tbDest[orig.raca] && tbDest[RACA_BASE[orig.raca]]) { p.raca = RACA_BASE[orig.raca]; rel.ajuste.push(`Raça: ${orig.raca} → ${p.raca} (o 3.5 básico não tem essa sub-raça).`); }
+  const rDest = tbDest[p.raca];
+  if (para === "5e") p.desloc = deslocRaca5e(p.raca);
   ATR.forEach(a => {
     let v = +orig.atr[a];
     if (rOrig) v -= rOrig[a] || 0;
@@ -800,20 +1051,21 @@ function converter(orig, magiasIdx) {
   rel.mestre.push(`CA mantida em ${p.ca}. ${para === "5e" ? "No 5e a armadura dá CA fixa (ex.: cota de malha 16); confira." : "No 3.5 some armadura, escudo, DES, tamanho e itens; confira."}`);
 
   // Magias
-  const fica = [], sai = [], foraLista = [];
+  const fica = [], sai = [], foraLista = [], semDados = [];
   const codDest = (tabela[p.classe] || {}).cod;
   (orig.magias || []).forEach(m => {
     const s = m.custom ? null : magiasIdx[m.id];
     if (m.custom) { sai.push(m.custom.nome + " (personalizada)"); return; }
     if (!s) return;
     const dado = para === "5e" ? s.e5 : s.e3;
-    if (!dado) { sai.push(s.pt); return; }
+    if (!dado) { (s.so5e && para === "3.5" ? semDados : sai).push(s.pt); return; }
     if (codDest && !dado.classes.includes(codDest)) foraLista.push(s.pt);
     fica.push({ id: m.id, prep: m.prep });
   });
   p.magias = fica;
   if (fica.length) rel.ok.push(`${fica.length} magia(s) existem nas duas edições e foram mantidas.`);
   if (sai.length) rel.mestre.push(`Sem equivalente no ${para} (saíram do grimório): ${sai.join(", ")}.`);
+  if (semDados.length) rel.mestre.push(`Sem dados do 3.5 no app (confira no Livro do Jogador 3.5 e cadastre como magia própria): ${semDados.join(", ")}.`);
   if (foraLista.length) rel.mestre.push(`Mantidas, mas fora da lista de ${p.classe} no ${para}: ${foraLista.join(", ")}.`);
   if ((tabela[p.classe] || {}).cast) rel.ok.push("Espaços de magia recalculados pela tabela da classe no " + para + ".");
   rel.mestre.push("O mestre tem a palavra final em qualquer conversão: não há regra oficial entre as edições.");
@@ -833,8 +1085,8 @@ const COD_35 = { Brd: "Bardo", Clr: "Clérigo", Drd: "Druida", FM: "Feiticeiro/M
 const COD_5E = { Ba: "Bardo", Bx: "Bruxo", Cl: "Clérigo", Dr: "Druida", Fe: "Feiticeiro", Ma: "Mago", Pa: "Paladino", Pt: "Patrulheiro" };
 
 // ---------- banco de magias ----------
-const MAGIAS = MAGIAS_RAW.map(([id, pt, en, a, b]) => {
-  const s = { id, pt, en, e5: null, e3: null };
+const MAGIAS = MAGIAS_RAW.concat(typeof MAGIAS_PHB_RAW !== "undefined" ? MAGIAS_PHB_RAW : []).map(([id, pt, en, a, b, marca]) => {
+  const s = { id, pt, en, e5: null, e3: null, so5e: marca === "so5e" };
   if (a) { const [n, esc_, t, al, c, d, fl, cl, r] = a.split("|"); s.e5 = { nv: +n, esc: esc_, t, al, c, d, conc: fl.includes("C"), rit: fl.includes("R"), classes: cl.split(","), r }; }
   if (b) {
     const [nv, esc_, t, al, c, d, sv, r] = b.split("|"); const niveis = {};
@@ -915,6 +1167,7 @@ function normalizar(p) {
   p.ataques = p.ataques || []; p.recursos = p.recursos || []; p.magias = p.magias || []; p.slotsUsados = p.slotsUsados || {};
   p.arcanosUsados = p.arcanosUsados || []; p.dinheiro = p.dinheiro || { po: 0, pp: 0, pc: 0 }; p.pericias = p.pericias || {};
   p.dvUsados = p.dvUsados || 0; p.textos = p.textos || {}; p.xp = +p.xp || 0; p.inspiracao = !!p.inspiracao;
+  if (p.ed === "5e" && p.pericias["Lidar com Animais"] != null) { p.pericias["Adestrar Animais"] = p.pericias["Lidar com Animais"]; delete p.pericias["Lidar com Animais"]; }
   sincronizarRecursos(p); return p;
 }
 
@@ -1240,7 +1493,7 @@ function subirNivel(p) {
   const depois = Object.assign({}, p, { nivel: n });
   const espN = espacosDe(depois);
   const ganhos = [];
-  if (p.ed === "5e") { if (prof5(n) > antes.prof) ganhos.push(`Bônus de proficiência sobe para +${prof5(n)}.`); if ([4, 8, 12, 16, 19].includes(n)) ganhos.push("Melhoria de atributo (+2 ou +1/+1) ou um talento: ajuste em “Editar ficha”."); }
+  if (p.ed === "5e") { if (prof5(n) > antes.prof) ganhos.push(`Bônus de proficiência sobe para +${prof5(n)}.`); if ([4, 8, 12, 16, 19].includes(n)) ganhos.push("Incremento no valor de habilidade (+2 ou +1/+1) ou um talento: ajuste em “Editar ficha”."); }
   else { if (bba35(p.classe, n) > antes.prof) ganhos.push(`BBA sobe para +${bba35(p.classe, n)}.`); if (n % 3 === 0) ganhos.push("Novo talento."); if (n % 4 === 0) ganhos.push("+1 num atributo: ajuste em “Editar ficha”."); ganhos.push(`Pontos de perícia: ${((CLASSES_35[p.classe] || { pericias: 2 }).pericias + mod(p.atr.INT))} (máx. ${n + 3} graduações).`); }
   espN.forEach(s => { const a = antes.esp.find(x => x.nv === s.nv); if (!a) ganhos.push(`Novo círculo de magia: ${s.nv}º nível (${s.total} espaço${s.total > 1 ? "s" : ""}).`); else if (s.total > a.total) ganhos.push(`${s.nv === 0 ? "Nível 0" : s.nv + "º nível"}: ${a.total} → ${s.total} espaços.`); });
   const pacto = pactoDe(depois); if (pacto && p.classe === "Bruxo") ganhos.push(`Pacto: ${pacto.total} espaço(s) de ${pacto.nv}º nível.`);
@@ -1303,7 +1556,7 @@ function telaMagias(p) {
       <div class="gemas" data-nv="${s.nv}">${Array.from({ length: s.total }, (_, k) => `<button class="gema ${k >= s.total - usados ? "usada" : ""}" data-k="${k}" aria-label="Espaço ${k + 1} de ${s.nv}º nível">${GEMA}</button>`).join("")}</div>
       <span class="cont num">${s.total - usados}/${s.total}${s.extra ? ` <small title="bônus de atributo${s.dominio ? " e domínio" : ""}">(+${s.extra})</small>` : ""}</span></div>`; }).join("")}
     ${pacto ? `<div class="esp"><span class="nv">Pacto ${pacto.nv}º</span><div class="gemas" data-pacto="1">${Array.from({ length: pacto.total }, (_, k) => `<button class="gema ${k >= pacto.total - p.pactoUsado ? "usada" : ""}" data-k="${k}" aria-label="Espaço de pacto ${k + 1}">${GEMA}</button>`).join("")}</div><span class="cont num">${pacto.total - p.pactoUsado}/${pacto.total}</span></div>
-      ${pacto.arcanos.length ? `<div class="esp"><span class="nv">Arcanos</span><div class="linha">${pacto.arcanos.map(nv => `<button class="pilula" data-arcano="${nv}" aria-pressed="${p.arcanosUsados.includes(nv)}">${nv}º ${p.arcanosUsados.includes(nv) ? "usado" : "livre"}</button>`).join("")}</div><span></span></div>` : ""}` : ""}
+      ${pacto.arcanos.length ? `<div class="esp"><span class="nv">Arcana</span><div class="linha">${pacto.arcanos.map(nv => `<button class="pilula" data-arcano="${nv}" aria-pressed="${p.arcanosUsados.includes(nv)}">${nv}º ${p.arcanosUsados.includes(nv) ? "usado" : "livre"}</button>`).join("")}</div><span></span></div>` : ""}` : ""}
     </div>
     <div class="linha">${p.ed === "5e" ? `<button class="btn peq" id="mCurto">Descanso curto</button><button class="btn peq" id="mLongo">Descanso longo</button>` : `<button class="btn peq" id="mLongo">Descansar 8 h (preparar)</button>`}</div></section>` : "";
   const grupos = {};
@@ -1317,6 +1570,10 @@ function telaMagias(p) {
     : `<div class="vazio"><b>Grimório vazio</b><span>Adicione magias pelo Compêndio, filtradas pela sua classe.</span><button class="btn pri" id="irComp">Abrir o Compêndio</button></div>`;
   return `${cab}${conc}${slotsHtml}
   <section class="bloco"><div class="tit">Grimório <span class="dir">${prepara && cj && cj.prep ? `preparadas <b class="num">${nPrep}/${cj.prep}</b>` : prepara ? `preparadas <b class="num">${nPrep}</b>` : `${lista.length} magias`}</span></div>
+  ${(() => { const k = p.ed === "5e" && CONHECIDAS_5E[p.classe]; if (!k) return "";
+    const n = Math.min(20, Math.max(1, p.nivel)) - 1, nt = lista.filter(x => x.info.nv === 0).length, nm = lista.filter(x => x.info.nv > 0).length;
+    const peca = (rot, tem, max) => `<span class="${tem > max ? "excede" : ""}">${rot} <b class="num">${tem}/${max}</b></span>`;
+    return `<div class="mini-stats">${k.t ? peca("Truques conhecidos", nt, k.t[n]) : ""}${k.m ? peca("Magias conhecidas", nm, k.m[n]) : ""}</div>`; })()}
   ${corpo}
   <div class="linha"><button class="btn" id="addComp">+ Do compêndio</button><button class="btn" id="addPropria">+ Magia própria</button></div></section>`;
 }
@@ -1371,7 +1628,7 @@ function conjurar(p, i) {
   if (info.nv === 0) { fim(""); return; }
   const opcoes = esp.filter(s => s.nv >= info.nv && s.nv > 0).map(s => ({ chave: "s" + s.nv, rot: `${s.nv}º nível`, resta: s.total - (p.slotsUsados[s.nv] || 0), nv: s.nv }));
   if (pacto && pacto.nv >= info.nv) opcoes.push({ chave: "pacto", rot: `Pacto (${pacto.nv}º)`, resta: pacto.total - p.pactoUsado });
-  if (pacto) pacto.arcanos.filter(nv => nv === info.nv).forEach(nv => opcoes.push({ chave: "arc" + nv, rot: `Arcano Místico ${nv}º`, resta: p.arcanosUsados.includes(nv) ? 0 : 1 }));
+  if (pacto) pacto.arcanos.filter(nv => nv === info.nv).forEach(nv => opcoes.push({ chave: "arc" + nv, rot: `Arcana Mística ${nv}º`, resta: p.arcanosUsados.includes(nv) ? 0 : 1 }));
   const s = info.s;
   const sobe = p.ed === "5e" && s && s.e5 && /por nível acima|mais (dardos|feixes)|\+1 (raio|dardo)/i.test(s.e5.r);
   folha(`<h3>${esc(info.nome)}</h3><p class="muted" style="margin:0">${esc(info.r)}</p>
@@ -1402,7 +1659,7 @@ function cartaoMagia(s, ed) {
     <p style="margin:0;font-size:1.05rem">${esc(dd.r)}</p>
     <dl><dt>Nível</dt><dd>${esc(nivel)}</dd><dt>Tempo</dt><dd>${esc(dd.t)}</dd><dt>Alcance</dt><dd>${esc(dd.al)}</dd><dt>Componentes</dt><dd>${esc(dd.c)}</dd><dt>Duração</dt><dd>${esc(dd.d)}</dd>
     ${ed === "3.5" ? `<dt>Resistência</dt><dd>${esc(dd.sv || "—")}</dd>` : `<dt>Classes</dt><dd>${esc(classes)}</dd>`}</dl>
-    <div class="outra-ed">${outra ? `No ${ed === "5e" ? "3.5" : "5e"}: ${esc(outra.r)}` : `Não existe no ${ed === "5e" ? "3.5" : "5e"}.`}</div>
+    <div class="outra-ed">${outra ? `No ${ed === "5e" ? "3.5" : "5e"}: ${esc(outra.r)}` : s.so5e ? "Versão 3.5 ainda não cadastrada no app." : `Não existe no ${ed === "5e" ? "3.5" : "5e"}.`}</div>
     <p class="muted" style="margin:0;font-size:.8rem">${esc(s.en)} · resumo próprio; confira o texto completo no livro.</p></div>`;
 }
 function verMagiaGrimorio(p, i) {
@@ -1746,7 +2003,7 @@ function editarPersonagem(p, edPadrao) {
       <label class="campo">Nível<input type="number" id="pNivel" min="1" max="20" value="${base.nivel}"></label>
       <label class="campo">Raça<select id="pRaca">${opts(ed === "5e" ? RACAS_5E : RACAS_35, base.raca)}${(ed === "5e" ? RACAS_5E : RACAS_35)[base.raca] ? "" : `<option selected>${esc(base.raca)}</option>`}</select></label>
       <label class="campo">${ed === "5e" ? "Subclasse" : "Domínios / notas"}<input type="text" id="pSub" value="${esc(base.subclasse || "")}"></label>
-      ${ed === "5e" ? `<label class="campo">Antecedente<input type="text" id="pAnt" value="${esc(base.antecedente || "")}" placeholder="Acólito, Sábio, Soldado…"></label>` : ""}
+      ${ed === "5e" ? `<label class="campo">Antecedente<input type="text" id="pAnt" list="listaAnt" value="${esc(base.antecedente || "")}" placeholder="Acólito, Sábio, Soldado…"><datalist id="listaAnt">${Object.keys(ANTECEDENTES_5E).map(a => `<option value="${a}">${ANTECEDENTES_5E[a].join(" e ")}</option>`).join("")}</datalist></label>` : ""}
       <label class="campo">Tendência<input type="text" id="pAli" value="${esc(base.alinhamento || "")}" placeholder="Leal e Bom…"></label>
       <label class="campo">Deslocamento<input type="text" id="pDes" value="${esc(base.desloc || "9 m")}"></label>
     </div>
@@ -1774,8 +2031,12 @@ function editarPersonagem(p, edPadrao) {
     $("#pPadrao", f).onclick = () => [15, 14, 13, 12, 10, 8].forEach((v, i) => $("#pa-" + ATR[i], f).value = v);
     const pr = $("#pRacial", f); if (pr) pr.onclick = () => { const r = (ed === "5e" ? RACAS_5E : RACAS_35)[$("#pRaca", f).value] || {}; ATR.forEach(a => $("#pa-" + a, f).value = (+$("#pa-" + a, f).value || 10) + (r[a] || 0)); pr.disabled = true; };
     $("#pSug", f).onclick = () => $("#pPv", f).value = pvSugerido(ed, $("#pClasse", f).value, +$("#pNivel", f).value || 1, +$("#pa-CON", f).value || 10);
+    if (ed === "5e") $("#pRaca", f).addEventListener("change", () => { $("#pDes", f).value = deslocRaca5e($("#pRaca", f).value); });
+    const antAntes = base.antecedente || "";
     $("#pOk", f).onclick = () => {
       ler(f); if (!base.nome.trim()) { $("#pNome", f).focus(); return; }
+      const pAnt = ed === "5e" && ANTECEDENTES_5E[base.antecedente];
+      if (pAnt && (novo || base.antecedente !== antAntes)) { base.pericias = base.pericias || {}; pAnt.forEach(x => { if (!base.pericias[x]) base.pericias[x] = 1; }); setTimeout(() => aviso(`${base.antecedente}: proficiência em ${pAnt.join(" e ")}.`), 50); }
       if (novo) {
         const n = normalizar(Object.assign(base, { id: "p" + Date.now().toString(36), ed, exemplo: false, magias: [], slotsUsados: {}, conc: null, xp: xpPara(ed, base.nivel) || 0 }));
         n.pv.atual = n.pv.max; E.pers.push(n); E.ativo = n.id; E.aba = "ficha";
