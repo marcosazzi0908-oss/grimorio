@@ -232,6 +232,14 @@ button.stat { font: inherit; }
 .c35 .barra i.xpbar { background: var(--gold); }
 .insp { border: 1.5px solid var(--gold); color: var(--gold); background: none; border-radius: 99px; padding: 5px 14px; min-height: 34px; font-weight: 700; }
 .insp.on { background: var(--gold); color: var(--surface); }
+/* recursos de classe */
+.tag.cls { color: var(--accent); border-color: var(--accent); font-family: var(--f-body); font-size: .62rem; text-transform: uppercase; letter-spacing: .05em; vertical-align: 2px; }
+.rec.info b { font-weight: 600; }
+.pool { display: flex; gap: 4px; align-items: center; }
+.pool b { min-width: 4.2em; text-align: center; font-size: 1.05rem; }
+.pool .btn.peq { padding: 4px 8px; min-width: 38px; }
+.prev-rec { display: grid; gap: 6px; background: var(--surface-2); border: 1px dashed var(--line); border-radius: 10px; padding: 8px 10px; }
+.chip-rec { border: 1px solid var(--accent); color: var(--ink); border-radius: 99px; padding: 3px 10px; font-size: .85rem; }
 /* mesa */
 .rodada { font: 600 1.5rem/1.1 var(--f-display); }
 .vez-de { font-size: 1.1rem; }
@@ -573,6 +581,97 @@ function conjuracaoDe(p) {
   return { atr, cdBase: 10 + m, cd: nv => 10 + nv + m };
 }
 
+// ---------- Recursos de classe ----------
+// Cada recurso: { chave, nome, max, recarga: "curto" | "longo", pool (reserva de pontos, mostra número em vez de gemas), info }
+const porNivel = (n, tabela) => { let v = 0; tabela.forEach(([l, x]) => { if (n >= l) v = x; }); return v; };
+function recursosDaClasse(p) {
+  const n = Math.min(20, Math.max(1, p.nivel | 0)), m = a => mod((p.atr || {})[a]), out = [];
+  const add = (chave, nome, max, recarga, extra) => { if (max > 0) out.push(Object.assign({ chave, nome, max, recarga }, extra || {})); };
+  if (p.ed === "5e") {
+    switch (p.classe) {
+      case "Bárbaro": {
+        const usos = porNivel(n, [[1, 2], [3, 3], [6, 4], [12, 5], [17, 6]]), dano = porNivel(n, [[1, 2], [9, 3], [16, 4]]);
+        if (n >= 20) add("furia", `Fúria (+${dano} de dano) · ilimitada`, 0, "longo");
+        else add("furia", `Fúria (+${dano} de dano)`, usos, "longo");
+        if (n >= 20) out.push({ chave: "furia", nome: `Fúria (+${dano} de dano)`, max: 0, recarga: "longo", info: "Usos ilimitados no 20º nível." });
+        break; }
+      case "Bardo": {
+        const dado = porNivel(n, [[1, 6], [5, 8], [10, 10], [15, 12]]);
+        add("inspiracao-bardo", `Inspiração de Bardo (d${dado})`, Math.max(1, m("CAR")), n >= 5 ? "curto" : "longo", n >= 5 ? { info: "Fonte de Inspiração: volta no descanso curto." } : null);
+        break; }
+      case "Clérigo":
+        add("canalizar", "Canalizar Divindade", porNivel(n, [[2, 1], [6, 2], [18, 3]]), "curto");
+        if (n >= 10) add("intervencao", "Intervenção Divina (chance = nível em d100)", 1, "longo", { info: "Se funcionar, só pode tentar de novo depois de 7 dias." });
+        break;
+      case "Druida":
+        if (n >= 2 && n < 20) add("forma-selvagem", `Forma Selvagem (ND máx. ${n >= 8 ? 1 : n >= 4 ? "1/2" : "1/4"})`, 2, "curto");
+        break;
+      case "Feiticeiro":
+        if (n >= 2) add("pontos-feiticaria", "Pontos de Feitiçaria", n, "longo", { pool: true });
+        break;
+      case "Guerreiro":
+        add("retomar-folego", `Retomar o Fôlego (1d10+${n} PV)`, 1, "curto");
+        add("surto-acao", "Surto de Ação", porNivel(n, [[2, 1], [17, 2]]), "curto");
+        add("indomavel", "Indomável (rerrolar resistência)", porNivel(n, [[9, 1], [13, 2], [17, 3]]), "longo");
+        break;
+      case "Ladino":
+        add("ataque-furtivo", `Ataque Furtivo ${Math.ceil(n / 2)}d6`, 0, "longo");
+        out.push({ chave: "ataque-furtivo", nome: `Ataque Furtivo ${Math.ceil(n / 2)}d6`, max: 0, recarga: "longo", info: "Uma vez por turno, com vantagem ou aliado adjacente ao alvo." });
+        if (n >= 20) add("golpe-sorte", "Golpe de Sorte", 1, "curto");
+        break;
+      case "Mago":
+        add("recuperacao-arcana", `Recuperação Arcana (até ${Math.ceil(n / 2)} níveis de espaço)`, 1, "longo", { info: "Num descanso curto, uma vez por dia." });
+        break;
+      case "Monge":
+        if (n >= 2) add("ki", `Pontos de Ki (CD ${8 + prof5(n) + m("SAB")})`, n, "curto", { pool: true });
+        out.push({ chave: "artes-marciais", nome: `Artes Marciais d${porNivel(n, [[1, 4], [5, 6], [11, 8], [17, 10]])}`, max: 0, recarga: "longo", info: "Dado de dano desarmado do monge." });
+        break;
+      case "Paladino":
+        add("sentido-divino", "Sentido Divino", 1 + Math.max(0, m("CAR")), "longo");
+        add("cura-maos", "Cura pelas Mãos (PV)", 5 * n, "longo", { pool: true });
+        if (n >= 3) add("canalizar", "Canalizar Divindade", 1, "curto");
+        break;
+      case "Patrulheiro":
+        break;
+      case "Bruxo":
+        if (n >= 11) out.push({ chave: "arcano-info", nome: "Arcanos Místicos", max: 0, recarga: "longo", info: "Controlados na aba Magias, junto do pacto." });
+        break;
+    }
+  } else {
+    switch (p.classe) {
+      case "Bárbaro":
+        add("furia", `Fúria (${n >= 20 ? "poderosa: +8 FOR/CON" : n >= 11 ? "maior: +6 FOR/CON" : "+4 FOR/CON"}, ${3 + m("CON") + (n >= 20 ? 4 : n >= 11 ? 1 : 0)} rodadas)`, porNivel(n, [[1, 1], [4, 2], [8, 3], [12, 4], [16, 5], [20, 6]]), "longo");
+        break;
+      case "Bardo":
+        add("musica-bardo", "Música de Bardo", n, "longo");
+        break;
+      case "Clérigo":
+        add("expulsar", "Expulsar mortos-vivos", 3 + m("CAR"), "longo");
+        break;
+      case "Druida":
+        add("forma-selvagem", `Forma Selvagem${n >= 15 ? " (Enorme)" : n >= 11 ? " (Miúdo)" : n >= 8 ? " (Grande)" : ""}`, porNivel(n, [[5, 1], [6, 2], [7, 3], [10, 4], [14, 5], [18, 6]]), "longo");
+        break;
+      case "Monge":
+        add("ataque-atordoante", "Ataque Atordoante", n + Math.floor(n / 4), "longo");
+        if (n >= 7) add("integridade", `Integridade Corporal (${2 * n} PV)`, 1, "longo");
+        break;
+      case "Paladino":
+        add("destruir-mal", `Destruir o Mal (+${Math.max(0, m("CAR"))} ataque, +${n} dano)`, porNivel(n, [[1, 1], [5, 2], [10, 3], [15, 4], [20, 5]]), "longo");
+        if (n >= 2) add("cura-maos", "Cura pelas Mãos (PV)", n * Math.max(0, m("CAR")), "longo", { pool: true });
+        if (n >= 4) add("expulsar", "Expulsar mortos-vivos (nível −3)", 3 + m("CAR"), "longo");
+        if (n >= 3) add("remover-doenca", "Remover Doença (por semana)", porNivel(n, [[6, 1], [9, 2], [12, 3], [15, 4], [18, 5]]), "longo");
+        break;
+      case "Ladino":
+        out.push({ chave: "ataque-furtivo", nome: `Ataque Furtivo +${Math.ceil(n / 2)}d6`, max: 0, recarga: "longo", info: "Contra alvo desprevenido ou flanqueado." });
+        break;
+    }
+  }
+  // remove duplicatas de chave mantendo a primeira com max > 0 (ou a informativa)
+  const vistos = new Map();
+  out.forEach(r => { const v = vistos.get(r.chave); if (!v || (v.max === 0 && r.max > 0 && !v.info)) vistos.set(r.chave, r); });
+  return [...vistos.values()];
+}
+
 // ---------- XP ----------
 const XP_5E = [0, 0, 300, 900, 2700, 6500, 14000, 23000, 34000, 48000, 64000, 85000, 100000, 120000, 140000, 165000, 195000, 225000, 265000, 305000, 355000];
 const xpPara = (ed, nivel) => nivel > 20 ? null : ed === "5e" ? XP_5E[nivel] : nivel * (nivel - 1) * 500;
@@ -628,6 +727,9 @@ function converter(orig, magiasIdx) {
   p.ed = para; p.nome = orig.nome + " (" + para + ")";
   p.slotsUsados = {}; p.pactoUsado = 0; p.arcanosUsados = []; p.conc = null; p.slotsManual = null; p.atrMagia = null;
   p.exemplo = false; p.inspiracao = false;
+  p.recursos = (orig.recursos || []).filter(r => !r.auto).map(r => Object.assign({}, r, { usado: 0 })); p.recursosOcultos = [];
+  const recNovos = recursosDaClasse(Object.assign({}, orig, { ed: para, classe: (para === "5e" ? CLASSE_35_PARA_5E : CLASSE_5E_PARA_35)[orig.classe] || orig.classe }));
+  if (recNovos.length) rel.ok.push("Recursos da classe refeitos pelo " + para + ": " + recNovos.map(r => r.nome).join(", ") + ".");
   p.xp = Math.max(xpPara(para, orig.nivel) || 0, 0);
   if (orig.xp) rel.ajuste.push(`XP ajustado para ${p.xp.toLocaleString("pt-BR")}, o mínimo do ${orig.nivel}º nível no ${para} (as tabelas são diferentes).`);
   if (para === "5e") rel.mestre.push("Escolha um antecedente (Acólito, Sábio, Soldado…): ele dá 2 perícias, idiomas ou ferramentas e um traço.");
@@ -812,7 +914,25 @@ function normalizar(p) {
   p.pv = p.pv || { max: 10, atual: 10, temp: 0 }; p.morte = p.morte || { ok: 0, mal: 0 }; p.condicoes = p.condicoes || [];
   p.ataques = p.ataques || []; p.recursos = p.recursos || []; p.magias = p.magias || []; p.slotsUsados = p.slotsUsados || {};
   p.arcanosUsados = p.arcanosUsados || []; p.dinheiro = p.dinheiro || { po: 0, pp: 0, pc: 0 }; p.pericias = p.pericias || {};
-  p.dvUsados = p.dvUsados || 0; p.textos = p.textos || {}; p.xp = +p.xp || 0; p.inspiracao = !!p.inspiracao; return p;
+  p.dvUsados = p.dvUsados || 0; p.textos = p.textos || {}; p.xp = +p.xp || 0; p.inspiracao = !!p.inspiracao;
+  sincronizarRecursos(p); return p;
+}
+
+// Recursos da classe: entram, mudam de tamanho e saem sozinhos conforme classe, nível e atributos.
+// Os criados à mão (sem .auto) nunca são mexidos. Um automático apagado vai para p.recursosOcultos.
+const semAcento = s => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+function sincronizarRecursos(p) {
+  p.recursosOcultos = p.recursosOcultos || [];
+  const alvo = recursosDaClasse(p).filter(r => !p.recursosOcultos.includes(r.chave));
+  const chaves = new Set(alvo.map(r => r.chave));
+  // adota recurso manual antigo com o mesmo nome (ex.: "Expulsar mortos-vivos" criado à mão)
+  p.recursos.forEach(r => { if (r.auto) return; const a = alvo.find(x => semAcento(x.nome).split(" ")[0] === semAcento(r.nome).split(" ")[0] && !p.recursos.some(y => y.auto === x.chave)); if (a) r.auto = a.chave; });
+  p.recursos = p.recursos.filter(r => !r.auto || chaves.has(r.auto));
+  alvo.forEach((a, ordem) => {
+    let r = p.recursos.find(x => x.auto === a.chave);
+    if (!r) { r = { auto: a.chave, usado: 0 }; const pos = p.recursos.filter(x => x.auto).length; p.recursos.splice(pos, 0, r); }
+    r.nome = a.nome; r.max = a.max; r.recarga = a.recarga; r.pool = !!a.pool; r.info = a.info || ""; r.usado = Math.min(r.usado || 0, a.max);
+  });
 }
 
 // ---------- dados ----------
@@ -984,10 +1104,7 @@ function telaFicha(p) {
   </section>
   <section class="bloco">
     <div class="tit">Recursos de classe <span class="dir"><button class="btn peq" id="novoRec">+ Recurso</button></span></div>
-    <div class="lista">${p.recursos.length ? p.recursos.map((r, i) => `<div class="rec"><div><b>${esc(r.nome)}</b><br><small class="muted">recarrega no descanso ${r.recarga === "curto" ? "curto" : p.ed === "5e" ? "longo" : "diário"}</small></div>
-      <div class="linha"><div class="gemas">${Array.from({ length: r.max }, (_, k) => `<button class="gema ${k < r.usado ? "usada" : ""}" data-rec="${i}" data-k="${k}" aria-label="Uso ${k + 1}">${GEMA}</button>`).join("")}</div>
-      <button class="x" data-delrec="${i}" aria-label="Remover ${esc(r.nome)}">×</button></div></div>`).join("")
-      : `<p class="muted" style="margin:0">Fúria, Inspiração de Bardo, Canalizar Divindade, Expulsar Mortos-Vivos…</p>`}</div>
+    ${htmlRecursos(p, true)}
   </section>
   <section class="bloco">
     <div class="tit">Condições</div>
@@ -1000,6 +1117,27 @@ function telaFicha(p) {
     <textarea id="notas" aria-label="Notas e inventário">${esc(p.notas || "")}</textarea>
   </section>
   <div class="linha"><button class="btn" id="editar">Editar ficha</button>${p.ed === "5e" ? `<button class="btn" id="dCurto">Descanso curto</button><button class="btn" id="dLongo">Descanso longo</button>` : `<button class="btn" id="dLongo">Descansar 8 h</button>`}</div>`;
+}
+function htmlRecursos(p, completo) {
+  const recTxt = r => r.recarga === "curto" ? "descanso curto" : p.ed === "5e" ? "descanso longo" : "por dia";
+  const lin = p.recursos.map((r, i) => {
+    const tag = r.auto ? `<span class="tag cls">${esc(p.classe)}</span>` : "";
+    const x = completo ? `<button class="x" data-delrec="${i}" aria-label="Remover ${esc(r.nome)}">×</button>` : "";
+    if (!r.max) return `<div class="rec info"><div><b>${esc(r.nome)}</b> ${tag}${r.info ? `<br><small class="muted">${esc(r.info)}</small>` : ""}</div>${x}</div>`;
+    const ctl = r.pool || r.max > 10
+      ? `<div class="pool"><button class="btn peq" data-pool="${i}" data-q="${r.max >= 20 ? 5 : 1}" aria-label="Gastar">−${r.max >= 20 ? 5 : 1}</button><button class="btn peq" data-pool="${i}" data-q="1" aria-label="Gastar 1">−1</button>
+         <b class="num">${r.max - r.usado}<small class="muted">/${r.max}</small></b><button class="btn peq" data-pool="${i}" data-q="-1" aria-label="Devolver 1">+1</button></div>`
+      : `<div class="gemas">${Array.from({ length: r.max }, (_, k) => `<button class="gema ${k < r.usado ? "usada" : ""}" data-rec="${i}" data-k="${k}" aria-label="Uso ${k + 1}">${GEMA}</button>`).join("")}</div>`;
+    return `<div class="rec"><div><b>${esc(r.nome)}</b> ${tag}<br><small class="muted">volta: ${recTxt(r)}${completo && r.info ? " · " + esc(r.info) : ""}</small></div><div class="linha">${ctl}${x}</div></div>`;
+  }).join("");
+  const ocultos = completo && (p.recursosOcultos || []).length ? `<button class="btn peq" id="recRestaura">Mostrar de novo os recursos da classe que apaguei</button>` : "";
+  return `<div class="lista">${lin || `<p class="muted" style="margin:0">${esc(p.classe)} não tem recursos com usos contados neste nível. Use “+ Recurso” para itens e talentos.</p>`}</div>${ocultos}`;
+}
+function ligarRecursos(p, t) {
+  t.querySelectorAll("[data-rec]").forEach(b => b.onclick = () => { const r = p.recursos[+b.dataset.rec], k = +b.dataset.k; r.usado = r.usado === k + 1 ? k : k + 1; salvar(); render(); });
+  t.querySelectorAll("[data-pool]").forEach(b => b.onclick = () => { const r = p.recursos[+b.dataset.pool]; r.usado = Math.max(0, Math.min(r.max, r.usado + (+b.dataset.q))); salvar(); render(); });
+  t.querySelectorAll("[data-delrec]").forEach(b => b.onclick = () => { const r = p.recursos[+b.dataset.delrec]; if (r.auto) p.recursosOcultos.push(r.auto); p.recursos.splice(+b.dataset.delrec, 1); salvar(); render(); });
+  const rr = t.querySelector("#recRestaura"); if (rr) rr.onclick = () => { p.recursosOcultos = []; salvar(); render(); };
 }
 const GEMA = `<svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M12 2.5l7.5 7-7.5 12-7.5-12z"/></svg>`;
 
@@ -1063,8 +1201,7 @@ function ligarFichaResto(p, dv, t) {
     <button class="btn pri" id="aOk">Adicionar</button>`, f => {
     $("#aOk", f).onclick = () => { const nome = $("#aNome", f).value.trim(); if (!nome) return; p.ataques.push({ nome, bonus: $("#aBonus", f).value || "+0", dano: $("#aDano", f).value || "1d4" }); salvar(); fechar(); render(); };
   });
-  t.querySelectorAll("[data-rec]").forEach(b => b.onclick = () => { const r = p.recursos[+b.dataset.rec], k = +b.dataset.k; r.usado = r.usado === k + 1 ? k : k + 1; salvar(); render(); });
-  t.querySelectorAll("[data-delrec]").forEach(b => b.onclick = () => { p.recursos.splice(+b.dataset.delrec, 1); salvar(); render(); });
+  ligarRecursos(p, t);
   $("#novoRec").onclick = () => folha(`<h3>Novo recurso</h3>
     <label class="campo">Nome<input type="text" id="rNome" placeholder="Fúria, Canalizar Divindade…"></label>
     <div class="grade2"><label class="campo">Usos<input type="number" id="rMax" value="2" min="1" max="20"></label>
@@ -1504,7 +1641,7 @@ function painelRapido(p) {
     ${gemas ? `<div class="espacos">${gemas}</div>` : ""}
     <div class="linha">${p.ataques.map((a, i) => `<button class="btn" data-qatq="${i}">${esc(a.nome)} <span class="num muted">${esc(a.bonus)}</span></button>`).join("")}
       ${p.magias.length ? `<button class="btn pri" id="qConj">Conjurar…</button>` : ""}</div>
-    ${p.recursos.length ? `<div class="lista">${p.recursos.map((r, i) => `<div class="rec"><b>${esc(r.nome)}</b><div class="gemas">${Array.from({ length: r.max }, (_, k) => `<button class="gema ${k < r.usado ? "usada" : ""}" data-rec="${i}" data-k="${k}" aria-label="Uso ${k + 1}">${GEMA}</button>`).join("")}</div></div>`).join("")}</div>` : ""}
+    ${p.recursos.length ? htmlRecursos(p, false) : ""}
     <div class="cond">${CONDICOES.map(c => `<button class="${p.condicoes.includes(c) ? "on" : ""}" data-cond="${c}" aria-pressed="${p.condicoes.includes(c)}">${c}</button>`).join("")}</div>
   </section>`;
 }
@@ -1565,7 +1702,7 @@ ligar.mesa = p => {
     const b = e.target.closest(".gema"); if (!b) return; const tot = pactoDe(p).total;
     p.pactoUsado = b.classList.contains("usada") ? Math.max(0, p.pactoUsado - 1) : Math.min(tot, p.pactoUsado + 1); salvar(); render();
   });
-  t.querySelectorAll("[data-rec]").forEach(b => b.onclick = () => { const r = p.recursos[+b.dataset.rec], k = +b.dataset.k; r.usado = r.usado === k + 1 ? k : k + 1; salvar(); render(); });
+  ligarRecursos(p, t);
   t.querySelectorAll("[data-cond]").forEach(b => b.onclick = () => { const c = b.dataset.cond; p.condicoes = p.condicoes.includes(c) ? p.condicoes.filter(x => x !== c) : [...p.condicoes, c]; salvar(); render(); });
   t.querySelectorAll("[data-qatq]").forEach(b => b.onclick = () => {
     const a = p.ataques[+b.dataset.qatq]; rolarD20(a.nome + " (ataque)", parseInt(String(a.bonus).replace("−", "-"), 10) || 0);
@@ -1613,6 +1750,7 @@ function editarPersonagem(p, edPadrao) {
       <label class="campo">Tendência<input type="text" id="pAli" value="${esc(base.alinhamento || "")}" placeholder="Leal e Bom…"></label>
       <label class="campo">Deslocamento<input type="text" id="pDes" value="${esc(base.desloc || "9 m")}"></label>
     </div>
+    <div class="prev-rec" id="pRecPrev">${prevRecursos(ed, base.classe, base.nivel, base.atr)}</div>
     <span class="rotulo">Atributos ${novo ? "(já com os ajustes raciais)" : ""}</span>
     <div class="grade3">${ATR.map(a => `<label class="campo">${a}<input type="number" class="num" id="pa-${a}" min="1" max="30" value="${base.atr[a]}"></label>`).join("")}</div>
     <div class="linha"><button class="btn peq" id="pRolar">Rolar 4d6 (tira o menor)</button><button class="btn peq" id="pPadrao">Valores padrão 15·14·13·12·10·8</button>${novo ? `<button class="btn peq" id="pRacial">Somar ajuste racial</button>` : ""}</div>
@@ -1630,7 +1768,9 @@ function editarPersonagem(p, edPadrao) {
     f.querySelectorAll("[data-ped]").forEach(b => b.onclick = () => { ler(f); ed = b.dataset.ped; const tb = ed === "5e" ? CLASSES_5E : CLASSES_35, mp = ed === "5e" ? CLASSE_35_PARA_5E : CLASSE_5E_PARA_35;
       if (!tb[base.classe]) base.classe = tb[mp[base.classe]] ? mp[base.classe] : "Guerreiro";
       if (!(ed === "5e" ? RACAS_5E : RACAS_35)[base.raca]) base.raca = "Humano"; f.innerHTML = '<div class="alca"></div>' + desenhar(); montar(f); });
-    $("#pRolar", f).onclick = () => ATR.forEach(a => $("#pa-" + a, f).value = rolarExpr("4d6kh3").total);
+    const atuPrev = () => { const atr = {}; ATR.forEach(a => atr[a] = +$("#pa-" + a, f).value || 10); $("#pRecPrev", f).innerHTML = prevRecursos(ed, $("#pClasse", f).value, Math.max(1, Math.min(20, +$("#pNivel", f).value || 1)), atr); };
+    ["#pClasse", "#pNivel"].concat(ATR.map(a => "#pa-" + a)).forEach(s => $(s, f).addEventListener("change", atuPrev));
+    $("#pRolar", f).onclick =() => ATR.forEach(a => $("#pa-" + a, f).value = rolarExpr("4d6kh3").total);
     $("#pPadrao", f).onclick = () => [15, 14, 13, 12, 10, 8].forEach((v, i) => $("#pa-" + ATR[i], f).value = v);
     const pr = $("#pRacial", f); if (pr) pr.onclick = () => { const r = (ed === "5e" ? RACAS_5E : RACAS_35)[$("#pRaca", f).value] || {}; ATR.forEach(a => $("#pa-" + a, f).value = (+$("#pa-" + a, f).value || 10) + (r[a] || 0)); pr.disabled = true; };
     $("#pSug", f).onclick = () => $("#pPv", f).value = pvSugerido(ed, $("#pClasse", f).value, +$("#pNivel", f).value || 1, +$("#pa-CON", f).value || 10);
@@ -1652,6 +1792,11 @@ function editarPersonagem(p, edPadrao) {
     if ($("#pManual", f).checked) { base.slotsManual = {}; for (let n = 0; n <= 9; n++) base.slotsManual[n] = +$("#ps-" + n, f).value || 0; } else base.slotsManual = null;
   };
   folha(desenhar(), montar);
+}
+function prevRecursos(ed, classe, nivel, atr) {
+  const rs = recursosDaClasse({ ed, classe, nivel, atr });
+  if (!rs.length) return `<span class="rotulo">Recursos da classe</span><span class="muted">Nenhum recurso com usos no ${nivel}º nível.</span>`;
+  return `<span class="rotulo">Recursos da classe (entram na ficha sozinhos)</span><div class="cond">${rs.map(r => `<span class="chip-rec">${esc(r.nome)}${r.max ? ` · <b class="num">${r.max}</b>` : ""}</span>`).join("")}</div>`;
 }
 function trocarPersonagem() {
   folha(`<h3>Personagens</h3><div>${E.pers.map(x => `<div class="pers ${x.id === E.ativo ? "ativo" : ""}"><button class="ab" data-ir="${x.id}"><b>${esc(x.nome)}</b><br><small class="muted">${esc(x.classe)} ${x.nivel} · ${x.ed === "5e" ? "5E" : "3.5"}</small></button><span class="ed ${x.ed === "5e" ? "e5" : "e35"}">${x.ed === "5e" ? "5E" : "3.5"}</span></div>`).join("")}</div>
