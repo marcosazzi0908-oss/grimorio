@@ -59,7 +59,7 @@ main { padding-block: 14px 110px; padding-left: max(16px, env(safe-area-inset-le
 
 /* abas */
 .abas { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: var(--surface); border-top: 1px solid var(--line);
-  display: grid; grid-template-columns: repeat(5, 1fr);
+  display: grid; grid-template-columns: repeat(6, 1fr);
   padding-bottom: env(safe-area-inset-bottom, 0px); padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); }
 .abas button { background: none; border: 0; padding: 8px 2px 9px; display: grid; justify-items: center; gap: 2px; color: var(--muted); font-size: .78rem; }
 .abas svg { width: 24px; height: 24px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
@@ -232,6 +232,26 @@ button.stat { font: inherit; }
 .c35 .barra i.xpbar { background: var(--gold); }
 .insp { border: 1.5px solid var(--gold); color: var(--gold); background: none; border-radius: 99px; padding: 5px 14px; min-height: 34px; font-weight: 700; }
 .insp.on { background: var(--gold); color: var(--surface); }
+/* mesa */
+.rodada { font: 600 1.5rem/1.1 var(--f-display); }
+.vez-de { font-size: 1.1rem; }
+.vez-de b { color: var(--accent); font-family: var(--f-display); font-size: 1.35rem; }
+.lista-comb { display: grid; gap: 6px; }
+.comb { display: grid; grid-template-columns: 3.6em 1fr auto auto; gap: 8px; align-items: center; padding: 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-2); }
+.comb.pc { border-left: 4px solid var(--accent); }
+.comb.npc { border-left: 4px solid var(--blood); }
+.comb.vez { outline: 2px solid var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--surface)); }
+.comb.caido { opacity: .5; }
+.comb .inic { padding: 4px; min-height: 36px; text-align: center; font-weight: 700; }
+.cnome { min-width: 0; display: grid; gap: 3px; }
+.cnome b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cnome small { font-size: .78rem; }
+.barra.fina { height: 4px; }
+.pvb { min-width: 4.4em; }
+.mini-stats { display: flex; gap: 12px; flex-wrap: wrap; font-size: .85rem; color: var(--muted); }
+.mini-stats b { color: var(--ink); }
+.esp.curta { grid-template-columns: 2.4em 1fr; }
+.abas button { font-size: .72rem; }
 @media (max-width: 520px) { .grade2.resp { grid-template-columns: 1fr; } }
 @media (max-width: 420px) { .faixa { gap: 4px; } .stat b { font-size: 1.05rem; } .stat span { font-size: .6rem; letter-spacing: .04em; } }
 </style>
@@ -244,6 +264,7 @@ button.stat { font: inherit; }
 <main id="tela" aria-live="polite"></main>
 <nav class="abas" id="abas">
   <button data-aba="ficha"><svg viewBox="0 0 24 24"><path d="M6 3h9l3 3v15H6z"/><path d="M9 9h6M9 13h6M9 17h4"/></svg>Ficha</button>
+  <button data-aba="mesa"><svg viewBox="0 0 24 24"><path d="M5 19l9-9M14 4l6 6-3 1-4-4zM4 20l2-2M9 15l-2-2"/><path d="M19 19l-9-9M10 4L4 10l3 1 4-4z"/></svg>Mesa</button>
   <button data-aba="magias"><svg viewBox="0 0 24 24"><path d="M12 2l3 7-3 13-3-13z"/><path d="M5 12h14"/></svg>Magias</button>
   <button data-aba="compendio"><svg viewBox="0 0 24 24"><path d="M4 5c3-1.5 5-1.5 8 0v15c-3-1.5-5-1.5-8 0z"/><path d="M12 5c3-1.5 5-1.5 8 0v15c-3-1.5-5-1.5-8 0"/></svg>Compêndio</button>
   <button data-aba="dados"><svg viewBox="0 0 24 24"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 2v20M3 7l18 10M21 7L3 17"/></svg>Dados</button>
@@ -866,7 +887,7 @@ function render() {
   $("#exTopo").innerHTML = p && p.exemplo ? `<span class="chip-ex">exemplo</span>` : "";
   document.querySelectorAll("#abas button").forEach(b => b.setAttribute("aria-current", b.dataset.aba === E.aba ? "page" : "false"));
   const tela = $("#tela");
-  const fn = { ficha: telaFicha, magias: telaMagias, compendio: telaCompendio, dados: telaDados, mais: telaMais }[E.aba] || telaFicha;
+  const fn = { ficha: telaFicha, mesa: telaMesa, magias: telaMagias, compendio: telaCompendio, dados: telaDados, mais: telaMais }[E.aba] || telaFicha;
   if (!p && (E.aba === "ficha" || E.aba === "magias")) { tela.innerHTML = vazioSemPersonagem(); ligarVazio(); return; }
   tela.innerHTML = fn(p);
   ligar[E.aba] && ligar[E.aba](p);
@@ -985,9 +1006,21 @@ const GEMA = `<svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M12
 const ligar = {};
 ligar.ficha = p => {
   const dv = derivados(p), t = $("#tela");
+  ligarPV(p, t);
+  t.querySelectorAll(".morte .pips").forEach(g => g.onclick = e => {
+    const b = e.target.closest("button"); if (!b) return; const k = g.dataset.m, i = +b.dataset.i;
+    p.morte[k] = p.morte[k] === i + 1 ? i : i + 1; salvar(); render();
+  });
+  const rm = $("#rolarMorte"); if (rm) rm.onclick = () => rolarMorte(p);
+  ligarFichaResto(p, dv, t);
+};
+function ligarPV(p, t) {
   t.querySelectorAll("[data-pv]").forEach(b => b.onclick = () => {
     const q = Math.abs(parseInt($("#pvQtd").value, 10)); if (!q) { $("#pvQtd").focus(); return; }
-    const k = b.dataset.pv;
+    aplicarPV(p, b.dataset.pv, q); salvar(); render();
+  });
+}
+function aplicarPV(p, k, q) {
     if (k === "dano") {
       let r = q; const tp = Math.min(p.pv.temp || 0, r); p.pv.temp -= tp; r -= tp; p.pv.atual -= r;
       if (p.ed === "5e") {
@@ -998,13 +1031,8 @@ ligar.ficha = p => {
     }
     if (k === "cura") { if (p.pv.atual <= 0) p.morte = { ok: 0, mal: 0 }; p.pv.atual = Math.min(p.pv.max, Math.max(p.pv.atual, 0) + q); }
     if (k === "temp") p.pv.temp = Math.max(p.pv.temp || 0, q);
-    salvar(); render();
-  });
-  t.querySelectorAll(".morte .pips").forEach(g => g.onclick = e => {
-    const b = e.target.closest("button"); if (!b) return; const k = g.dataset.m, i = +b.dataset.i;
-    p.morte[k] = p.morte[k] === i + 1 ? i : i + 1; salvar(); render();
-  });
-  const rm = $("#rolarMorte"); if (rm) rm.onclick = () => {
+}
+function rolarMorte(p) {
     const v = d(20);
     if (v === 20) { p.pv.atual = 1; p.morte = { ok: 0, mal: 0 }; }
     else if (v === 1) p.morte.mal = Math.min(3, p.morte.mal + 2);
@@ -1012,7 +1040,8 @@ ligar.ficha = p => {
     registrar("Teste contra a morte", v, v === 20 ? "recupera 1 PV" : v === 1 ? "duas falhas" : v >= 10 ? "sucesso" : "falha", v === 20 ? "crit" : v === 1 ? "falha" : "");
     if (p.morte.ok >= 3) { aviso("Estável."); } if (p.morte.mal >= 3) aviso("Três falhas: o personagem morreu.");
     salvar(); render();
-  };
+}
+function ligarFichaResto(p, dv, t) {
   t.querySelectorAll("[data-rola]").forEach(b => b.onclick = () => b.dataset.rola === "inic" ? rolarD20("Iniciativa", dv.inic) : rolarD20("Agarrar", dv.agarrar));
   t.querySelectorAll("[data-atr]").forEach(b => b.onclick = () => rolarD20("Teste de " + ATR_NOME[b.dataset.atr], dv.mods[b.dataset.atr]));
   t.querySelectorAll("[data-save]").forEach(b => b.onclick = () => { const s = dv.saves.find(x => x.nome === b.dataset.save); rolarD20("Resistência: " + b.textContent.replace(/base.*/, "").trim(), s.total); });
@@ -1411,6 +1440,161 @@ function mostrarConversao(orig) {
   });
 }
 
+// ======================= MESA (combate) =======================
+let wakeLock = null;
+async function pedirTelaAcesa() {
+  if (!("wakeLock" in navigator)) { E.telaAcesa = false; salvar(); aviso("Este navegador não deixa manter a tela acesa."); render(); return; }
+  try {
+    wakeLock = await navigator.wakeLock.request("screen");
+    wakeLock.addEventListener("release", () => { wakeLock = null; if (E.aba === "mesa") render(); });
+  } catch (e) { E.telaAcesa = false; salvar(); aviso("Não deu para manter a tela acesa aqui. Instalado como app costuma funcionar."); }
+  if (E.aba === "mesa") render();
+}
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && E.telaAcesa && !wakeLock) pedirTelaAcesa(); });
+const combate = () => (E.combate = E.combate || { rodada: 0, vez: 0, lista: [] });
+function inicBonus(c) { if (c.pid) { const p = E.pers.find(x => x.id === c.pid); return p ? derivados(normalizar(p)).inic : 0; } return +c.bonus || 0; }
+function pvDe(c) { if (c.pid) { const p = E.pers.find(x => x.id === c.pid); return p ? { atual: p.pv.atual, max: p.pv.max, ca: p.ca, cond: p.condicoes } : null; } return { atual: c.pv, max: c.pvMax, ca: c.ca, cond: c.cond || [] }; }
+
+function telaMesa(p) {
+  const C = combate();
+  const emJogo = C.rodada > 0;
+  const atual = emJogo ? C.lista[C.vez] : null;
+  const linhas = C.lista.map((c, i) => {
+    const v = pvDe(c); if (!v) return "";
+    const pct = v.max ? Math.max(0, Math.min(100, 100 * v.atual / v.max)) : 0;
+    const caido = v.atual <= 0;
+    return `<div class="comb ${emJogo && i === C.vez ? "vez" : ""} ${c.pid ? "pc" : "npc"} ${caido ? "caido" : ""}">
+      <input class="num inic" type="number" value="${c.inic ?? ""}" placeholder="—" data-inic="${i}" aria-label="Iniciativa de ${esc(c.nome)}">
+      <div class="cnome"><b>${esc(c.nome)}</b><small class="muted">CA ${v.ca ?? "—"} · ${sinal(inicBonus(c))} inic.${v.cond.length ? " · " + esc(v.cond.join(", ")) : ""}</small>
+        <div class="barra fina"><i style="width:${pct}%"></i></div></div>
+      <button class="btn peq pvb num" data-cpv="${i}" aria-label="Mudar PV de ${esc(c.nome)}">${v.atual}/${v.max}</button>
+      <button class="x" data-crem="${i}" aria-label="Tirar ${esc(c.nome)} do combate">×</button></div>`;
+  }).join("");
+  const painel = p ? painelRapido(p) : `<section class="bloco"><div class="vazio">Crie um personagem para ver o painel rápido.</div></section>`;
+  return `<section class="bloco mesa-topo">
+    <div class="linha" style="justify-content:space-between">
+      <div><span class="rotulo">${emJogo ? "Combate" : "Preparar combate"}</span><div class="rodada">${emJogo ? `Rodada <b class="num">${C.rodada}</b>` : `${C.lista.length} na iniciativa`}</div></div>
+      <button class="insp ${E.telaAcesa && wakeLock ? "on" : ""}" id="telaAcesa" aria-pressed="${!!(E.telaAcesa && wakeLock)}">${E.telaAcesa && wakeLock ? "☀ Tela acesa" : "☾ Manter tela acesa"}</button>
+    </div>
+    ${emJogo ? `<div class="vez-de">Vez de <b>${esc(atual ? atual.nome : "—")}</b></div>
+      <div class="linha"><button class="btn" id="cVolta" aria-label="Turno anterior">◀</button><button class="btn pri" id="cProx" style="flex:1">Próximo turno ▶</button></div>`
+      : `<button class="btn pri" id="cIniciar" ${C.lista.length ? "" : "disabled"}>Ordenar e começar</button>`}
+  </section>
+  <section class="bloco"><div class="tit">Iniciativa <span class="dir">${C.lista.length ? `<button class="btn peq" id="cRolar">Rolar d20 de quem falta</button>` : ""}</span></div>
+    <div class="lista-comb">${linhas || `<p class="muted" style="margin:0">Adicione os personagens e os monstros. Digite a iniciativa que rolaram na mesa ou deixe o app rolar.</p>`}</div>
+    <div class="linha"><button class="btn" id="cAddPc">+ Personagens</button><button class="btn" id="cAddM">+ Monstros</button>${C.lista.length ? `<button class="btn perigo" id="cFim">Encerrar combate</button>` : ""}</div>
+  </section>
+  ${painel}`;
+}
+function painelRapido(p) {
+  const dv = derivados(p), esp = espacosDe(p), pacto = pactoDe(p), cj = conjuracaoDe(p);
+  const pvPct = Math.max(0, Math.min(100, 100 * p.pv.atual / Math.max(1, p.pv.max)));
+  const conc = p.conc ? (() => { const m = p.magias.find(x => (x.id || (x.custom && x.custom.nome)) === p.conc); const inf = m ? infoMagia(m, p) : null; return inf ? inf.nome : p.conc; })() : null;
+  const gemas = esp.filter(s => s.nv > 0).map(s => { const u = Math.min(s.total, p.slotsUsados[s.nv] || 0);
+    return `<div class="esp curta"><span class="nv">${s.nv}º</span><div class="gemas" data-nv="${s.nv}">${Array.from({ length: s.total }, (_, k) => `<button class="gema ${k >= s.total - u ? "usada" : ""}" aria-label="Espaço de ${s.nv}º nível">${GEMA}</button>`).join("")}</div></div>`; }).join("")
+    + (pacto ? `<div class="esp curta"><span class="nv">P${pacto.nv}</span><div class="gemas" data-pacto="1">${Array.from({ length: pacto.total }, (_, k) => `<button class="gema ${k >= pacto.total - p.pactoUsado ? "usada" : ""}" aria-label="Espaço de pacto">${GEMA}</button>`).join("")}</div></div>` : "");
+  return `<section class="bloco"><div class="tit">${esc(p.nome.split(" ")[0])} <span class="ed ${p.ed === "5e" ? "e5" : "e35"}" style="font-size:.65rem">${p.ed === "5e" ? "5E" : "3.5"}</span><span class="dir"><button class="btn peq" id="pTroca">Trocar</button></span></div>
+    <div class="pv"><div class="val num">${p.pv.atual}<small>/${p.pv.max}</small>${p.pv.temp ? `<small style="color:var(--gem)"> +${p.pv.temp}</small>` : ""}</div>
+      <div style="display:grid;gap:6px"><div class="barra"><i style="width:${pvPct}%"></i></div>
+      <div class="mini-stats num"><span>CA <b>${p.ca}</b></span><span>Inic. <b>${sinal(dv.inic)}</b></span>${cj ? `<span>CD <b>${p.ed === "5e" ? cj.cd : cj.cdBase + "+nv"}</b></span>` : ""}</div></div></div>
+    <div class="pvctl"><input type="number" id="pvQtd" inputmode="numeric" placeholder="Quantia" aria-label="Quantia de PV">
+      <button class="btn perigo" data-pv="dano">Dano</button><button class="btn" data-pv="cura">Cura</button><button class="btn" data-pv="temp">Temp.</button></div>
+    ${p.ed === "5e" && p.pv.atual <= 0 ? `<button class="btn" id="rolarMorte">Teste contra a morte (${p.morte.ok}✓ ${p.morte.mal}✗)</button>` : ""}
+    ${conc ? `<div class="conc"><span>Concentrando em <b>${esc(conc)}</b></span><span class="linha" style="margin-left:auto"><button class="btn peq" id="tConc">Teste</button><button class="btn peq" id="fimConc">Encerrar</button></span></div>` : ""}
+    ${gemas ? `<div class="espacos">${gemas}</div>` : ""}
+    <div class="linha">${p.ataques.map((a, i) => `<button class="btn" data-qatq="${i}">${esc(a.nome)} <span class="num muted">${esc(a.bonus)}</span></button>`).join("")}
+      ${p.magias.length ? `<button class="btn pri" id="qConj">Conjurar…</button>` : ""}</div>
+    ${p.recursos.length ? `<div class="lista">${p.recursos.map((r, i) => `<div class="rec"><b>${esc(r.nome)}</b><div class="gemas">${Array.from({ length: r.max }, (_, k) => `<button class="gema ${k < r.usado ? "usada" : ""}" data-rec="${i}" data-k="${k}" aria-label="Uso ${k + 1}">${GEMA}</button>`).join("")}</div></div>`).join("")}</div>` : ""}
+    <div class="cond">${CONDICOES.map(c => `<button class="${p.condicoes.includes(c) ? "on" : ""}" data-cond="${c}" aria-pressed="${p.condicoes.includes(c)}">${c}</button>`).join("")}</div>
+  </section>`;
+}
+ligar.mesa = p => {
+  const C = combate(), t = $("#tela");
+  const bt = $("#telaAcesa");
+  if (bt) bt.onclick = () => { if (E.telaAcesa && wakeLock) { E.telaAcesa = false; salvar(); wakeLock.release(); wakeLock = null; render(); } else { E.telaAcesa = true; salvar(); pedirTelaAcesa(); } };
+  t.querySelectorAll("[data-inic]").forEach(i => i.onchange = () => { C.lista[+i.dataset.inic].inic = i.value === "" ? null : +i.value; salvar(); });
+  t.querySelectorAll("[data-crem]").forEach(b => b.onclick = () => { const i = +b.dataset.crem; C.lista.splice(i, 1); if (C.vez >= C.lista.length) C.vez = 0; if (i < C.vez) C.vez--; if (!C.lista.length) C.rodada = 0; salvar(); render(); });
+  t.querySelectorAll("[data-cpv]").forEach(b => b.onclick = () => pvCombatente(+b.dataset.cpv));
+  const ini = $("#cIniciar"); if (ini) ini.onclick = () => {
+    C.lista.forEach(c => { if (c.inic == null) { const b = inicBonus(c); c.inic = d(20) + b; } });
+    C.lista.sort((a, b) => b.inic - a.inic || inicBonus(b) - inicBonus(a)); C.rodada = 1; C.vez = 0; salvar(); render();
+    aviso(`Rodada 1: ${C.lista[0].nome} começa.`);
+  };
+  const ro = $("#cRolar"); if (ro) ro.onclick = () => { let n = 0; C.lista.forEach(c => { if (c.inic == null) { c.inic = d(20) + inicBonus(c); n++; } }); salvar(); render(); aviso(n ? `${n} iniciativa(s) rolada(s).` : "Todos já têm iniciativa."); };
+  const px = $("#cProx"); if (px) px.onclick = () => { C.vez++; if (C.vez >= C.lista.length) { C.vez = 0; C.rodada++; } salvar(); render();
+    const c = C.lista[C.vez]; aviso(C.vez === 0 ? `Rodada ${C.rodada}: vez de ${c.nome}` : `Vez de ${c.nome}`); };
+  const vt = $("#cVolta"); if (vt) vt.onclick = () => { if (C.vez === 0) { if (C.rodada > 1) { C.rodada--; C.vez = C.lista.length - 1; } } else C.vez--; salvar(); render(); };
+  const fim = $("#cFim"); if (fim) fim.onclick = () => confirmar("Encerrar combate?", "A lista de iniciativa e os monstros saem da Mesa. Os PV dos personagens ficam como estão.", "Encerrar", () => { E.combate = { rodada: 0, vez: 0, lista: [] }; salvar(); render(); });
+  $("#cAddPc").onclick = () => {
+    const fora = E.pers.filter(x => !C.lista.some(c => c.pid === x.id));
+    if (!fora.length) { aviso("Todos os personagens já estão no combate."); return; }
+    folha(`<h3>Quem entra no combate?</h3><div>${fora.map(x => `<label class="linha pers" style="grid-template-columns:auto 1fr"><input type="checkbox" value="${x.id}" ${p && x.id === p.id ? "checked" : ""}> <span><b>${esc(x.nome)}</b> <small class="muted">${esc(x.classe)} ${x.nivel}</small></span></label>`).join("")}</div>
+      <button class="btn pri" id="pcOk">Adicionar</button>`, f => {
+      $("#pcOk", f).onclick = () => { f.querySelectorAll("input:checked").forEach(i => { const x = E.pers.find(y => y.id === i.value); C.lista.push({ pid: x.id, nome: x.nome.split(" ")[0], inic: null }); }); salvar(); fechar(); render(); };
+    });
+  };
+  $("#cAddM").onclick = () => folha(`<h3>Monstros e PdMs</h3>
+    <label class="campo">Nome<input type="text" id="mNome" placeholder="Goblin"></label>
+    <div class="grade2"><label class="campo">Quantos<input type="number" id="mQtd" min="1" max="20" value="3"></label>
+    <label class="campo">Bônus de iniciativa<input type="number" id="mIni" value="2"></label>
+    <label class="campo">PV (número ou dados)<input type="text" id="mPv" value="2d6" placeholder="7 ou 2d6"></label>
+    <label class="campo">CA<input type="number" id="mCa" value="15"></label></div>
+    <p class="muted" style="margin:0;font-size:.85rem">Com dados no PV, cada um rola o seu. Vários do mesmo tipo ganham número: Goblin 1, Goblin 2…</p>
+    <button class="btn pri" id="mOk">Adicionar</button>`, f => {
+    $("#mOk", f).onclick = () => {
+      const nome = $("#mNome", f).value.trim() || "Monstro", q = Math.max(1, Math.min(20, +$("#mQtd", f).value || 1));
+      const pvTxt = $("#mPv", f).value.trim() || "1";
+      for (let k = 1; k <= q; k++) {
+        const r = rolarExpr(pvTxt); const pv = Math.max(1, r ? r.total : +pvTxt || 1);
+        C.lista.push({ nome: q > 1 ? `${nome} ${k}` : nome, bonus: +$("#mIni", f).value || 0, pv, pvMax: pv, ca: +$("#mCa", f).value || 10, inic: C.rodada > 0 ? d(20) + (+$("#mIni", f).value || 0) : null, cond: [] });
+      }
+      salvar(); fechar(); render();
+    };
+  });
+  if (!p) return;
+  ligarPV(p, t);
+  const rm = $("#rolarMorte"); if (rm) rm.onclick = () => rolarMorte(p);
+  const fc = $("#fimConc"); if (fc) fc.onclick = () => { p.conc = null; salvar(); render(); };
+  const tc = $("#tConc"); if (tc) tc.onclick = () => testeConcentracao(p);
+  $("#pTroca").onclick = () => trocarPersonagem();
+  t.querySelectorAll(".gemas[data-nv]").forEach(g => g.onclick = e => {
+    const b = e.target.closest(".gema"); if (!b) return; const nv = +g.dataset.nv, s = espacosDe(p).find(x => x.nv === nv), u = p.slotsUsados[nv] || 0;
+    p.slotsUsados[nv] = b.classList.contains("usada") ? Math.max(0, u - 1) : Math.min(s.total, u + 1); salvar(); render();
+  });
+  t.querySelectorAll(".gemas[data-pacto]").forEach(g => g.onclick = e => {
+    const b = e.target.closest(".gema"); if (!b) return; const tot = pactoDe(p).total;
+    p.pactoUsado = b.classList.contains("usada") ? Math.max(0, p.pactoUsado - 1) : Math.min(tot, p.pactoUsado + 1); salvar(); render();
+  });
+  t.querySelectorAll("[data-rec]").forEach(b => b.onclick = () => { const r = p.recursos[+b.dataset.rec], k = +b.dataset.k; r.usado = r.usado === k + 1 ? k : k + 1; salvar(); render(); });
+  t.querySelectorAll("[data-cond]").forEach(b => b.onclick = () => { const c = b.dataset.cond; p.condicoes = p.condicoes.includes(c) ? p.condicoes.filter(x => x !== c) : [...p.condicoes, c]; salvar(); render(); });
+  t.querySelectorAll("[data-qatq]").forEach(b => b.onclick = () => {
+    const a = p.ataques[+b.dataset.qatq]; rolarD20(a.nome + " (ataque)", parseInt(String(a.bonus).replace("−", "-"), 10) || 0);
+    const dn = rolarExpr(String(a.dano).split(" ")[0]); if (dn) setTimeout(() => registrar(a.nome + " (dano)", dn.total, dn.det, ""), 900);
+  });
+  const qc = $("#qConj"); if (qc) qc.onclick = () => {
+    const prepara = (p.ed === "5e" ? PREPARA_5E : PREPARA_35).includes(p.classe);
+    const lst = p.magias.map((m, i) => ({ m, i, info: infoMagia(m, p) })).filter(x => x.info && (!prepara || x.info.nv === 0 || x.m.prep)).sort((a, b) => a.info.nv - b.info.nv || a.info.nome.localeCompare(b.info.nome));
+    folha(`<h3>Conjurar</h3><div class="lista-magias">${lst.map(({ i, info }) => `<button class="magia" data-qc="${i}" style="text-align:left"><span class="tag num">${info.nv === 0 ? "T" : info.nv}</span><span class="ab"><b>${esc(info.nome)}</b><span class="meta">${esc(info.t)} · ${esc(info.al)} ${info.conc ? '<span class="tag c">C</span>' : ""}</span></span><span></span></button>`).join("")}</div>`, f => {
+      f.querySelectorAll("[data-qc]").forEach(b => b.onclick = () => conjurar(p, +b.dataset.qc));
+    });
+  };
+};
+function pvCombatente(i) {
+  const C = combate(), c = C.lista[i];
+  if (c.pid) { const p = E.pers.find(x => x.id === c.pid); if (!p) return; }
+  folha(`<h3>${esc(c.nome)}</h3><label class="campo">Quantia<input type="number" id="qPv" inputmode="numeric" placeholder="ex.: 8"></label>
+    <div class="linha"><button class="btn perigo" id="qDano" style="flex:1">Dano</button><button class="btn" id="qCura" style="flex:1">Cura</button></div>
+    ${c.pid ? "" : `<label class="campo">Condições / notas<input type="text" id="qCond" value="${esc((c.cond || []).join(", "))}" placeholder="Caído, Envenenado…"></label><button class="btn" id="qSalva">Salvar notas</button>`}`, f => {
+    const ap = k => { const q = Math.abs(+$("#qPv", f).value || 0); if (!q) { $("#qPv", f).focus(); return; }
+      if (c.pid) aplicarPV(E.pers.find(x => x.id === c.pid), k, q);
+      else c.pv = k === "dano" ? Math.max(0, c.pv - q) : Math.min(c.pvMax, c.pv + q);
+      if (!c.pid && c.pv === 0) aviso(`${c.nome} caiu.`);
+      salvar(); fechar(); render(); };
+    $("#qDano", f).onclick = () => ap("dano"); $("#qCura", f).onclick = () => ap("cura");
+    const s = $("#qSalva", f); if (s) s.onclick = () => { c.cond = $("#qCond", f).value.split(",").map(x => x.trim()).filter(Boolean); salvar(); fechar(); render(); };
+  });
+}
+
 // ---------- criar / editar personagem ----------
 function editarPersonagem(p, edPadrao) {
   const novo = !p;
@@ -1480,7 +1664,7 @@ function trocarPersonagem() {
 // ---------- início ----------
 carregar();
 E.pers.forEach(normalizar);
-if (location.hash && ["ficha", "magias", "compendio", "dados", "mais"].includes(location.hash.slice(1))) E.aba = location.hash.slice(1);
+if (location.hash && ["ficha", "mesa", "magias", "compendio", "dados", "mais"].includes(location.hash.slice(1))) E.aba = location.hash.slice(1);
 render();
 window.__grimorio = { E, MAGIAS, converter, espacosDe, derivados };
 })();
