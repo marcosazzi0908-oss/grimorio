@@ -1,0 +1,1386 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#19201E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>Grimório de Bolso</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grenze:wght@500;600;700&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: app de uma tela — barra do personagem no topo, conteúdo rolável, abas fixas embaixo; folhas (sheets) sobem de baixo. */
+:root {
+  --bg: #ECEFEC; --surface: #FFFFFF; --surface-2: #F5F7F4; --ink: #18201D; --muted: #5B6862; --line: #D3DAD5;
+  --accent: #1F7A6E; --accent-ink: #FFFFFF; --gem: #7347C9; --gem-soft: #E9E1FA; --blood: #B42638; --gold: #9A6A00;
+  --ok: #2E7D32; --warn: #A65F00; --shadow: 0 8px 28px rgba(16, 30, 26, .14);
+  --f-display: "Grenze", "Palatino Linotype", Georgia, serif;
+  --f-body: "Alegreya Sans", "Segoe UI", system-ui, sans-serif;
+  --f-num: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  --r: 12px;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0F1413; --surface: #19201E; --surface-2: #141A19; --ink: #E6ECE8; --muted: #93A29B; --line: #2A3532;
+  --accent: #4FC9B5; --accent-ink: #062520; --gem: #B39BFF; --gem-soft: #2A2245; --blood: #FF6F80; --gold: #E5B44F;
+  --ok: #7BD389; --warn: #F0A848; --shadow: 0 10px 30px rgba(0, 0, 0, .5); color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #0F1413; --surface: #19201E; --surface-2: #141A19; --ink: #E6ECE8; --muted: #93A29B; --line: #2A3532;
+  --accent: #4FC9B5; --accent-ink: #062520; --gem: #B39BFF; --gem-soft: #2A2245; --blood: #FF6F80; --gold: #E5B44F;
+  --ok: #7BD389; --warn: #F0A848; --shadow: 0 10px 30px rgba(0, 0, 0, .5); color-scheme: dark; }
+
+html, body { height: 100%; }
+body { background: var(--bg); color: var(--ink); font: 16px/1.4 var(--f-body); -webkit-tap-highlight-color: transparent; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--surface); }
+* { box-sizing: border-box; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.num { font-family: var(--f-num); font-variant-numeric: tabular-nums; }
+
+/* topo */
+.topo { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--surface); border-bottom: 1px solid var(--line);
+  padding-block: 10px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; align-items: center; gap: 10px; }
+.topo .quem { flex: 1; min-width: 0; background: none; border: 0; text-align: left; padding: 0; }
+.topo .quem b { display: block; font: 600 1.35rem/1.1 var(--f-display); letter-spacing: .01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.topo .quem small { color: var(--muted); font-size: .88rem; }
+.ed { font: 700 .72rem/1 var(--f-num); letter-spacing: .06em; padding: 5px 7px; border-radius: 6px; border: 1.5px solid currentColor; }
+.ed.e5 { color: var(--accent); } .ed.e35 { color: var(--gold); }
+.chip-ex { font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: var(--warn); border: 1px dashed var(--warn); border-radius: 6px; padding: 2px 6px; }
+
+main { padding-block: 14px 110px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  max-width: 760px; margin: 0 auto; display: grid; gap: 14px; }
+
+/* abas */
+.abas { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: var(--surface); border-top: 1px solid var(--line);
+  display: grid; grid-template-columns: repeat(5, 1fr);
+  padding-bottom: env(safe-area-inset-bottom, 0px); padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); }
+.abas button { background: none; border: 0; padding: 8px 2px 9px; display: grid; justify-items: center; gap: 2px; color: var(--muted); font-size: .78rem; }
+.abas svg { width: 24px; height: 24px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.abas button[aria-current="page"] { color: var(--accent); font-weight: 700; }
+
+/* blocos */
+.bloco { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 14px; display: grid; gap: 10px; min-width: 0; }
+.bloco > h2, .tit { font: 600 1.15rem/1.1 var(--f-display); margin: 0; display: flex; align-items: baseline; gap: 8px; letter-spacing: .01em; }
+.tit .dir { margin-left: auto; font: 500 .85rem var(--f-body); color: var(--muted); }
+.rotulo { font-size: .72rem; text-transform: uppercase; letter-spacing: .09em; color: var(--muted); }
+.muted { color: var(--muted); }
+.linha { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.btn { border: 1px solid var(--line); background: var(--surface-2); border-radius: 10px; padding: 8px 12px; min-height: 40px; }
+.btn.pri { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
+.btn.perigo { color: var(--blood); border-color: color-mix(in srgb, var(--blood) 45%, var(--line)); }
+.btn.peq { min-height: 32px; padding: 4px 10px; font-size: .9rem; }
+.btn:disabled { opacity: .45; cursor: default; }
+input[type=text], input[type=number], input[type=search], select, textarea { background: var(--surface-2); border: 1px solid var(--line); border-radius: 9px; padding: 8px 10px; min-height: 40px; width: 100%; }
+textarea { min-height: 110px; resize: vertical; }
+label.campo { display: grid; gap: 4px; font-size: .85rem; color: var(--muted); }
+label.campo > input, label.campo > select { color: var(--ink); }
+.grade2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.grade3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+
+/* PV */
+.pv { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: center; }
+.pv .val { font: 700 2.4rem/1 var(--f-num); color: var(--blood); }
+.pv .val small { font-size: 1rem; color: var(--muted); }
+.barra { height: 8px; border-radius: 99px; background: var(--surface-2); border: 1px solid var(--line); overflow: hidden; }
+.barra i { display: block; height: 100%; background: var(--blood); transition: width .25s; }
+.barra i.temp { background: var(--gem); }
+.pvctl { display: grid; grid-template-columns: 1fr repeat(3, auto); gap: 6px; }
+.pvctl input { text-align: center; }
+.morte { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; }
+.morte .pips button { width: 26px; height: 26px; border-radius: 50%; border: 2px solid currentColor; background: none; margin-right: 4px; }
+.morte .ok { color: var(--ok); } .morte .mal { color: var(--blood); }
+.morte .pips button.on { background: currentColor; }
+
+/* faixa de combate */
+.faixa { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.stat { background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 8px 4px; text-align: center; display: grid; gap: 2px; }
+button.stat { font: inherit; }
+.stat b { font: 700 1.25rem/1 var(--f-num); }
+.stat span { font-size: .68rem; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); }
+
+/* atributos: escudos */
+.atrs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.atr { background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px 10px 22px 22px; padding: 8px 4px 10px; display: grid; justify-items: center; gap: 2px; }
+.atr .s { font-size: .72rem; letter-spacing: .1em; color: var(--muted); font-weight: 700; }
+.atr .m { font: 700 1.6rem/1 var(--f-num); }
+.atr .v { font: 500 .85rem var(--f-num); color: var(--muted); border: 1px solid var(--line); border-radius: 99px; padding: 1px 9px; background: var(--surface); }
+
+/* listas (perícias, resistências) */
+.lista { display: grid; }
+.item { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; padding: 7px 0; border-top: 1px solid var(--line); }
+.item:first-child { border-top: 0; }
+.item .nm { background: none; border: 0; padding: 0; text-align: left; min-width: 0; }
+.item .nm small { color: var(--muted); margin-left: 4px; font-size: .78rem; }
+.item .tot { font: 700 1rem var(--f-num); min-width: 3ch; text-align: right; }
+.prof { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--accent); background: none; padding: 0; position: relative; }
+.prof.r1 { background: var(--accent); }
+.prof.r2 { background: var(--accent); box-shadow: 0 0 0 3px var(--surface), 0 0 0 5px var(--accent); }
+.grad { width: 62px; min-height: 34px; padding: 4px 6px; text-align: center; }
+.cols2 { columns: 2 260px; column-gap: 22px; }
+.cols2 .item { break-inside: avoid; }
+
+/* conjuração */
+.conj { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.espacos { display: grid; gap: 8px; }
+.esp { display: grid; grid-template-columns: 4.6em 1fr auto; gap: 8px; align-items: center; }
+.esp .nv { font: 600 1rem var(--f-display); }
+.gemas { display: flex; flex-wrap: wrap; gap: 6px; }
+.gema { width: 26px; height: 26px; border: 0; background: none; padding: 0; }
+.gema svg { width: 100%; height: 100%; }
+.gema .f { fill: var(--gem); stroke: var(--gem); stroke-width: 1.5; }
+.gema.usada .f { fill: transparent; stroke: var(--muted); stroke-dasharray: 2 2; }
+.esp .cont { font: 500 .85rem var(--f-num); color: var(--muted); }
+.conc { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; background: var(--gem-soft); border: 1px solid var(--gem); border-radius: var(--r); padding: 10px 12px; }
+.conc b { color: var(--gem); }
+
+/* magias */
+.nivel-cab { font: 600 1.05rem var(--f-display); color: var(--muted); margin: 6px 0 0; display: flex; gap: 8px; align-items: baseline; }
+.magia { border: 1px solid var(--line); background: var(--surface); border-radius: 10px; display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; padding: 8px 10px; }
+.magia .ab { background: none; border: 0; padding: 0; text-align: left; min-width: 0; display: grid; gap: 2px; }
+.magia .ab b { font-weight: 700; }
+.magia .meta { font-size: .8rem; color: var(--muted); display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.tag { font: 700 .66rem/1 var(--f-num); padding: 3px 5px; border-radius: 5px; border: 1px solid var(--line); color: var(--muted); }
+.tag.c { color: var(--gem); border-color: var(--gem); } .tag.r { color: var(--gold); border-color: var(--gold); }
+.estrela { width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--line); background: none; color: var(--muted); font-size: 1rem; }
+.estrela.on { background: var(--gold); border-color: var(--gold); color: var(--surface); }
+.estrela:disabled { visibility: hidden; }
+.magia.desprep { opacity: .62; }
+.lista-magias { display: grid; gap: 6px; }
+
+/* compêndio */
+.filtros { display: grid; gap: 8px; }
+.pilulas { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+.pilula { border: 1px solid var(--line); background: var(--surface); border-radius: 99px; padding: 5px 12px; white-space: nowrap; min-height: 34px; }
+.pilula[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.seg button { border: 0; background: var(--surface); padding: 8px 14px; min-height: 40px; }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); font-weight: 700; }
+
+/* detalhe de magia */
+.ficha-magia { display: grid; gap: 10px; }
+.ficha-magia dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 0; }
+.ficha-magia dt { color: var(--muted); font-size: .85rem; }
+.ficha-magia dd { margin: 0; }
+.outra-ed { border-left: 3px solid var(--gold); padding: 6px 0 6px 10px; font-size: .92rem; color: var(--muted); }
+
+/* dados */
+.dados { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.dado { aspect-ratio: 1; max-width: 100%; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); display: grid; place-items: center; font: 700 1.1rem var(--f-num); }
+.dado svg { width: 34px; height: 34px; stroke: var(--accent); fill: none; stroke-width: 1.6; }
+.dado { grid-template-rows: 1fr auto; padding: 8px 0; }
+.resultado { text-align: center; display: grid; gap: 4px; }
+.resultado .grande { font: 700 3.4rem/1 var(--f-num); }
+.resultado .grande.crit { color: var(--ok); } .resultado .grande.falha { color: var(--blood); }
+.hist { display: grid; gap: 0; font-size: .92rem; }
+.hist div { display: grid; grid-template-columns: 1fr auto; gap: 10px; padding: 6px 0; border-top: 1px solid var(--line); }
+.hist div:first-child { border-top: 0; }
+
+/* folha (bottom sheet) */
+.veu { position: fixed; inset: 0; background: rgba(5, 10, 9, .48); z-index: 40; display: flex; align-items: flex-end; justify-content: center; }
+.folha { background: var(--surface); width: 100%; max-width: 640px; max-height: 88%; overflow: auto; border-radius: 18px 18px 0 0; box-shadow: var(--shadow);
+  padding-block: 8px calc(18px + env(safe-area-inset-bottom, 0px)); padding-left: max(18px, env(safe-area-inset-left, 0px)); padding-right: max(18px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 12px; animation: sobe .22s ease-out; }
+.folha .alca { width: 44px; height: 5px; border-radius: 9px; background: var(--line); justify-self: center; }
+.folha h3 { font: 600 1.45rem/1.1 var(--f-display); margin: 0; text-wrap: balance; }
+@keyframes sobe { from { transform: translateY(40px); opacity: .4; } }
+@media (prefers-reduced-motion: reduce) { .folha { animation: none; } .barra i { transition: none; } }
+
+/* aviso de rolagem */
+.toast { position: fixed; left: 50%; transform: translateX(-50%); top: calc(env(safe-area-inset-top, 0px) + 70px); z-index: 50; background: var(--ink); color: var(--bg);
+  border-radius: 14px; padding: 10px 16px; box-shadow: var(--shadow); display: grid; gap: 2px; text-align: center; min-width: 200px; max-width: calc(100% - 32px); }
+.toast b { font: 700 1.9rem/1 var(--f-num); }
+.toast small { opacity: .8; font-family: var(--f-num); font-size: .78rem; }
+
+/* conversor */
+.rel { display: grid; gap: 6px; padding: 0; margin: 0; list-style: none; }
+.rel li { padding-left: 22px; position: relative; font-size: .95rem; }
+.rel li::before { position: absolute; left: 0; top: 0; font-weight: 700; }
+.rel.ok li::before { content: "✓"; color: var(--ok); }
+.rel.aj li::before { content: "↻"; color: var(--accent); }
+.rel.me li::before { content: "!"; color: var(--warn); left: 6px; }
+.pers { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
+.pers:first-child { border-top: 0; }
+.pers .ab { background: none; border: 0; text-align: left; padding: 0; min-width: 0; }
+.pers .ab b { font: 600 1.1rem var(--f-display); }
+.pers.ativo .ab b { color: var(--accent); }
+.vazio { text-align: center; color: var(--muted); padding: 18px 8px; display: grid; gap: 8px; justify-items: center; }
+.cond { display: flex; flex-wrap: wrap; gap: 6px; }
+.cond button { border: 1px solid var(--line); background: var(--surface-2); border-radius: 99px; padding: 4px 10px; font-size: .88rem; min-height: 32px; }
+.cond button.on { background: var(--blood); border-color: var(--blood); color: var(--surface); }
+.atq { display: grid; grid-template-columns: 1fr auto auto auto; gap: 8px; align-items: center; padding: 6px 0; border-top: 1px solid var(--line); }
+.atq:first-child { border-top: 0; }
+.rec { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; padding: 6px 0; border-top: 1px solid var(--line); }
+.rec:first-child { border-top: 0; }
+.x { background: none; border: 0; color: var(--muted); font-size: 1.1rem; width: 30px; height: 30px; }
+@media (max-width: 420px) { .faixa { gap: 4px; } .stat b { font-size: 1.05rem; } .stat span { font-size: .6rem; letter-spacing: .04em; } }
+</style>
+
+<header class="topo">
+  <button class="quem" id="btnQuem" aria-label="Trocar de personagem"><b id="nomeTopo">—</b><small id="subTopo"></small></button>
+  <span id="exTopo"></span>
+  <span class="ed" id="edTopo"></span>
+</header>
+<main id="tela" aria-live="polite"></main>
+<nav class="abas" id="abas">
+  <button data-aba="ficha"><svg viewBox="0 0 24 24"><path d="M6 3h9l3 3v15H6z"/><path d="M9 9h6M9 13h6M9 17h4"/></svg>Ficha</button>
+  <button data-aba="magias"><svg viewBox="0 0 24 24"><path d="M12 2l3 7-3 13-3-13z"/><path d="M5 12h14"/></svg>Magias</button>
+  <button data-aba="compendio"><svg viewBox="0 0 24 24"><path d="M4 5c3-1.5 5-1.5 8 0v15c-3-1.5-5-1.5-8 0z"/><path d="M12 5c3-1.5 5-1.5 8 0v15c-3-1.5-5-1.5-8 0"/></svg>Compêndio</button>
+  <button data-aba="dados"><svg viewBox="0 0 24 24"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 2v20M3 7l18 10M21 7L3 17"/></svg>Dados</button>
+  <button data-aba="mais"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c.8-3.6 3-5.4 6-5.4s5.2 1.8 6 5.4"/><path d="M16 6l2 2 3-3M17 13h4"/></svg>Grupo</button>
+</nav>
+<div id="camada"></div>
+
+<script>
+// Banco de magias do Grimório de Bolso.
+// Fonte das regras: SRD 5.1 (CC-BY-4.0) e SRD 3.5 (OGL). Os resumos são escritos aqui, não copiados.
+// Formato: [id, nome PT, nome EN, dados 5e | null, dados 3.5 | null]
+//  5e:  "nível|escola|tempo|alcance|componentes|duração|flags(C=concentração,R=ritual)|classes|resumo"
+//       classes: Ba=Bardo Bx=Bruxo Cl=Clérigo Dr=Druida Fe=Feiticeiro Ma=Mago Pa=Paladino Pt=Patrulheiro
+//  3.5: "níveis|escola|tempo|alcance|componentes|duração|resistência|resumo"
+//       níveis: Brd=Bardo Clr=Clérigo Drd=Druida FM=Feiticeiro/Mago Pal=Paladino Rgr=Ranger (ex.: "Brd2 FM3")
+// Escolas: Abj Adv Con Enc Evo Ilu Nec Tra Uni
+const MAGIAS_RAW = [
+["luz","Luz","Light","0|Evo|1 ação|Toque|V,M|1 h||Ba,Cl,Fe,Ma|Um objeto emite luz plena em 6 m e penumbra em mais 6 m.","Brd0 Clr0 Drd0 FM0|Evo|Padrão|Toque|V,M/DF|10 min/nível||Objeto brilha como uma tocha (6 m)."],
+["maos-magicas","Mãos Mágicas","Mage Hand","0|Con|1 ação|9 m|V,S|1 min||Ba,Bx,Fe,Ma|Mão espectral manipula objetos de até 5 kg a até 9 m.","Brd0 FM0|Tra|Padrão|Curto|V,S|Concentração||Move por telecinese um objeto de até 2,5 kg."],
+["prestidigitacao","Prestidigitação","Prestidigitation","0|Tra|1 ação|3 m|V,S|até 1 h||Ba,Bx,Fe,Ma|Pequenos truques: limpar, aquecer, acender uma vela, marcar, ilusão minúscula.","Brd0 FM0|Uni|Padrão|3 m|V,S|1 h||Efeitos menores: limpar, sujar, aquecer, dar sabor, criar objetos pequenos."],
+["raio-de-fogo","Raio de Fogo","Fire Bolt","0|Evo|1 ação|36 m|V,S|Instantânea||Fe,Ma|Ataque mágico à distância: 1d10 de fogo. Sobe para 2d10 (5º), 3d10 (11º), 4d10 (17º).",null],
+["raio-de-gelo","Raio de Gelo","Ray of Frost","0|Evo|1 ação|18 m|V,S|Instantânea||Fe,Ma|Ataque à distância: 1d8 de frio e −3 m de deslocamento até seu próximo turno. Sobe com o nível.","FM0|Evo|Padrão|Curto|V,S|Instantânea|Nenhuma|Raio (toque à distância): 1d3 de frio."],
+["rajada-mistica","Rajada Mística","Eldritch Blast","0|Evo|1 ação|36 m|V,S|Instantânea||Bx|Feixe de energia: ataque à distância, 1d10 de energia. Mais feixes no 5º, 11º e 17º.",null],
+["chama-sagrada","Chama Sagrada","Sacred Flame","0|Evo|1 ação|18 m|V,S|Instantânea||Cl|Alvo faz DES ou sofre 1d8 radiante; ignora cobertura. Sobe com o nível.",null],
+["orientacao","Orientação","Guidance","0|Adv|1 ação|Toque|V,S|1 min|C|Cl,Dr|Alvo soma 1d4 a um teste de atributo à escolha dele.","Clr0 Drd0|Adv|Padrão|Toque|V,S|1 min ou até usar|Von anula (inofensiva)|+1 de competência numa jogada de ataque, resistência ou perícia."],
+["resistencia","Resistência","Resistance","0|Abj|1 ação|Toque|V,S,M|1 min|C|Cl,Dr|Alvo soma 1d4 a um teste de resistência.","Brd0 Clr0 Drd0 FM0 Pal1|Abj|Padrão|Toque|V,S,M/DF|1 min|Von anula (inofensiva)|+1 de resistência nos testes de resistência."],
+["mensagem","Mensagem","Message","0|Tra|1 ação|36 m|V,S,M|1 rodada||Ba,Fe,Ma|Sussurra uma mensagem a uma criatura, que pode responder.","Brd0 FM0|Tra|Padrão|Médio|V,S,F|10 min/nível||Conversa sussurrada com uma criatura por nível."],
+["consertar","Consertar","Mending","0|Tra|1 min|Toque|V,S,M|Instantânea||Ba,Cl,Dr,Fe,Ma|Repara uma quebra ou rasgo de até 30 cm num objeto.","Brd0 Clr0 Drd0 FM0|Tra|Padrão|3 m|V,S|Instantânea|Von anula (objeto)|Repara pequenas quebras em objetos."],
+["ilusao-menor","Ilusão Menor","Minor Illusion","0|Ilu|1 ação|9 m|S,M|1 min||Ba,Bx,Fe,Ma|Cria um som ou uma imagem imóvel de até um cubo de 1,5 m. Investigação revela.",null],
+["som-fantasma","Som Fantasma","Ghost Sound",null,"Brd0 FM0|Ilu|Padrão|Curto|V,S,M|1 rodada/nível|Von desacredita|Sons ilusórios (volume de até 4 humanos por nível)."],
+["pasmar","Pasmar","Daze",null,"Brd0 FM0|Enc|Padrão|Curto|V,S,M|1 rodada|Von anula|Humanoide de até 4 DV perde a próxima ação."],
+["ler-magias","Ler Magias","Read Magic",null,"Brd0 Clr0 Drd0 FM0 Pal1 Rgr1|Adv|Padrão|Pessoal|V,S,F|10 min/nível||Lê pergaminhos e grimórios."],
+["toque-arrepiante","Toque Arrepiante","Chill Touch","0|Nec|1 ação|36 m|V,S|1 rodada||Bx,Fe,Ma|Ataque à distância: 1d8 necrótico; o alvo não recupera PV até seu próximo turno.","FM1|Nec|Padrão|Toque|V,S|Instantânea|Fort parcial|Um toque por nível: 1d6 e 1 de dano de FOR (Fort evita a FOR)."],
+["shillelagh","Shillelagh","Shillelagh","0|Tra|1 ação bônus|Toque|V,S,M|1 min||Dr|Bordão ou clava usa seu atributo de magia e causa 1d8.","Drd1|Tra|Padrão|Toque|V,S,DF|1 min/nível|Von anula (objeto)|Clava/bordão vira arma +1 com dano de duas categorias maior."],
+["produzir-chama","Produzir Chama","Produce Flame","0|Con|1 ação|Pessoal|V,S|10 min||Dr|Chama na mão ilumina; pode arremessar (ataque, 1d8 de fogo).","Drd1|Evo|Padrão|0 m|V,S|1 min/nível||Chama na mão: toque ou arremesso causa 1d6 +1/nível (máx. +5)."],
+["poupar-moribundos","Poupar os Moribundos","Spare the Dying","0|Nec|1 ação|Toque|V,S|Instantânea||Cl|Criatura viva com 0 PV fica estável.",null],
+["curar-ferimentos-minimos","Curar Ferimentos Mínimos","Cure Minor Wounds",null,"Clr0 Drd0|Con|Padrão|Toque|V,S|Instantânea|Von metade (inofensiva)|Cura 1 PV."],
+["zombaria-viciosa","Zombaria Viciosa","Vicious Mockery","0|Enc|1 ação|18 m|V|Instantânea||Ba|Insulto mágico: SAB ou 1d4 psíquico e desvantagem no próximo ataque.",null],
+["rajada-de-veneno","Rajada de Veneno","Poison Spray","0|Con|1 ação|3 m|V,S|Instantânea||Bx,Dr,Fe,Ma|Alvo faz CON ou sofre 1d12 de veneno.",null],
+["toque-chocante","Toque Chocante","Shocking Grasp","0|Evo|1 ação|Toque|V,S|Instantânea||Fe,Ma|Ataque corpo a corpo (vantagem contra armadura de metal): 1d8 elétrico e o alvo perde a reação.","FM1|Evo|Padrão|Toque|V,S|Instantânea|Nenhuma|Toque: 1d6/nível de eletricidade (máx. 5d6); +3 para acertar contra metal."],
+["espirro-acido","Espirro Ácido","Acid Splash","0|Con|1 ação|18 m|V,S|Instantânea||Fe,Ma|Um ou dois alvos vizinhos fazem DES ou sofrem 1d6 de ácido.","FM0|Con|Padrão|Curto|V,S|Instantânea|Nenhuma|Orbe de ácido (toque à distância): 1d3."],
+["taumaturgia","Taumaturgia","Thaumaturgy","0|Tra|1 ação|9 m|V|até 1 min||Cl|Sinais de poder: voz trovejante, tremores, chamas oscilam, portas batem.",null],
+["criar-agua","Criar ou Destruir Água","Create or Destroy Water","1|Tra|1 ação|9 m|V,S,M|Instantânea||Cl,Dr|Cria ou destrói até 40 litros de água.","Clr0 Drd0 Pal1|Con|Padrão|Curto|V,S|Instantânea||Cria 8 litros de água por nível."],
+["detectar-magia","Detectar Magia","Detect Magic","1|Adv|1 ação|Pessoal|V,S|10 min|CR|Ba,Cl,Dr,Fe,Ma,Pa,Pt|Sente magia a até 9 m; com uma ação, vê a aura e a escola.","Brd0 Clr0 Drd0 FM0|Adv|Padrão|18 m (cone)|V,S|Conc., até 1 min/nível||Detecta auras mágicas; em 3 rodadas, intensidade e escola."],
+["misseis-magicos","Mísseis Mágicos","Magic Missile","1|Evo|1 ação|36 m|V,S|Instantânea||Fe,Ma|Três dardos que sempre acertam, 1d4+1 de energia cada. +1 dardo por nível acima do 1º.","FM1|Evo|Padrão|Médio|V,S|Instantânea|Nenhuma|1d4+1 por míssil; 1 míssil, +1 a cada 2 níveis acima do 1º (máx. 5)."],
+["escudo-arcano","Escudo Arcano","Shield","1|Abj|1 reação|Pessoal|V,S|1 rodada||Fe,Ma|+5 na CA até seu próximo turno e imunidade a Mísseis Mágicos.","FM1|Abj|Padrão|Pessoal|V,S|1 min/nível||+4 de escudo na CA e bloqueia Mísseis Mágicos."],
+["armadura-arcana","Armadura Arcana","Mage Armor","1|Abj|1 ação|Toque|V,S,M|8 h||Fe,Ma|Alvo sem armadura fica com CA 13 + DES.","FM1|Con|Padrão|Toque|V,S,F|1 h/nível|Von anula (inofensiva)|+4 de armadura na CA."],
+["curar-ferimentos","Curar Ferimentos","Cure Wounds","1|Evo|1 ação|Toque|V,S|Instantânea||Ba,Cl,Dr,Pa,Pt|Cura 1d8 + mod. de conjuração. +1d8 por nível acima do 1º.","Brd1 Clr1 Drd1 Pal1 Rgr2|Con|Padrão|Toque|V,S|Instantânea|Von metade (inofensiva)|Curar Ferimentos Leves: 1d8 +1/nível (máx. +5). Fere mortos-vivos."],
+["curar-moderados","Curar Ferimentos Moderados","Cure Moderate Wounds",null,"Brd2 Clr2 Drd3 Pal3 Rgr3|Con|Padrão|Toque|V,S|Instantânea|Von metade (inofensiva)|Cura 2d8 +1/nível (máx. +10)."],
+["curar-graves","Curar Ferimentos Graves","Cure Serious Wounds",null,"Brd3 Clr3 Drd4 Pal4 Rgr4|Con|Padrão|Toque|V,S|Instantânea|Von metade (inofensiva)|Cura 3d8 +1/nível (máx. +15)."],
+["curar-criticos","Curar Ferimentos Críticos","Cure Critical Wounds",null,"Brd4 Clr4 Drd5|Con|Padrão|Toque|V,S|Instantânea|Von metade (inofensiva)|Cura 4d8 +1/nível (máx. +20)."],
+["palavra-curativa","Palavra Curativa","Healing Word","1|Evo|1 ação bônus|18 m|V|Instantânea||Ba,Cl,Dr|Cura 1d4 + mod. à distância. +1d4 por nível acima do 1º.",null],
+["sono","Sono","Sleep","1|Enc|1 ação|27 m|V,S,M|1 min||Ba,Fe,Ma|5d8 PV de criaturas dormem, das de menos PV para as de mais. +2d8 por nível acima.","Brd1 FM1|Enc|Rodada completa|Médio|V,S,M|1 min/nível|Von anula|Até 4 DV de criaturas dormem (raio de 3 m)."],
+["enfeiticar-pessoa","Enfeitiçar Pessoa","Charm Person","1|Enc|1 ação|9 m|V,S|1 h||Ba,Bx,Dr,Fe,Ma|Humanoide faz SAB (vantagem se em combate) ou te vê como amigo.","Brd1 FM1|Enc|Padrão|Curto|V,S|1 h/nível|Von anula|Humanoide te trata como amigo de confiança."],
+["maos-flamejantes","Mãos Flamejantes","Burning Hands","1|Evo|1 ação|Pessoal (cone 4,5 m)|V,S|Instantânea||Fe,Ma|Cone de fogo: 3d6, DES metade. +1d6 por nível acima.","FM1|Evo|Padrão|4,5 m (cone)|V,S|Instantânea|Ref metade|1d4 de fogo por nível (máx. 5d4)."],
+["bencao","Bênção","Bless","1|Enc|1 ação|9 m|V,S,M|1 min|C|Cl,Pa|Até 3 criaturas somam 1d4 a ataques e testes de resistência.","Clr1 Pal1|Enc|Padrão|15 m|V,S,DF|1 min/nível||Aliados ganham +1 de moral em ataques e contra medo."],
+["perdicao","Perdição","Bane","1|Enc|1 ação|9 m|V,S,M|1 min|C|Ba,Cl|Até 3 criaturas fazem CAR ou subtraem 1d4 de ataques e resistências.","Clr1|Enc|Padrão|15 m|V,S,DF|1 min/nível|Von anula|Inimigos sofrem −1 em ataques e contra medo."],
+["escudo-da-fe","Escudo da Fé","Shield of Faith","1|Abj|1 ação bônus|18 m|V,S,M|10 min|C|Cl,Pa|+2 na CA de uma criatura.","Clr1|Abj|Padrão|Toque|V,S,M|1 min/nível|Von anula (inofensiva)|+2 de deflexão na CA (+1 a cada 6 níveis, máx. +5)."],
+["protecao-mal","Proteção contra o Mal","Protection from Evil","1|Abj|1 ação|Toque|V,S,M|10 min|C|Bx,Cl,Ma,Pa|Aberrações, celestiais, elementais, fadas, corruptores e mortos-vivos atacam o alvo com desvantagem.","Clr1 Pal1 FM1|Abj|Padrão|Toque|V,S,M/DF|1 min/nível|Von anula (inofensiva)|+2 na CA e resistências contra o mal; bloqueia possessão."],
+["recuo-acelerado","Recuo Acelerado","Expeditious Retreat","1|Tra|1 ação bônus|Pessoal|V,S|10 min|C|Bx,Fe,Ma|Pode Disparar como ação bônus.","Brd1 FM1|Tra|Padrão|Pessoal|V,S|1 min/nível||+9 m no deslocamento base."],
+["queda-suave","Queda Suave","Feather Fall","1|Tra|1 reação|18 m|V,M|1 min||Ba,Fe,Ma|Até 5 criaturas caem devagar, sem dano de queda.","Brd1 FM1|Tra|Ação livre|Curto|V|até pousar|Von anula|Criaturas ou objetos caem devagar, sem dano."],
+["disfarcar-se","Disfarçar-se","Disguise Self","1|Ilu|1 ação|Pessoal|V,S|1 h||Ba,Fe,Ma|Muda sua aparência e suas roupas.","Brd1 FM1|Ilu|Padrão|Pessoal|V,S|10 min/nível||Muda sua aparência (+10 em Disfarce)."],
+["compreender-idiomas","Compreender Idiomas","Comprehend Languages","1|Adv|1 ação|Pessoal|V,S,M|1 h|R|Ba,Bx,Fe,Ma|Entende qualquer idioma falado ou escrito.","Brd1 Clr1 FM1|Adv|Padrão|Pessoal|V,S,M/DF|10 min/nível||Entende idiomas falados e escritos (não fala)."],
+["nevoa","Névoa Obscurecente","Fog Cloud / Obscuring Mist","1|Con|1 ação|36 m|V,S|1 h|C|Dr,Fe,Ma,Pt|Esfera de névoa de 6 m de raio que bloqueia a visão.","Clr1 Drd1 FM1|Con|Padrão|6 m|V,S|1 min/nível||Névoa ao seu redor dá camuflagem."],
+["enredar","Constrição","Entangle","1|Con|1 ação|27 m|V,S|1 min|C|Dr,Pt|Plantas num quadrado de 6 m: FOR ou fica impedido.","Drd1 Rgr1|Tra|Padrão|Longo|V,S,DF|1 min/nível|Ref parcial|Plantas prendem criaturas num raio de 12 m."],
+["bom-fruto","Bom Fruto","Goodberry","1|Tra|1 ação|Toque|V,S,M|Instantânea||Dr,Pt|10 frutinhas: cada uma cura 1 PV e alimenta por um dia.","Drd1|Tra|Padrão|Toque|V,S,DF|1 dia/nível||2d4 frutas; cada uma cura 1 PV e alimenta."],
+["falar-com-animais","Falar com Animais","Speak with Animals","1|Adv|1 ação|Pessoal|V,S|10 min|R|Ba,Dr,Pt|Entende e conversa com animais.","Brd3 Drd1 Rgr1|Adv|Padrão|Pessoal|V,S|1 min/nível||Conversa com animais."],
+["marca-do-cacador","Marca do Caçador","Hunter's Mark","1|Adv|1 ação bônus|27 m|V|1 h|C|Pt|+1d6 de dano no alvo marcado e vantagem para rastreá-lo.",null],
+["comando","Comando","Command","1|Enc|1 ação|18 m|V|1 rodada||Cl,Pa|Ordem de uma palavra; SAB ou obedece no próximo turno.","Clr1|Enc|Padrão|Curto|V|1 rodada|Von anula|Ordem de uma palavra: aproxime, fuja, caia, pare, largue."],
+["identificar","Identificar","Identify","1|Adv|1 min|Toque|V,S,M|Instantânea|R|Ba,Ma|Revela as propriedades de um item mágico ou magia ativa.","Brd1 FM1|Adv|1 h|Toque|V,S,M|Instantânea||Revela as propriedades de um item mágico."],
+["alarme","Alarme","Alarm","1|Abj|1 min|9 m|V,S,M|8 h|R|Ma,Pt|A área avisa (mental ou sonoro) quando alguém entra.","Rgr1 FM1|Abj|Padrão|Curto|V,S,F/DF|2 h/nível||Área de 6 m avisa quando alguém entra."],
+["onda-trovejante","Onda Trovejante","Thunderwave","1|Evo|1 ação|Pessoal (cubo 4,5 m)|V,S|Instantânea||Ba,Dr,Fe,Ma|CON ou 2d8 de trovão e empurrado 3 m. +1d8 por nível acima.",null],
+["raio-guiador","Raio Guiador","Guiding Bolt","1|Evo|1 ação|36 m|V,S|1 rodada||Cl|Ataque: 4d6 radiante; o próximo ataque contra o alvo tem vantagem.",null],
+["infligir-ferimentos","Infligir Ferimentos","Inflict Wounds","1|Nec|1 ação|Toque|V,S|Instantânea||Cl|Ataque corpo a corpo: 3d10 necrótico. +1d10 por nível acima.","Clr1|Nec|Padrão|Toque|V,S|Instantânea|Von metade|Infligir Ferimentos Leves: 1d8 +1/nível (máx. +5)."],
+["salto","Salto","Jump","1|Tra|1 ação|Toque|V,S,M|1 min||Dr,Fe,Ma,Pt|Triplica a distância de salto.","Drd1 Rgr1 FM1|Tra|Padrão|Toque|V,S,M|1 min/nível||+10 em Saltar (+20 no 5º, +30 no 9º)."],
+["servo-invisivel","Servo Invisível","Unseen Servant","1|Con|1 ação|18 m|V,S,M|1 h|R|Ba,Bx,Ma|Força invisível faz tarefas simples.","Brd1 FM1|Con|Padrão|Curto|V,S,M|1 h/nível||Força invisível obedece ordens simples."],
+["santuario","Santuário","Sanctuary","1|Abj|1 ação bônus|9 m|V,S,M|1 min||Cl|Quem quiser atacar o alvo faz SAB ou escolhe outro alvo.","Clr1|Abj|Padrão|Toque|V,S,DF|1 rodada/nível|Von anula|Inimigos precisam de Von para atacar o alvo."],
+["disco-flutuante","Disco Flutuante","Floating Disk","1|Con|1 ação|9 m|V,S,M|1 h|R|Ma|Disco carrega até 250 kg e te segue.","FM1|Evo|Padrão|Curto|V,S,M|1 h/nível||Disco carrega 50 kg por nível."],
+["invisibilidade","Invisibilidade","Invisibility","2|Ilu|1 ação|Toque|V,S,M|1 h|C|Ba,Bx,Fe,Ma|Alvo fica invisível até atacar ou conjurar.","Brd2 FM2|Ilu|Padrão|Toque|V,S,M/DF|1 min/nível|Von anula|Alvo invisível até atacar."],
+["imobilizar-pessoa","Imobilizar Pessoa","Hold Person","2|Enc|1 ação|18 m|V,S,M|1 min|C|Ba,Bx,Cl,Dr,Fe,Ma|Humanoide faz SAB ou fica paralisado; repete o teste a cada turno.","Brd2 Clr2 FM3|Enc|Padrão|Médio|V,S,F/DF|1 rodada/nível|Von anula|Humanoide paralisado; novo teste a cada rodada."],
+["passo-nebuloso","Passo Nebuloso","Misty Step","2|Con|1 ação bônus|Pessoal|V|Instantânea||Bx,Fe,Ma|Teleporta até 9 m para um lugar que você vê.",null],
+["teia","Teia","Web","2|Con|1 ação|18 m|V,S,M|1 h|C|Fe,Ma|Cubo de 6 m de teias: DES ou impedido; terreno difícil e inflamável.","FM2|Con|Padrão|Médio|V,S,M|10 min/nível|Ref anula|Teias num raio de 6 m prendem criaturas."],
+["raio-ardente","Raio Ardente","Scorching Ray","2|Evo|1 ação|36 m|V,S|Instantânea||Fe,Ma|Três raios, um ataque cada: 2d6 de fogo. +1 raio por nível acima.","FM2|Evo|Padrão|Curto|V,S|Instantânea|Nenhuma|Raio de 4d6 de fogo; 2 raios no 7º e 3 no 11º."],
+["escuridao","Escuridão","Darkness","2|Evo|1 ação|18 m|V,M|10 min|C|Bx,Fe,Ma|Esfera de 4,5 m de escuridão mágica.","Brd2 Clr2 FM2|Evo|Padrão|Toque|V,M/DF|10 min/nível||Objeto irradia escuridão (camuflagem) em 6 m."],
+["ver-invisivel","Ver o Invisível","See Invisibility","2|Adv|1 ação|Pessoal|V,S,M|1 h||Ba,Fe,Ma|Vê criaturas invisíveis e o Plano Etéreo.","Brd3 FM2|Adv|Padrão|Pessoal|V,S,M|10 min/nível||Vê criaturas e objetos invisíveis."],
+["restauracao-menor","Restauração Menor","Lesser Restoration","2|Abj|1 ação|Toque|V,S|Instantânea||Ba,Cl,Dr,Pa,Pt|Acaba com uma doença ou condição (cego, surdo, paralisado, envenenado).","Clr2 Drd2 Pal1|Con|3 rodadas|Toque|V,S|Instantânea|Von anula (inofensiva)|Cura 1d4 de dano de atributo e penalidades mágicas."],
+["arma-espiritual","Arma Espiritual","Spiritual Weapon","2|Evo|1 ação bônus|18 m|V,S|1 min||Cl|Arma flutuante ataca com ação bônus: 1d8 + mod. de energia.","Clr2|Evo|Padrão|Médio|V,S,DF|1 rodada/nível|Nenhuma|Arma de energia ataca com seu BBA: 1d8 +1 a cada 3 níveis."],
+["silencio","Silêncio","Silence","2|Ilu|1 ação|36 m|V,S|10 min|CR|Ba,Cl,Pt|Esfera de 6 m sem som; impede magias verbais.","Brd2 Clr2|Ilu|Rodada completa|Longo|V,S|1 min/nível|Von anula|Raio de 6 m sem som."],
+["patas-de-aranha","Patas de Aranha","Spider Climb","2|Tra|1 ação|Toque|V,S,M|1 h|C|Bx,Fe,Ma|Anda por paredes e tetos com as mãos livres.","Drd2 FM2|Tra|Padrão|Toque|V,S,M|10 min/nível||Escala paredes e tetos (6 m)."],
+["aprimorar-atributo","Aprimorar Atributo / Força do Touro","Enhance Ability / Bull's Strength","2|Tra|1 ação|Toque|V,S,M|1 h|C|Ba,Cl,Dr,Fe|Vantagem nos testes de um atributo escolhido.","Clr2 Drd2 Pal2 FM2|Tra|Padrão|Toque|V,S,M/DF|1 min/nível|Von anula (inofensiva)|+4 de aprimoramento em FOR (há versões para os outros atributos)."],
+["reflexos","Reflexos","Mirror Image","2|Ilu|1 ação|Pessoal|V,S|1 min||Bx,Fe,Ma|Três cópias ilusórias desviam ataques.","Brd2 FM2|Ilu|Padrão|Pessoal|V,S|1 min/nível||1d4 +1 a cada 3 níveis imagens (máx. 8) confundem atacantes."],
+["nublar","Nublar","Blur","2|Ilu|1 ação|Pessoal|V|1 min|C|Fe,Ma|Ataques contra você têm desvantagem.","Brd2 FM2|Ilu|Padrão|Toque|V|1 min/nível|Von anula (inofensiva)|Camuflagem (20% de chance de errar)."],
+["arrombar","Arrombar","Knock","2|Tra|1 ação|18 m|V|Instantânea||Ba,Fe,Ma|Abre fechadura, tranca ou porta presa (faz barulho).","FM2|Tra|Padrão|Médio|V|Instantânea||Abre portas trancadas ou presas."],
+["pele-de-arvore","Pele de Árvore","Barkskin","2|Tra|1 ação|Toque|V,S,M|1 h|C|Dr,Pt|A CA do alvo não fica abaixo de 16.","Drd2 Rgr2|Tra|Padrão|Toque|V,S,DF|10 min/nível|Nenhuma|+2 de armadura natural (+1 a cada 3 níveis acima do 3º, máx. +5)."],
+["oracao-de-cura","Oração de Cura","Prayer of Healing","2|Evo|10 min|9 m|V|Instantânea||Cl|Até 6 criaturas curam 2d8 + mod.",null],
+["auxilio","Auxílio","Aid","2|Abj|1 ação|9 m|V,S,M|8 h||Cl,Pa|Até 3 criaturas ganham +5 PV máximos e atuais.","Clr2|Enc|Padrão|Toque|V,S,DF|1 min/nível||+1 em ataques e contra medo, e 1d8 +1/nível PV temporários."],
+["zona-da-verdade","Zona da Verdade","Zone of Truth","2|Enc|1 ação|18 m|V,S|10 min||Ba,Cl,Pa|Quem falha em CAR na área não consegue mentir.","Clr2 Pal2|Enc|Padrão|Curto|V,S,DF|1 min/nível|Von anula|Criaturas na área não podem mentir."],
+["sugestao","Sugestão","Suggestion","2|Enc|1 ação|9 m|V,M|8 h|C|Ba,Bx,Fe,Ma|Sugere uma ação razoável; SAB ou obedece.","Brd2 FM3|Enc|Padrão|Curto|V,M|1 h/nível|Von anula|Alvo segue uma sugestão razoável."],
+["flecha-acida","Flecha Ácida","Acid Arrow","2|Evo|1 ação|27 m|V,S,M|Instantânea||Ma|Ataque: 4d4 de ácido agora e 2d4 no fim do próximo turno.","FM2|Con|Padrão|Longo|V,S,M,F|1 rodada +1 a cada 3 níveis|Nenhuma|Toque à distância: 2d4 de ácido por rodada."],
+["esfera-flamejante","Esfera Flamejante","Flaming Sphere","2|Con|1 ação|18 m|V,S,M|1 min|C|Dr,Ma|Esfera rola e queima: 2d6 de fogo, DES metade.","Drd2 FM2|Evo|Padrão|Médio|V,S,M/DF|1 rodada/nível|Ref anula|Bola rola 9 m por rodada: 2d6 de fogo."],
+["localizar-objeto","Localizar Objeto","Locate Object","2|Adv|1 ação|Pessoal|V,S,M|10 min|C|Ba,Cl,Dr,Ma,Pa,Pt|Sente a direção de um objeto conhecido a até 300 m.","Brd2 Clr3 FM2|Adv|Padrão|Longo|V,S,F/DF|1 min/nível||Sente a direção de um objeto."],
+["raio-lunar","Raio Lunar","Moonbeam","2|Evo|1 ação|36 m|V,S,M|1 min|C|Dr|Cilindro de luz: CON ou 2d10 radiante; você pode movê-lo.",null],
+["despedacar","Despedaçar","Shatter","2|Evo|1 ação|18 m|V,S,M|Instantânea||Ba,Bx,Fe,Ma|Estrondo em esfera de 3 m: CON ou 3d8 de trovão.","Brd2 Clr2 FM2|Evo|Padrão|Curto|V,S,M/DF|Instantânea|Von anula (objeto)|O som quebra objetos ou causa 1d6/nível a criatura cristalina."],
+["bola-de-fogo","Bola de Fogo","Fireball","3|Evo|1 ação|45 m|V,S,M|Instantânea||Fe,Ma|Explosão de 6 m de raio: 8d6 de fogo, DES metade. +1d6 por nível acima.","FM3|Evo|Padrão|Longo|V,S,M|Instantânea|Ref metade|1d6 de fogo por nível (máx. 10d6) em raio de 6 m."],
+["relampago","Relâmpago","Lightning Bolt","3|Evo|1 ação|Pessoal (linha 30 m)|V,S,M|Instantânea||Fe,Ma|Linha de 30 m: 8d6 elétrico, DES metade.","FM3|Evo|Padrão|36 m|V,S,M|Instantânea|Ref metade|1d6 de eletricidade por nível (máx. 10d6) em linha."],
+["contramagica","Contramágica","Counterspell","3|Abj|1 reação|18 m|S|Instantânea||Bx,Fe,Ma|Interrompe magia de 3º nível ou menor; acima disso, teste do atributo (CD 10 + nível).",null],
+["dissipar-magia","Dissipar Magia","Dispel Magic","3|Abj|1 ação|36 m|V,S|Instantânea||Ba,Bx,Cl,Dr,Fe,Ma,Pa|Encerra magias de 3º nível ou menor; acima, teste (CD 10 + nível).","Brd3 Clr3 Drd4 Pal3 FM3|Abj|Padrão|Médio|V,S|Instantânea||Teste de dissipar: d20 + nível (máx. +10) contra 11 + nível do conjurador."],
+["voo","Voo","Fly","3|Tra|1 ação|Toque|V,S,M|10 min|C|Bx,Fe,Ma|Deslocamento de voo de 18 m.","FM3|Tra|Padrão|Toque|V,S,F/DF|1 min/nível|Von anula (inofensiva)|Voo a 18 m (boa manobrabilidade)."],
+["velocidade","Velocidade","Haste","3|Tra|1 ação|9 m|V,S,M|1 min|C|Fe,Ma|Dobra o deslocamento, +2 na CA, vantagem em DES e uma ação extra limitada. Ao acabar, perde um turno.","FM3|Tra|Padrão|Curto|V,S,M|1 rodada/nível|Fort anula (inofensiva)|Um alvo por nível: ataque extra, +1 em ataque e CA, +9 m."],
+["lentidao","Lentidão","Slow","3|Tra|1 ação|36 m|V,S,M|1 min|C|Fe,Ma|Até 6 alvos: SAB ou metade do deslocamento, −2 CA e só uma ação ou ação bônus.","Brd3 FM3|Tra|Padrão|Curto|V,S,M|1 rodada/nível|Von anula|Um alvo por nível: só uma ação por rodada, −1 em ataque e CA."],
+["revivificar","Revivificar","Revivify","3|Nec|1 ação|Toque|V,S,M|Instantânea||Cl,Pa|Revive quem morreu há até 1 minuto, com 1 PV (diamante de 300 po).",null],
+["remover-maldicao","Remover Maldição","Remove Curse","3|Abj|1 ação|Toque|V,S|Instantânea||Bx,Cl,Ma,Pa|Encerra maldições numa criatura ou objeto.","Brd3 Clr3 Pal3 FM4|Abj|Padrão|Toque|V,S|Instantânea|Von anula (inofensiva)|Remove maldições."],
+["rogar-maldicao","Rogar Maldição","Bestow Curse","3|Nec|1 ação|Toque|V,S|1 min|C|Ba,Cl,Ma|SAB ou maldição (desvantagem, dano extra, perder turnos...).","Clr3 FM4|Nec|Padrão|Toque|V,S|Permanente|Von anula|−6 num atributo, −4 em testes ou 50% de perder a ação."],
+["espiritos-guardioes","Espíritos Guardiões","Spirit Guardians","3|Con|1 ação|Pessoal (4,5 m)|V,S,M|10 min|C|Cl|Espíritos ao seu redor: inimigos andam pela metade e fazem SAB ou sofrem 3d8.",null],
+["animar-mortos","Animar Mortos","Animate Dead","3|Nec|1 min|3 m|V,S,M|Instantânea||Cl,Ma|Cria um esqueleto ou zumbi que obedece por 24 h.","Clr3 FM4|Nec|Padrão|Toque|V,S,M|Instantânea||Cria mortos-vivos, até 2 DV por nível (ônix)."],
+["respirar-na-agua","Respirar na Água","Water Breathing","3|Tra|1 ação|9 m|V,S,M|24 h|R|Dr,Fe,Ma,Pt|Até 10 criaturas respiram debaixo d'água.","Clr3 Drd3 FM3|Tra|Padrão|Toque|V,S,M/DF|2 h/nível (dividido)|Von anula (inofensiva)|Criaturas respiram na água."],
+["falar-com-mortos","Falar com os Mortos","Speak with Dead","3|Nec|1 ação|3 m|V,S,M|10 min||Ba,Cl|Um cadáver responde a 5 perguntas.","Clr3|Nec|10 min|3 m|V,S,DF|1 min/nível|Von anula|Cadáver responde 1 pergunta a cada 2 níveis."],
+["clarividencia","Clarividência","Clairvoyance","3|Adv|10 min|1,6 km|V,S,M|10 min|C|Ba,Cl,Fe,Ma|Sensor invisível vê ou ouve um lugar conhecido.","Brd3 FM3|Adv|10 min|Longo|V,S,F/DF|1 min/nível||Vê ou ouve um lugar distante."],
+["medo","Medo","Fear","3|Ilu|1 ação|Pessoal (cone 9 m)|V,S,M|1 min|C|Ba,Bx,Fe,Ma|Cone: SAB ou amedrontado; larga o que segura e foge.","Brd3 FM4|Nec|Padrão|9 m (cone)|V,S,M|1 rodada/nível|Von parcial|Criaturas no cone fogem apavoradas."],
+["padrao-hipnotico","Padrão Hipnótico","Hypnotic Pattern","3|Ilu|1 ação|36 m|S,M|1 min|C|Ba,Bx,Fe,Ma|Cubo de 9 m: SAB ou enfeitiçado e incapacitado.","Brd2 FM2|Ilu|Padrão|Médio|V,S,M|Conc. +2 rodadas|Von anula|Fascina 2d4 + nível DV de criaturas."],
+["invocar-relampago","Invocar Relâmpago","Call Lightning","3|Con|1 ação|36 m|V,S|10 min|C|Dr|Nuvem lança raios: 3d10 elétrico, DES metade, a cada turno.","Drd3|Evo|Rodada completa|Médio|V,S|1 min/nível|Ref metade|Um raio de 3d6 por rodada (até 1 por nível, máx. 10)."],
+["luz-do-dia","Luz do Dia","Daylight","3|Evo|1 ação|18 m|V,S|1 h||Cl,Dr,Fe,Pa,Pt|Esfera de 18 m de luz plena; dissipa escuridão mágica de 3º ou menos.","Brd3 Clr3 Drd3 Pal3 FM3|Evo|Padrão|Toque|V,S|10 min/nível||Luz do dia num raio de 18 m."],
+["circulo-magico","Círculo Mágico","Magic Circle","3|Abj|1 min|3 m|V,S,M|1 h||Bx,Cl,Ma,Pa|Cilindro que barra um tipo de criatura (celestial, fada, corruptor...).","Clr3 Pal3 FM3|Abj|Padrão|Toque|V,S,M/DF|10 min/nível||Proteção contra o Mal num raio de 3 m (ou prisão)."],
+["muralha-de-vento","Muralha de Vento","Wind Wall","3|Evo|1 ação|36 m|V,S,M|1 min|C|Dr,Pt|Muralha de vento forte: 3d8 de concussão e desvia projéteis.","Clr3 Drd3 Rgr2 FM3|Evo|Padrão|Médio|V,S,M/DF|1 rodada/nível|Nenhuma|Desvia flechas, gases e criaturas pequenas."],
+["toque-vampirico","Toque Vampírico","Vampiric Touch","3|Nec|1 ação|Pessoal|V,S|1 min|C|Bx,Ma|Ataque corpo a corpo: 3d6 necrótico e você cura metade. Repete com uma ação.","FM3|Nec|Padrão|Toque|V,S|Instantânea|Nenhuma|Toque: 1d6 a cada 2 níveis (máx. 10d6); você ganha PV temporários."],
+["porta-dimensional","Porta Dimensional","Dimension Door","4|Con|1 ação|150 m|V|Instantânea||Ba,Bx,Fe,Ma|Teleporta você (e um aliado) até 150 m.","Brd4 FM4|Con|Padrão|Longo|V|Instantânea||Teleporta você e quem tocar (até 50 kg/nível)."],
+["invisibilidade-maior","Invisibilidade Maior","Greater Invisibility","4|Ilu|1 ação|Toque|V,S|1 min|C|Ba,Fe,Ma|Invisível mesmo atacando e conjurando.","Brd4 FM4|Ilu|Padrão|Toque|V,S|1 rodada/nível||Invisível mesmo atacando."],
+["metamorfose","Metamorfose","Polymorph","4|Tra|1 ação|18 m|V,S,M|1 h|C|Ba,Dr,Fe,Ma|Transforma uma criatura em fera de ND igual ou menor (SAB anula).","FM4|Tra|Padrão|Toque|V,S,M|1 min/nível|Fort anula|Alvo voluntário assume outra forma (até 15 DV)."],
+["muralha-de-fogo","Muralha de Fogo","Wall of Fire","4|Evo|1 ação|36 m|V,S,M|1 min|C|Dr,Fe,Ma|A muralha queima: 5d8 de fogo ao surgir e para quem passar.","Drd5 FM4|Evo|Padrão|Médio|V,S,M/DF|Conc. +1 rodada/nível||Calor de 2d4 a até 3 m; atravessar: 2d6 +1/nível."],
+["tempestade-de-gelo","Tempestade de Gelo","Ice Storm","4|Evo|1 ação|90 m|V,S,M|Instantânea||Dr,Fe,Ma|Cilindro de 6 m: 2d8 de concussão + 4d6 de frio, DES metade.","Drd4 FM4|Evo|Padrão|Longo|V,S,M/DF|1 rodada|Nenhuma|Granizo: 3d6 de concussão + 2d6 de frio."],
+["liberdade-de-movimento","Liberdade de Movimento","Freedom of Movement","4|Abj|1 ação|Toque|V,S,M|1 h||Ba,Cl,Dr,Pt|Terreno difícil e magia não reduzem seu deslocamento; escapa de agarrões.","Brd4 Clr4 Drd4 Rgr4|Abj|Padrão|Toque|V,S,M,DF|10 min/nível|Von anula (inofensiva)|Move-se normalmente apesar de magias que prendem."],
+["confusao","Confusão","Confusion","4|Enc|1 ação|27 m|V,S,M|1 min|C|Ba,Dr,Fe,Ma|Esfera de 3 m: SAB ou age ao acaso (d10).","Brd3 FM4|Enc|Padrão|Médio|V,S,M/DF|1 rodada/nível|Von anula|Criaturas num raio de 4,5 m agem ao acaso."],
+["pele-de-pedra","Pele de Pedra","Stoneskin","4|Abj|1 ação|Toque|V,S,M|1 h|C|Dr,Fe,Ma,Pt|Resistência a dano de concussão, corte e perfuração não mágico.","Drd5 FM4|Abj|Padrão|Toque|V,S,M|10 min/nível|Von anula (inofensiva)|RD 10/adamante (absorve até 10/nível, máx. 150)."],
+["adivinhacao","Adivinhação","Divination","4|Adv|1 ação|Pessoal|V,S,M|Instantânea|R|Cl|Uma pergunta sobre algo que acontecerá nos próximos 7 dias.","Clr4|Adv|10 min|Pessoal|V,S,M|Instantânea||Conselho útil sobre uma ação planejada."],
+["assassino-fantasmagorico","Assassino Fantasmagórico","Phantasmal Killer","4|Ilu|1 ação|36 m|V,S|1 min|C|Ma|SAB ou amedrontado e 4d10 psíquico por turno.","FM4|Ilu|Padrão|Médio|V,S|Instantânea|Von desacredita, Fort parcial|Medo mortal: Von, depois Fort ou morre (3d6 se passar)."],
+["banimento","Banimento","Banishment","4|Abj|1 ação|18 m|V,S,M|1 min|C|Bx,Cl,Fe,Ma,Pa|CAR ou o alvo é mandado para outro plano.",null],
+["cone-de-frio","Cone de Frio","Cone of Cold","5|Evo|1 ação|Pessoal (cone 18 m)|V,S,M|Instantânea||Fe,Ma|Cone: 8d8 de frio, CON metade.","FM5|Evo|Padrão|18 m (cone)|V,S,M|Instantânea|Ref metade|1d6 de frio por nível (máx. 15d6)."],
+["reviver-mortos","Reviver os Mortos","Raise Dead","5|Nec|1 h|Toque|V,S,M|Instantânea||Ba,Cl,Pa|Revive quem morreu há até 10 dias; penalidade que some com descansos.","Clr5|Con|1 min|Toque|V,S,M,DF|Instantânea||Revive morto há até 1 dia/nível; perde um nível."],
+["curar-massa","Curar Ferimentos em Massa","Mass Cure Wounds","5|Evo|1 ação|18 m|V,S|Instantânea||Ba,Cl,Dr|Até 6 criaturas curam 3d8 + mod.","Brd5 Clr5 Drd6|Con|Padrão|Curto|V,S|Instantânea|Von metade (inofensiva)|Leves em massa: 1 alvo/nível cura 1d8 +1/nível (máx. +25)."],
+["imobilizar-monstro","Imobilizar Monstro","Hold Monster","5|Enc|1 ação|27 m|V,S,M|1 min|C|Ba,Bx,Fe,Ma|Como Imobilizar Pessoa, mas para qualquer criatura.","Brd4 FM5|Enc|Padrão|Médio|V,S,M/DF|1 rodada/nível|Von anula|Qualquer criatura fica paralisada."],
+["dominar-pessoa","Dominar Pessoa","Dominate Person","5|Enc|1 ação|18 m|V,S|1 min|C|Ba,Fe,Ma|Humanoide faz SAB ou fica sob seu controle telepático.","Brd4 FM5|Enc|Rodada completa|Curto|V,S|1 dia/nível|Von anula|Controle telepático de um humanoide."],
+["coluna-de-chamas","Coluna de Chamas","Flame Strike","5|Evo|1 ação|18 m|V,S,M|Instantânea||Cl|Cilindro: 4d6 de fogo + 4d6 radiante, DES metade.","Clr5 Drd4|Evo|Padrão|Médio|V,S,DF|Instantânea|Ref metade|1d6 por nível (máx. 15d6), metade fogo, metade divino."],
+["muralha-de-pedra","Muralha de Pedra","Wall of Stone","5|Evo|1 ação|36 m|V,S,M|10 min|C|Dr,Fe,Ma|Muralha de pedra; fica permanente se mantida 10 min.","Clr5 Drd6 FM5|Con|Padrão|Médio|V,S,M/DF|Instantânea|Ref (ver texto)|Parede de pedra permanente que você molda."],
+["videncia","Vidência","Scrying","5|Adv|10 min|Pessoal|V,S,M|10 min|C|Ba,Bx,Cl,Dr,Ma|Vê e ouve uma criatura em qualquer plano (SAB resiste).","Brd3 Clr5 Drd4 FM4|Adv|1 h|Ver texto|V,S,M/DF,F|1 min/nível|Von anula|Espia uma criatura à distância."],
+["nevoa-mortal","Névoa Mortal","Cloudkill","5|Con|1 ação|36 m|V,S|10 min|C|Fe,Ma|Nuvem venenosa de 6 m: 5d8, CON metade; anda 3 m por turno.","FM5|Con|Padrão|Médio|V,S|1 min/nível|Fort parcial|Mata criaturas de até 3 DV; 4–6 DV testam; acima disso, dano de CON."],
+["comunhao","Comunhão","Commune","5|Adv|1 min|Pessoal|V,S,M|1 min|R|Cl|Três perguntas de sim ou não à sua divindade.","Clr5|Adv|10 min|Pessoal|V,S,M,DF|1 rodada/nível||Uma pergunta de sim ou não por nível."],
+["restauracao-maior","Restauração Maior","Greater Restoration","5|Abj|1 ação|Toque|V,S,M|Instantânea||Ba,Cl,Dr|Remove exaustão, encantamento, petrificação, maldição ou redução.","Clr7|Con|10 min|Toque|V,S,XP|Instantânea|Von anula (inofensiva)|Remove dano e dreno de atributo, níveis negativos e efeitos mentais."],
+["teletransporte","Teletransporte","Teleport","7|Con|1 ação|3 m|V|Instantânea||Ba,Fe,Ma|Leva você e até 8 criaturas a um destino conhecido.","FM5|Con|Padrão|Pessoal e toque|V|Instantânea|Nenhuma|Até 160 km por nível, com chance de erro."],
+["desintegrar","Desintegrar","Disintegrate","6|Tra|1 ação|18 m|V,S,M|Instantânea||Fe,Ma|DES ou 10d6+40 de energia; a 0 PV vira pó.","FM6|Tra|Padrão|Médio|V,S,M/DF|Instantânea|Fort parcial|Raio: 2d6 por nível (máx. 40d6); 5d6 se passar."],
+["curar","Curar","Heal","6|Evo|1 ação|18 m|V,S|Instantânea||Cl,Dr|Cura 70 PV e remove cegueira, surdez e doenças.","Clr6 Drd7|Con|Padrão|Toque|V,S|Instantânea|Von anula (inofensiva)|Cura 10 PV por nível (máx. 150) e várias condições."],
+["corrente-de-relampagos","Corrente de Relâmpagos","Chain Lightning","6|Evo|1 ação|45 m|V,S,M|Instantânea||Fe,Ma|O raio salta para até 4 alvos: 10d8 elétrico, DES metade.","FM6|Evo|Padrão|Longo|V,S,F|Instantânea|Ref metade|1d6/nível (máx. 20d6) no alvo; metade em um alvo extra por nível."],
+["globo-de-invulnerabilidade","Globo de Invulnerabilidade","Globe of Invulnerability","6|Abj|1 ação|Pessoal (3 m)|V,S,M|1 min|C|Fe,Ma|Magias de 5º nível ou menor não entram na esfera.","FM6|Abj|Padrão|3 m|V,S,M|1 rodada/nível||Barra magias de 4º nível ou menor."],
+["visao-da-verdade","Visão da Verdade","True Seeing","6|Adv|1 ação|Toque|V,S,M|1 h||Ba,Bx,Cl,Fe,Ma|Visão verdadeira a 36 m.","Clr5 Drd7 FM6|Adv|Padrão|Toque|V,S,M|1 min/nível|Von anula (inofensiva)|Vê através de ilusões e transformações."],
+["banquete-dos-herois","Banquete dos Heróis","Heroes' Feast","6|Con|10 min|9 m|V,S,M|Instantânea||Cl,Dr|Banquete: cura, imunidade a medo e veneno, +2d10 PV máx. por 24 h.","Brd6 Clr6|Con|10 min|Curto|V,S,DF|1 h +12 h|Nenhuma|Banquete: cura, +1 em ataques, imunidade a medo e veneno."],
+["prejudicar","Prejudicar","Harm","6|Nec|1 ação|18 m|V,S|Instantânea||Cl|CON ou 14d6 necrótico e PV máximo reduzido.","Clr6|Nec|Padrão|Toque|V,S|Instantânea|Von metade|10 de dano por nível (máx. 150)."],
+["dedo-da-morte","Dedo da Morte","Finger of Death","7|Nec|1 ação|18 m|V,S|Instantânea||Bx,Fe,Ma|CON ou 7d8+30 necrótico; quem morre vira zumbi.","Drd8 FM7|Nec|Padrão|Curto|V,S|Instantânea|Fort parcial|Mata o alvo; se passar, 3d6 +1/nível."],
+["ressurreicao","Ressurreição","Resurrection","7|Nec|1 h|Toque|V,S,M|Instantânea||Ba,Cl|Revive quem morreu há até 100 anos.","Clr7|Con|10 min|Toque|V,S,M,DF|Instantânea||Revive morto há até 10 anos/nível."],
+["viagem-planar","Viagem Planar","Plane Shift","7|Con|1 ação|Toque|V,S,M|Instantânea||Bx,Cl,Dr,Fe,Ma|Leva até 8 criaturas para outro plano.","Clr5 FM7|Con|Padrão|Toque|V,S,F|Instantânea|Von anula|Leva até 8 criaturas para outro plano."],
+["inverter-gravidade","Inverter a Gravidade","Reverse Gravity","7|Tra|1 ação|30 m|V,S,M|1 min|C|Dr,Fe,Ma|Cilindro de 15 m onde tudo cai para cima.","Drd8 FM7|Tra|Padrão|Médio|V,S,M/DF|1 rodada/nível||Inverte a gravidade numa área."],
+["palavra-de-poder-atordoar","Palavra de Poder Atordoar","Power Word Stun","8|Enc|1 ação|18 m|V|Instantânea||Ba,Bx,Fe,Ma|Atordoa uma criatura com 150 PV ou menos.","FM8|Enc|Padrão|Curto|V|Ver texto|Nenhuma|Atordoa: até 50 PV 4d4 rodadas, até 100 2d4, até 150 1d4."],
+["terremoto","Terremoto","Earthquake","8|Evo|1 ação|150 m|V,S,M|1 min|C|Cl,Dr,Fe|Tremor de 30 m: derruba, abre fendas, destrói construções.","Clr8 Drd8|Evo|Padrão|Longo|V,S,DF|1 rodada||Tremor num raio de 24 m."],
+["labirinto","Labirinto","Maze","8|Con|1 ação|18 m|V,S|10 min|C|Ma|Prende o alvo num semiplano labiríntico.","FM8|Con|Padrão|Curto|V,S|Ver texto|Nenhuma|Alvo preso num labirinto extradimensional."],
+["explosao-solar","Explosão Solar","Sunburst","8|Evo|1 ação|45 m|V,S,M|Instantânea||Dr,Fe,Ma|Esfera de 18 m: 12d6 radiante e cegueira, CON metade.","Drd8 FM8|Evo|Padrão|Longo|V,S,M/DF|Instantânea|Ref parcial|Cega e causa 6d6 (1d6/nível a mortos-vivos)."],
+["desejo","Desejo","Wish","9|Con|1 ação|Pessoal|V|Instantânea||Fe,Ma|Copia qualquer magia de 8º ou menos, ou altera a realidade (com riscos).","FM9|Uni|Padrão|Ver texto|V,XP|Ver texto|Ver texto|Altera a realidade; custa 5.000 XP."],
+["chuva-de-meteoros","Chuva de Meteoros","Meteor Swarm","9|Evo|1 ação|1,6 km|V,S|Instantânea||Fe,Ma|Quatro explosões: 20d6 de fogo + 20d6 de concussão, DES metade.","FM9|Evo|Padrão|Longo|V,S|Instantânea|Ref metade|Quatro esferas: 2d6 de impacto + 6d6 de fogo cada."],
+["palavra-de-poder-matar","Palavra de Poder Matar","Power Word Kill","9|Enc|1 ação|18 m|V|Instantânea||Ba,Bx,Fe,Ma|Mata uma criatura com 100 PV ou menos.","FM9|Enc|Padrão|Curto|V|Instantânea|Nenhuma|Mata uma criatura com 100 PV ou menos."],
+["parar-o-tempo","Parar o Tempo","Time Stop","9|Tra|1 ação|Pessoal|V|Instantânea||Fe,Ma|Você ganha 1d4+1 turnos seguidos.","FM9|Tra|Padrão|Pessoal|V|1d4+1 rodadas||Você age 1d4+1 rodadas com o tempo parado."],
+["ressurreicao-verdadeira","Ressurreição Verdadeira","True Resurrection","9|Nec|1 h|Toque|V,S,M|Instantânea||Cl,Dr|Revive quem morreu há até 200 anos, mesmo sem corpo.","Clr9|Con|10 min|Toque|V,S,M,DF|Instantânea||Revive mesmo sem corpo, sem perder nível."],
+["portal","Portal","Gate","9|Con|1 ação|18 m|V,S,M|1 min|C|Cl,Fe,Ma|Abre um portal para outro plano; pode trazer uma criatura pelo nome.","Clr9 FM9|Con|Padrão|Médio|V,S,XP|Conc., até 1 rodada/nível||Portal planar ou invocação."]
+];
+
+// Regras das duas edições: classes, raças, perícias, tabelas de magia e o conversor.
+const ATR = ["FOR", "DES", "CON", "INT", "SAB", "CAR"];
+const ATR_NOME = { FOR: "Força", DES: "Destreza", CON: "Constituição", INT: "Inteligência", SAB: "Sabedoria", CAR: "Carisma" };
+const ESCOLAS = { Abj: "Abjuração", Adv: "Adivinhação", Con: "Conjuração", Enc: "Encantamento", Evo: "Evocação", Ilu: "Ilusão", Nec: "Necromancia", Tra: "Transmutação", Uni: "Universal" };
+const mod = v => Math.floor((Number(v || 10) - 10) / 2);
+const sinal = n => (n >= 0 ? "+" : "") + n;
+
+// ---------- 5e ----------
+const CLASSES_5E = {
+  "Bárbaro":     { dv: 12, saves: ["FOR", "CON"], cast: null },
+  "Bardo":       { dv: 8,  saves: ["DES", "CAR"], cast: "full", atr: "CAR", cod: "Ba" },
+  "Bruxo":       { dv: 8,  saves: ["SAB", "CAR"], cast: "pacto", atr: "CAR", cod: "Bx" },
+  "Clérigo":     { dv: 8,  saves: ["SAB", "CAR"], cast: "full", atr: "SAB", cod: "Cl", prep: "nivel" },
+  "Druida":      { dv: 8,  saves: ["INT", "SAB"], cast: "full", atr: "SAB", cod: "Dr", prep: "nivel" },
+  "Feiticeiro":  { dv: 6,  saves: ["CON", "CAR"], cast: "full", atr: "CAR", cod: "Fe" },
+  "Guerreiro":   { dv: 10, saves: ["FOR", "CON"], cast: null },
+  "Ladino":      { dv: 8,  saves: ["DES", "INT"], cast: null },
+  "Mago":        { dv: 6,  saves: ["INT", "SAB"], cast: "full", atr: "INT", cod: "Ma", prep: "nivel" },
+  "Monge":       { dv: 8,  saves: ["FOR", "DES"], cast: null },
+  "Paladino":    { dv: 10, saves: ["SAB", "CAR"], cast: "meio", atr: "CAR", cod: "Pa", prep: "meio" },
+  "Patrulheiro": { dv: 10, saves: ["FOR", "DES"], cast: "meio", atr: "SAB", cod: "Pt" }
+};
+const RACAS_5E = {
+  "Humano": { FOR: 1, DES: 1, CON: 1, INT: 1, SAB: 1, CAR: 1 }, "Anão": { CON: 2 }, "Elfo": { DES: 2 },
+  "Halfling": { DES: 2 }, "Gnomo": { INT: 2 }, "Meio-Elfo": { CAR: 2, DES: 1, CON: 1 },
+  "Meio-Orc": { FOR: 2, CON: 1 }, "Draconato": { FOR: 2, CAR: 1 }, "Tiefling": { CAR: 2, INT: 1 }
+};
+const PERICIAS_5E = [
+  ["Acrobacia", "DES"], ["Arcanismo", "INT"], ["Atletismo", "FOR"], ["Atuação", "CAR"], ["Enganação", "CAR"],
+  ["Furtividade", "DES"], ["História", "INT"], ["Intimidação", "CAR"], ["Intuição", "SAB"], ["Investigação", "INT"],
+  ["Lidar com Animais", "SAB"], ["Medicina", "SAB"], ["Natureza", "INT"], ["Percepção", "SAB"], ["Persuasão", "CAR"],
+  ["Prestidigitação", "DES"], ["Religião", "INT"], ["Sobrevivência", "SAB"]
+];
+const prof5 = n => 2 + Math.floor((Math.max(1, n) - 1) / 4);
+const SLOTS_FULL = [[], [2], [3], [4, 2], [4, 3], [4, 3, 2], [4, 3, 3], [4, 3, 3, 1], [4, 3, 3, 2], [4, 3, 3, 3, 1], [4, 3, 3, 3, 2],
+  [4, 3, 3, 3, 2, 1], [4, 3, 3, 3, 2, 1], [4, 3, 3, 3, 2, 1, 1], [4, 3, 3, 3, 2, 1, 1], [4, 3, 3, 3, 2, 1, 1, 1], [4, 3, 3, 3, 2, 1, 1, 1],
+  [4, 3, 3, 3, 2, 1, 1, 1, 1], [4, 3, 3, 3, 3, 1, 1, 1, 1], [4, 3, 3, 3, 3, 2, 1, 1, 1], [4, 3, 3, 3, 3, 2, 2, 1, 1]];
+
+// ---------- 3.5 ----------
+// bba: 1 = bom, .75 = médio, .5 = ruim. bons = testes de resistência bons.
+const CLASSES_35 = {
+  "Bárbaro":    { dv: 12, bba: 1,   bons: ["Fort"], pericias: 4 },
+  "Bardo":      { dv: 6,  bba: .75, bons: ["Ref", "Von"], cast: "bardo", atr: "CAR", cod: "Brd", pericias: 6 },
+  "Clérigo":    { dv: 8,  bba: .75, bons: ["Fort", "Von"], cast: "clerigo", atr: "SAB", cod: "Clr", pericias: 2 },
+  "Druida":     { dv: 8,  bba: .75, bons: ["Fort", "Von"], cast: "druida", atr: "SAB", cod: "Drd", pericias: 4 },
+  "Feiticeiro": { dv: 4,  bba: .5,  bons: ["Von"], cast: "feiticeiro", atr: "CAR", cod: "FM", pericias: 2 },
+  "Guerreiro":  { dv: 10, bba: 1,   bons: ["Fort"], pericias: 2 },
+  "Ladino":     { dv: 6,  bba: .75, bons: ["Ref"], pericias: 8 },
+  "Mago":       { dv: 4,  bba: .5,  bons: ["Von"], cast: "mago", atr: "INT", cod: "FM", pericias: 2 },
+  "Monge":      { dv: 8,  bba: .75, bons: ["Fort", "Ref", "Von"], pericias: 4 },
+  "Paladino":   { dv: 10, bba: 1,   bons: ["Fort"], cast: "paladino", atr: "SAB", cod: "Pal", pericias: 2 },
+  "Ranger":     { dv: 8,  bba: 1,   bons: ["Fort", "Ref"], cast: "paladino", atr: "SAB", cod: "Rgr", pericias: 6 }
+};
+const RACAS_35 = {
+  "Humano": {}, "Anão": { CON: 2, CAR: -2 }, "Elfo": { DES: 2, CON: -2 }, "Halfling": { DES: 2, FOR: -2 },
+  "Gnomo": { CON: 2, FOR: -2 }, "Meio-Elfo": {}, "Meio-Orc": { FOR: 2, INT: -2, CAR: -2 }
+};
+const PERICIAS_35 = [
+  ["Abrir Fechaduras", "DES"], ["Acrobacia", "DES"], ["Adestrar Animais", "CAR"], ["Arte da Fuga", "DES"], ["Atuação", "CAR"],
+  ["Avaliação", "INT"], ["Blefar", "CAR"], ["Cavalgar", "DES"], ["Concentração", "CON"], ["Conhecimento (arcano)", "INT"],
+  ["Conhecimento (história)", "INT"], ["Conhecimento (natureza)", "INT"], ["Conhecimento (planos)", "INT"], ["Conhecimento (religião)", "INT"],
+  ["Cura", "SAB"], ["Decifrar Escrita", "INT"], ["Diplomacia", "CAR"], ["Disfarce", "CAR"], ["Equilíbrio", "DES"], ["Escalar", "FOR"],
+  ["Esconder-se", "DES"], ["Furtividade", "DES"], ["Identificar Magia", "INT"], ["Intimidar", "CAR"], ["Natação", "FOR"],
+  ["Observar", "SAB"], ["Obter Informação", "CAR"], ["Ofícios", "INT"], ["Operar Mecanismo", "INT"], ["Ouvir", "SAB"],
+  ["Prestidigitação", "DES"], ["Procurar", "INT"], ["Saltar", "FOR"], ["Sentir Motivação", "SAB"], ["Sobrevivência", "SAB"],
+  ["Usar Cordas", "DES"], ["Usar Instrumento Mágico", "CAR"]
+];
+const bba35 = (classe, n) => Math.floor(n * ((CLASSES_35[classe] || {}).bba || .75));
+const save35 = (bom, n) => bom ? 2 + Math.floor(n / 2) : Math.floor(n / 3);
+// Magias por dia (índice = nível de magia 0..9). -1 = não tem acesso ainda.
+const T_CLERIGO = [[], [3, 1], [4, 2], [4, 2, 1], [5, 3, 2], [5, 3, 2, 1], [5, 3, 3, 2], [6, 4, 3, 2, 1], [6, 4, 3, 3, 2], [6, 4, 4, 3, 2, 1], [6, 4, 4, 3, 3, 2],
+  [6, 5, 4, 4, 3, 2, 1], [6, 5, 4, 4, 3, 3, 2], [6, 5, 5, 4, 4, 3, 2, 1], [6, 5, 5, 4, 4, 3, 3, 2], [6, 5, 5, 5, 4, 4, 3, 2, 1], [6, 5, 5, 5, 4, 4, 3, 3, 2],
+  [6, 5, 5, 5, 5, 4, 4, 3, 2, 1], [6, 5, 5, 5, 5, 4, 4, 3, 3, 2], [6, 5, 5, 5, 5, 5, 4, 4, 3, 3], [6, 5, 5, 5, 5, 5, 4, 4, 4, 4]];
+const T_FEITICEIRO = [[], [5, 3], [6, 4], [6, 5], [6, 6, 3], [6, 6, 4], [6, 6, 5, 3], [6, 6, 6, 4], [6, 6, 6, 5, 3], [6, 6, 6, 6, 4], [6, 6, 6, 6, 5, 3],
+  [6, 6, 6, 6, 6, 4], [6, 6, 6, 6, 6, 5, 3], [6, 6, 6, 6, 6, 6, 4], [6, 6, 6, 6, 6, 6, 5, 3], [6, 6, 6, 6, 6, 6, 6, 4], [6, 6, 6, 6, 6, 6, 6, 5, 3],
+  [6, 6, 6, 6, 6, 6, 6, 6, 4], [6, 6, 6, 6, 6, 6, 6, 6, 5, 3], [6, 6, 6, 6, 6, 6, 6, 6, 6, 4], [6, 6, 6, 6, 6, 6, 6, 6, 6, 6]];
+const T_BARDO = [[], [2], [3, 0], [3, 1], [3, 2, 0], [3, 3, 1], [3, 3, 2], [3, 3, 2, 0], [3, 3, 3, 1], [3, 3, 3, 2], [3, 3, 3, 2, 0],
+  [3, 3, 3, 3, 1], [3, 3, 3, 3, 2], [3, 3, 3, 3, 2, 0], [4, 3, 3, 3, 3, 1], [4, 4, 3, 3, 3, 2], [4, 4, 4, 3, 3, 2, 0],
+  [4, 4, 4, 4, 3, 3, 1], [4, 4, 4, 4, 4, 3, 2], [4, 4, 4, 4, 4, 4, 3], [4, 4, 4, 4, 4, 4, 4]];
+// Paladino e Ranger: índice 1..4 (não têm nível 0)
+const T_PALADINO = { 4: [-1, 0], 5: [-1, 0], 6: [-1, 1], 7: [-1, 1], 8: [-1, 1, 0], 9: [-1, 1, 0], 10: [-1, 1, 1], 11: [-1, 1, 1, 0], 12: [-1, 1, 1, 1],
+  13: [-1, 1, 1, 1], 14: [-1, 2, 1, 1, 0], 15: [-1, 2, 1, 1, 1], 16: [-1, 2, 2, 1, 1], 17: [-1, 2, 2, 2, 1], 18: [-1, 3, 2, 2, 1], 19: [-1, 3, 3, 3, 2], 20: [-1, 3, 3, 3, 3] };
+const bonusMagia35 = (valor, nv) => { const m = mod(valor); return nv < 1 || m < nv ? 0 : Math.floor((m - nv) / 4) + 1; };
+
+// ---------- Espaços de magia de um personagem ----------
+// Devolve [{nv, total, extra}] — nv 0 = truques/magias de nível 0 (3.5)
+function espacosDe(p) {
+  if (p.slotsManual) return Object.entries(p.slotsManual).map(([nv, t]) => ({ nv: +nv, total: +t })).filter(s => s.total > 0);
+  const n = Math.min(20, Math.max(1, p.nivel | 0));
+  if (p.ed === "5e") {
+    const c = CLASSES_5E[p.classe]; if (!c || !c.cast) return [];
+    if (c.cast === "pacto") return [];
+    let row = [];
+    if (c.cast === "full") row = SLOTS_FULL[n];
+    else if (n >= 2) row = SLOTS_FULL[Math.ceil(n / 2)];
+    return row.map((t, i) => ({ nv: i + 1, total: t }));
+  }
+  const c = CLASSES_35[p.classe]; if (!c || !c.cast) return [];
+  const valor = p.atr[c.atr];
+  let row;
+  if (c.cast === "clerigo" || c.cast === "druida") row = T_CLERIGO[n];
+  else if (c.cast === "mago") row = T_CLERIGO[n].map(x => Math.min(4, x));
+  else if (c.cast === "feiticeiro") row = T_FEITICEIRO[n];
+  else if (c.cast === "bardo") row = T_BARDO[n];
+  else row = T_PALADINO[n] || [];
+  const out = [];
+  row.forEach((t, nv) => {
+    if (t < 0) return;
+    if (nv > 0 && valor < 10 + nv) return; // atributo baixo demais para esse nível
+    const extra = bonusMagia35(valor, nv) + (c.cast === "clerigo" && nv > 0 ? 1 : 0);
+    const total = t + extra;
+    if (total > 0) out.push({ nv, total, extra, dominio: c.cast === "clerigo" && nv > 0 });
+  });
+  return out;
+}
+function pactoDe(p) {
+  if (p.ed !== "5e" || p.classe !== "Bruxo" || p.slotsManual) return null;
+  const n = Math.min(20, Math.max(1, p.nivel | 0));
+  const total = n === 1 ? 1 : n <= 10 ? 2 : n <= 16 ? 3 : 4;
+  const nv = n >= 9 ? 5 : Math.ceil(n / 2);
+  const arcanos = [[11, 6], [13, 7], [15, 8], [17, 9]].filter(([l]) => n >= l).map(([, v]) => v);
+  return { total, nv, arcanos };
+}
+function conjuracaoDe(p) {
+  const c = p.ed === "5e" ? CLASSES_5E[p.classe] : CLASSES_35[p.classe];
+  if (!c || !c.cast) return null;
+  const atr = p.atrMagia || c.atr, m = mod(p.atr[atr]);
+  if (p.ed === "5e") {
+    const pb = prof5(p.nivel);
+    let prep = null;
+    if (c.prep === "nivel") prep = Math.max(1, m + p.nivel);
+    if (c.prep === "meio") prep = Math.max(1, m + Math.floor(p.nivel / 2));
+    return { atr, cd: 8 + pb + m, ataque: pb + m, prep };
+  }
+  return { atr, cdBase: 10 + m, cd: nv => 10 + nv + m };
+}
+
+// ---------- Ficha derivada ----------
+function derivados(p) {
+  const d = { mods: {} };
+  ATR.forEach(a => d.mods[a] = mod(p.atr[a]));
+  d.inic = d.mods.DES + (+p.inicBonus || 0);
+  if (p.ed === "5e") {
+    const c = CLASSES_5E[p.classe] || { saves: [] };
+    d.prof = prof5(p.nivel);
+    d.saves = ATR.map(a => ({ nome: a, prof: c.saves.includes(a), total: d.mods[a] + (c.saves.includes(a) ? d.prof : 0) }));
+    d.pericias = PERICIAS_5E.map(([nome, a]) => { const r = (p.pericias || {})[nome] | 0; return { nome, a, r, total: d.mods[a] + d.prof * r }; });
+    d.percPassiva = 10 + d.pericias.find(x => x.nome === "Percepção").total;
+  } else {
+    const c = CLASSES_35[p.classe] || { bons: [] };
+    d.bba = bba35(p.classe, p.nivel);
+    d.ataques = [d.bba]; for (let b = d.bba - 5; b > 0; b -= 5) d.ataques.push(b);
+    d.saves = [["Fort", "CON"], ["Ref", "DES"], ["Von", "SAB"]].map(([n, a]) => {
+      const base = save35(c.bons.includes(n), p.nivel); return { nome: n, a, base, total: base + d.mods[a] };
+    });
+    d.agarrar = d.bba + d.mods.FOR;
+    d.pericias = PERICIAS_35.map(([nome, a]) => { const r = +((p.pericias || {})[nome] || 0); return { nome, a, r, total: d.mods[a] + Math.floor(r) }; });
+    d.maxGrad = p.nivel + 3;
+  }
+  return d;
+}
+function pvSugerido(ed, classe, nivel, con) {
+  const c = (ed === "5e" ? CLASSES_5E : CLASSES_35)[classe]; if (!c) return 10;
+  const m = mod(con), media = ed === "5e" ? c.dv / 2 + 1 : Math.floor(c.dv / 2) + 1;
+  return Math.max(nivel, c.dv + m + (nivel - 1) * (media + m));
+}
+
+// ---------- Conversor ----------
+const MAPA_PERICIAS = { // 5e -> lista 3.5
+  "Acrobacia": ["Acrobacia", "Equilíbrio", "Arte da Fuga"], "Arcanismo": ["Conhecimento (arcano)", "Identificar Magia"],
+  "Atletismo": ["Escalar", "Natação", "Saltar"], "Atuação": ["Atuação"], "Enganação": ["Blefar", "Disfarce"],
+  "Furtividade": ["Furtividade", "Esconder-se"], "História": ["Conhecimento (história)"], "Intimidação": ["Intimidar"],
+  "Intuição": ["Sentir Motivação"], "Investigação": ["Procurar", "Decifrar Escrita"], "Lidar com Animais": ["Adestrar Animais", "Cavalgar"],
+  "Medicina": ["Cura"], "Natureza": ["Conhecimento (natureza)"], "Percepção": ["Observar", "Ouvir"], "Persuasão": ["Diplomacia", "Obter Informação"],
+  "Prestidigitação": ["Prestidigitação", "Abrir Fechaduras", "Operar Mecanismo"], "Religião": ["Conhecimento (religião)", "Conhecimento (planos)"],
+  "Sobrevivência": ["Sobrevivência"]
+};
+const CLASSE_35_PARA_5E = { "Ranger": "Patrulheiro" };
+const CLASSE_5E_PARA_35 = { "Patrulheiro": "Ranger", "Bruxo": "Feiticeiro" };
+
+function converter(orig, magiasIdx) {
+  const para = orig.ed === "5e" ? "3.5" : "5e";
+  const rel = { ok: [], ajuste: [], mestre: [] };
+  const p = JSON.parse(JSON.stringify(orig));
+  p.id = "p" + Date.now().toString(36);
+  p.ed = para; p.nome = orig.nome + " (" + para + ")";
+  p.slotsUsados = {}; p.pactoUsado = 0; p.arcanosUsados = []; p.conc = null; p.slotsManual = null; p.atrMagia = null;
+  p.exemplo = false;
+
+  // Classe
+  const mapaC = para === "5e" ? CLASSE_35_PARA_5E : CLASSE_5E_PARA_35;
+  const tabela = para === "5e" ? CLASSES_5E : CLASSES_35;
+  p.classe = mapaC[orig.classe] || orig.classe;
+  if (!tabela[p.classe]) { rel.mestre.push(`A classe “${orig.classe}” não existe no ${para}. Escolha uma com o mestre.`); p.classe = Object.keys(tabela)[0]; }
+  else if (p.classe !== orig.classe) rel.ajuste.push(`Classe: ${orig.classe} → ${p.classe}.`);
+  else rel.ok.push(`Classe mantida: ${p.classe}, nível ${p.nivel}.`);
+  if (orig.classe === "Bruxo" && para === "3.5") rel.mestre.push("O Bruxo (warlock) não está no Livro do Jogador 3.5; virou Feiticeiro. Se o mestre usar o Arcanos Completos, troque para Warlock e anote as invocações.");
+  if (orig.subclasse) rel.mestre.push(`Subclasse/arquétipo “${orig.subclasse}” não tem equivalente direto: anote como talentos ou escolha uma no destino.`);
+
+  // Raça e atributos
+  const rOrig = (orig.ed === "5e" ? RACAS_5E : RACAS_35)[orig.raca], rDest = (para === "5e" ? RACAS_5E : RACAS_35)[orig.raca];
+  ATR.forEach(a => {
+    let v = +orig.atr[a];
+    if (rOrig) v -= rOrig[a] || 0;
+    if (rDest) v += rDest[a] || 0;
+    if (para === "5e" && v > 20) { rel.ajuste.push(`${a} passava de 20 e foi limitada a 20 (teto do 5e).`); v = 20; }
+    p.atr[a] = v;
+  });
+  if (!rDest) rel.mestre.push(`A raça “${orig.raca}” não está no básico do ${para}. Os atributos ficaram sem ajuste racial; combine com o mestre.`);
+  else if (rOrig) rel.ok.push(`Ajustes raciais de ${orig.raca} trocados pelos do ${para}.`);
+  const dif = ATR.filter(a => p.atr[a] !== +orig.atr[a]).map(a => `${a} ${orig.atr[a]}→${p.atr[a]}`);
+  if (dif.length) rel.ajuste.push("Atributos: " + dif.join(", ") + ".");
+  if (para === "5e") {
+    const nAsi = [4, 8, 12, 16, 19].filter(l => orig.nivel >= l).length;
+    const ganho = orig.nivel >= 4 ? Math.floor(orig.nivel / 4) : 0;
+    if (nAsi) rel.mestre.push(`No 3.5 você ganhou +${ganho} em atributos por nível; no 5e ${nAsi === 1 ? "é 1 melhoria" : `são ${nAsi} melhorias`} de +2 (ou talento). Confira se a soma bate.`);
+  }
+
+  // Perícias
+  const novas = {};
+  if (para === "5e") {
+    const metade = Math.ceil((orig.nivel + 3) / 2);
+    Object.entries(MAPA_PERICIAS).forEach(([p5, lista]) => {
+      const maior = Math.max(0, ...lista.map(x => +((orig.pericias || {})[x] || 0)));
+      if (maior >= metade) novas[p5] = 1;
+    });
+    const n = Object.keys(novas).length;
+    rel.ajuste.push(`Perícias: graduações altas (≥ ${metade}) viraram proficiência em ${n}: ${Object.keys(novas).join(", ") || "nenhuma"}.`);
+    if (n > 4) rel.mestre.push(`Um personagem de 5e costuma ter 4 a 6 perícias proficientes; você ficou com ${n}. Escolham quais manter.`);
+    rel.ajuste.push(`BBA +${bba35(orig.classe, orig.nivel)} virou bônus de proficiência +${prof5(orig.nivel)}.`);
+    if (orig.nivel >= 5 && ["Bárbaro", "Guerreiro", "Paladino", "Patrulheiro", "Monge"].includes(p.classe)) rel.ok.push("Os ataques iterativos do 3.5 viram Ataque Extra (classe marcial a partir do 5º).");
+  } else {
+    const max = orig.nivel + 3;
+    Object.entries(orig.pericias || {}).forEach(([p5, r]) => {
+      if (!r) return;
+      (MAPA_PERICIAS[p5] || []).slice(0, 2).forEach((x, i) => novas[x] = i === 0 ? max : Math.ceil(max / 2));
+    });
+    rel.ajuste.push(`Perícias: cada proficiência virou ${max} graduações na perícia principal e ${Math.ceil(max / 2)} na secundária.`);
+    const c35 = CLASSES_35[p.classe];
+    if (c35) {
+      const pontos = (c35.pericias + mod(p.atr.INT)) * (orig.nivel + 3);
+      const gasto = Object.values(novas).reduce((a, b) => a + b, 0);
+      rel.mestre.push(`Pontos de perícia esperados: cerca de ${pontos} (${c35.pericias} + INT por nível, ×4 no 1º). A conversão gastou ${gasto}. Redistribua.`);
+    }
+    rel.ajuste.push(`Proficiência +${prof5(orig.nivel)} virou BBA +${bba35(p.classe, orig.nivel)} e resistências Fort/Ref/Von.`);
+  }
+  p.pericias = novas;
+
+  // PV e CA
+  p.pv = { max: pvSugerido(para, p.classe, p.nivel, p.atr.CON), atual: 0, temp: 0 };
+  p.pv.atual = p.pv.max;
+  rel.ajuste.push(`PV máximos recalculados pela média do dado de vida: ${p.pv.max}.`);
+  rel.mestre.push(`CA mantida em ${p.ca}. ${para === "5e" ? "No 5e a armadura dá CA fixa (ex.: cota de malha 16); confira." : "No 3.5 some armadura, escudo, DES, tamanho e itens; confira."}`);
+
+  // Magias
+  const fica = [], sai = [], foraLista = [];
+  const codDest = (tabela[p.classe] || {}).cod;
+  (orig.magias || []).forEach(m => {
+    const s = m.custom ? null : magiasIdx[m.id];
+    if (m.custom) { sai.push(m.custom.nome + " (personalizada)"); return; }
+    if (!s) return;
+    const dado = para === "5e" ? s.e5 : s.e3;
+    if (!dado) { sai.push(s.pt); return; }
+    if (codDest && !dado.classes.includes(codDest)) foraLista.push(s.pt);
+    fica.push({ id: m.id, prep: m.prep });
+  });
+  p.magias = fica;
+  if (fica.length) rel.ok.push(`${fica.length} magia(s) existem nas duas edições e foram mantidas.`);
+  if (sai.length) rel.mestre.push(`Sem equivalente no ${para} (saíram do grimório): ${sai.join(", ")}.`);
+  if (foraLista.length) rel.mestre.push(`Mantidas, mas fora da lista de ${p.classe} no ${para}: ${foraLista.join(", ")}.`);
+  if ((tabela[p.classe] || {}).cast) rel.ok.push("Espaços de magia recalculados pela tabela da classe no " + para + ".");
+  rel.mestre.push("O mestre tem a palavra final em qualquer conversão: não há regra oficial entre as edições.");
+  return { p, rel };
+}
+
+// Grimório de Bolso — interface. Depende de magias.js e regras.js.
+(function () {
+"use strict";
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const CHAVE = "grimorio.v1";
+const CONDICOES = ["Agarrado", "Amedrontado", "Atordoado", "Caído", "Cego", "Enfeitiçado", "Envenenado", "Exausto", "Impedido", "Incapacitado", "Inconsciente", "Invisível", "Paralisado", "Petrificado", "Surdo"];
+const PREPARA_5E = ["Clérigo", "Druida", "Mago", "Paladino"];
+const PREPARA_35 = ["Clérigo", "Druida", "Mago", "Paladino", "Ranger"];
+const COD_35 = { Brd: "Bardo", Clr: "Clérigo", Drd: "Druida", FM: "Feiticeiro/Mago", Pal: "Paladino", Rgr: "Ranger" };
+const COD_5E = { Ba: "Bardo", Bx: "Bruxo", Cl: "Clérigo", Dr: "Druida", Fe: "Feiticeiro", Ma: "Mago", Pa: "Paladino", Pt: "Patrulheiro" };
+
+// ---------- banco de magias ----------
+const MAGIAS = MAGIAS_RAW.map(([id, pt, en, a, b]) => {
+  const s = { id, pt, en, e5: null, e3: null };
+  if (a) { const [n, esc_, t, al, c, d, fl, cl, r] = a.split("|"); s.e5 = { nv: +n, esc: esc_, t, al, c, d, conc: fl.includes("C"), rit: fl.includes("R"), classes: cl.split(","), r }; }
+  if (b) {
+    const [nv, esc_, t, al, c, d, sv, r] = b.split("|"); const niveis = {};
+    nv.split(" ").forEach(tk => { const m = tk.match(/^([A-Za-zé]+)(\d)$/); if (m) niveis[m[1]] = +m[2]; });
+    s.e3 = { niveis, classes: Object.keys(niveis), esc: esc_, t, al, c, d, sv, r, nv: Math.min(...Object.values(niveis)) };
+  }
+  return s;
+});
+const IDX = Object.fromEntries(MAGIAS.map(s => [s.id, s]));
+const dadoMagia = (s, ed) => ed === "5e" ? s.e5 : s.e3;
+function nivelNaClasse(s, p) {
+  if (p.ed === "5e") return s.e5 ? s.e5.nv : null;
+  if (!s.e3) return null;
+  const cod = (CLASSES_35[p.classe] || {}).cod;
+  return cod && s.e3.niveis[cod] != null ? s.e3.niveis[cod] : s.e3.nv;
+}
+function infoMagia(m, p) { // m = entrada do grimório
+  if (m.custom) return { nome: m.custom.nome, nv: +m.custom.nv, conc: !!m.custom.conc, rit: !!m.custom.rit, esc: m.custom.esc || "", r: m.custom.r || "", t: m.custom.t || "", al: m.custom.al || "", d: m.custom.d || "" };
+  const s = IDX[m.id]; if (!s) return null;
+  const d = dadoMagia(s, p.ed); if (!d) return null;
+  return { nome: s.pt, nv: nivelNaClasse(s, p), conc: !!d.conc, rit: !!d.rit, esc: d.esc, r: d.r, t: d.t, al: d.al, d: d.d, s };
+}
+
+// ---------- estado ----------
+function exemplos() {
+  const liora = {
+    id: "ex-liora", exemplo: true, nome: "Liora Ventoalto", ed: "5e", classe: "Mago", subclasse: "Escola de Evocação", raca: "Elfo", nivel: 5, alinhamento: "Neutra e Boa",
+    atr: { FOR: 8, DES: 16, CON: 14, INT: 18, SAB: 12, CAR: 10 }, pv: { max: 32, atual: 24, temp: 0 }, ca: 13, desloc: "9 m",
+    pericias: { "Arcanismo": 1, "História": 1, "Investigação": 1, "Percepção": 1 }, dvUsados: 1, morte: { ok: 0, mal: 0 }, condicoes: [],
+    ataques: [{ nome: "Adaga", bonus: "+6", dano: "1d4+3 perfurante" }, { nome: "Raio de Fogo", bonus: "+7", dano: "2d10 fogo" }],
+    recursos: [{ nome: "Recuperação Arcana (níveis)", max: 3, usado: 0, recarga: "longo" }],
+    magias: ["raio-de-fogo", "maos-magicas", "prestidigitacao", "misseis-magicos", "escudo-arcano", "armadura-arcana", "sono", "detectar-magia", "passo-nebuloso", "teia", "reflexos", "bola-de-fogo", "contramagica", "voo"]
+      .map((id, i) => ({ id, prep: i < 13 && id !== "sono" })),
+    slotsUsados: { 1: 1, 2: 0, 3: 1 }, pactoUsado: 0, arcanosUsados: [], conc: "teia",
+    dinheiro: { po: 87, pp: 14, pc: 5 }, notas: "Grimório de couro azul. Procura o mentor desaparecido em Vauclair.\nPoção de cura ×2, componente: diamante (não tem).",
+  };
+  const thorgar = {
+    id: "ex-thorgar", exemplo: true, nome: "Thorgar Barba-de-Ferro", ed: "3.5", classe: "Clérigo", subclasse: "Domínios: Guerra e Cura", raca: "Anão", nivel: 6, alinhamento: "Leal e Bom",
+    atr: { FOR: 14, DES: 10, CON: 16, INT: 10, SAB: 17, CAR: 8 }, pv: { max: 51, atual: 51, temp: 0 }, ca: 19, desloc: "6 m",
+    pericias: { "Concentração": 9, "Cura": 6, "Conhecimento (religião)": 6, "Diplomacia": 2 }, dvUsados: 0, morte: { ok: 0, mal: 0 }, condicoes: [],
+    ataques: [{ nome: "Martelo de guerra", bonus: "+6", dano: "1d8+2 (×3)" }, { nome: "Besta leve", bonus: "+4", dano: "1d8 (19–20)" }],
+    recursos: [{ nome: "Expulsar mortos-vivos", max: 2, usado: 0, recarga: "longo" }],
+    magias: ["luz", "orientacao", "resistencia", "criar-agua", "curar-ferimentos-minimos", "bencao", "curar-ferimentos", "escudo-da-fe", "comando", "santuario", "arma-espiritual", "auxilio", "imobilizar-pessoa", "curar-moderados", "dissipar-magia", "curar-graves", "luz-do-dia", "remover-maldicao"]
+      .map(id => ({ id, prep: true })),
+    slotsUsados: { 1: 2 }, pactoUsado: 0, arcanosUsados: [], conc: null,
+    dinheiro: { po: 210, pp: 30, pc: 0 }, notas: "Símbolo sagrado de Moradin. Deve um favor ao templo de Pedra Funda.",
+  };
+  return [liora, thorgar];
+}
+let E;
+function carregar() {
+  try { const t = localStorage.getItem(CHAVE); if (t) { E = JSON.parse(t); if (E && Array.isArray(E.pers)) return; } } catch (e) {}
+  const ex = exemplos();
+  E = { pers: ex, ativo: ex[0].id, aba: "ficha", hist: [], filtro: { ed: null, nv: "todos", cls: "", esc: "", q: "" } };
+}
+function salvar() { try { localStorage.setItem(CHAVE, JSON.stringify(E)); } catch (e) {} }
+const P = () => E.pers.find(p => p.id === E.ativo) || E.pers[0] || null;
+function normalizar(p) {
+  p.pv = p.pv || { max: 10, atual: 10, temp: 0 }; p.morte = p.morte || { ok: 0, mal: 0 }; p.condicoes = p.condicoes || [];
+  p.ataques = p.ataques || []; p.recursos = p.recursos || []; p.magias = p.magias || []; p.slotsUsados = p.slotsUsados || {};
+  p.arcanosUsados = p.arcanosUsados || []; p.dinheiro = p.dinheiro || { po: 0, pp: 0, pc: 0 }; p.pericias = p.pericias || {};
+  p.dvUsados = p.dvUsados || 0; return p;
+}
+
+// ---------- dados ----------
+const d = n => 1 + Math.floor(Math.random() * n);
+function rolarExpr(expr) {
+  const txt = String(expr).replace(/\s+/g, "").toLowerCase().replace(/^\+/, "");
+  if (!/^[+-]?(\d*d\d+(k[hl]\d+)?|\d+)([+-](\d*d\d+(k[hl]\d+)?|\d+))*$/.test(txt)) return null;
+  let total = 0; const partes = []; const d20s = [];
+  txt.match(/[+-]?[^+-]+/g).forEach(tk => {
+    const s = tk[0] === "-" ? -1 : 1, t = tk.replace(/^[+-]/, "");
+    const m = t.match(/^(\d*)d(\d+)(?:k([hl])(\d+))?$/);
+    if (m) {
+      const q = Math.min(100, +(m[1] || 1)), f = +m[2]; let rs = Array.from({ length: q }, () => d(f));
+      let usados = rs;
+      if (m[3]) { const ord = [...rs].sort((a, b) => m[3] === "h" ? b - a : a - b); usados = ord.slice(0, +m[4]); }
+      if (f === 20 && q === 1) d20s.push(rs[0]);
+      total += s * usados.reduce((a, b) => a + b, 0);
+      partes.push((s < 0 ? "−" : "") + `${q}d${f}[${rs.join(",")}]`);
+    } else { total += s * +t; partes.push((s < 0 ? "−" : "+") + t); }
+  });
+  return { total, det: partes.join(" ").replace(/^\+/, ""), d20: d20s.length === 1 ? d20s[0] : null };
+}
+function rolarD20(rotulo, bonus, modo) {
+  modo = modo || E.modoD20 || "normal";
+  const a = d(20), b = d(20); const v = modo === "vant" ? Math.max(a, b) : modo === "desv" ? Math.min(a, b) : a;
+  const tot = v + bonus;
+  const det = (modo === "normal" ? `d20[${a}]` : `2d20[${a},${b}]${modo === "vant" ? " vant." : " desv."}`) + ` ${sinal(bonus)}`;
+  registrar(rotulo, tot, det, v === 20 ? "crit" : v === 1 ? "falha" : "");
+  return tot;
+}
+function registrar(rotulo, total, det, tipo) {
+  E.hist.unshift({ rotulo, total, det, tipo, quando: Date.now() }); E.hist = E.hist.slice(0, 40); salvar();
+  toast(rotulo, total, det, tipo);
+  if (E.aba === "dados") render();
+}
+let tTimer;
+function toast(rotulo, total, det, tipo) {
+  let t = $("#toast"); if (!t) { t = document.createElement("div"); t.id = "toast"; t.className = "toast"; t.setAttribute("role", "status"); document.body.appendChild(t); }
+  t.innerHTML = `<span>${esc(rotulo)}</span><b style="color:${tipo === "crit" ? "var(--ok)" : tipo === "falha" ? "var(--blood)" : "inherit"}">${total}</b><small>${esc(det)}${tipo === "crit" ? " · 20 natural!" : tipo === "falha" ? " · 1 natural" : ""}</small>`;
+  t.hidden = false; clearTimeout(tTimer); tTimer = setTimeout(() => t.hidden = true, 3200);
+  t.onclick = () => t.hidden = true;
+}
+function aviso(msg) { toast(msg, "", "", ""); const b = $("#toast b"); if (b) b.remove(); }
+
+// ---------- folha (bottom sheet) ----------
+function folha(html, montar) {
+  const c = $("#camada");
+  c.innerHTML = `<div class="veu" id="veu"><div class="folha" role="dialog" aria-modal="true"><div class="alca"></div>${html}</div></div>`;
+  const veu = $("#veu");
+  veu.addEventListener("click", e => { if (e.target === veu) fechar(); });
+  if (montar) montar($(".folha", c));
+  const f = $(".folha input, .folha button:not(.x)", c); if (f && f.tagName === "INPUT") f.focus();
+}
+function fechar() { $("#camada").innerHTML = ""; }
+document.addEventListener("keydown", e => { if (e.key === "Escape") fechar(); });
+function confirmar(titulo, texto, rotuloSim, aoSim) {
+  folha(`<h3>${esc(titulo)}</h3><p class="muted" style="margin:0">${esc(texto)}</p>
+    <div class="linha"><button class="btn" id="cNao">Cancelar</button><button class="btn pri" id="cSim">${esc(rotuloSim)}</button></div>`, f => {
+    $("#cNao", f).onclick = fechar; $("#cSim", f).onclick = () => { fechar(); aoSim(); };
+  });
+}
+
+// ---------- render ----------
+function render() {
+  const p = P();
+  if (p) normalizar(p);
+  $("#nomeTopo").textContent = p ? p.nome : "Nenhum personagem";
+  $("#subTopo").textContent = p ? `${p.raca} · ${p.classe} ${p.nivel}` : "Crie um na aba Grupo";
+  $("#edTopo").textContent = p ? (p.ed === "5e" ? "5E" : "3.5") : "";
+  $("#edTopo").className = "ed " + (p ? (p.ed === "5e" ? "e5" : "e35") : "");
+  $("#edTopo").hidden = !p;
+  $("#exTopo").innerHTML = p && p.exemplo ? `<span class="chip-ex">exemplo</span>` : "";
+  document.querySelectorAll("#abas button").forEach(b => b.setAttribute("aria-current", b.dataset.aba === E.aba ? "page" : "false"));
+  const tela = $("#tela");
+  const fn = { ficha: telaFicha, magias: telaMagias, compendio: telaCompendio, dados: telaDados, mais: telaMais }[E.aba] || telaFicha;
+  if (!p && (E.aba === "ficha" || E.aba === "magias")) { tela.innerHTML = vazioSemPersonagem(); ligarVazio(); return; }
+  tela.innerHTML = fn(p);
+  ligar[E.aba] && ligar[E.aba](p);
+}
+function vazioSemPersonagem() {
+  return `<section class="bloco"><div class="vazio"><b>Nenhum personagem ainda</b><span>Crie um para ver a ficha, os espaços de magia e o grimório.</span><button class="btn pri" id="vNovo">Criar personagem</button></div></section>`;
+}
+function ligarVazio() { $("#vNovo").onclick = () => editarPersonagem(null); }
+function mudarAba(a) { E.aba = a; salvar(); render(); window.scrollTo(0, 0); }
+document.getElementById("abas").addEventListener("click", e => { const b = e.target.closest("button"); if (b) mudarAba(b.dataset.aba); });
+document.getElementById("btnQuem").onclick = () => trocarPersonagem();
+
+// ======================= FICHA =======================
+function telaFicha(p) {
+  const dv = derivados(p);
+  const pvPct = Math.max(0, Math.min(100, 100 * p.pv.atual / Math.max(1, p.pv.max)));
+  const tempPct = Math.min(100, 100 * (p.pv.temp || 0) / Math.max(1, p.pv.max));
+  const faixa = p.ed === "5e"
+    ? [["CA", p.ca], ["Inic.", sinal(dv.inic), "inic"], ["Desloc.", esc(p.desloc || "9 m")], ["Prof.", sinal(dv.prof)], ["Perc. pass.", dv.percPassiva]]
+    : [["CA", p.ca], ["Inic.", sinal(dv.inic), "inic"], ["Desloc.", esc(p.desloc || "9 m")], ["BBA", dv.ataques.map(sinal).join("/")], ["Agarrar", sinal(dv.agarrar), "agarrar"]];
+  const morte = p.ed === "5e" && p.pv.atual <= 0 ? `<div class="morte"><span class="rotulo">Testes contra a morte</span>
+      <span class="pips ok" data-m="ok">${[0, 1, 2].map(i => `<button aria-label="Sucesso ${i + 1}" class="${i < p.morte.ok ? "on" : ""}" data-i="${i}"></button>`).join("")}</span>
+      <span class="pips mal" data-m="mal">${[0, 1, 2].map(i => `<button aria-label="Falha ${i + 1}" class="${i < p.morte.mal ? "on" : ""}" data-i="${i}"></button>`).join("")}</span>
+      <button class="btn peq" id="rolarMorte">Rolar d20</button></div>`
+    : p.ed === "3.5" && p.pv.atual < 0 ? `<p class="muted" style="margin:0">${p.pv.atual <= -10 ? "Morto (−10 PV)." : "Morrendo: perde 1 PV por rodada; 10% por rodada de estabilizar."}</p>` : "";
+  const dvTxt = p.ed === "5e" ? `<span class="muted">Dados de vida: <b class="num">${p.nivel - p.dvUsados}/${p.nivel}</b> d${(CLASSES_5E[p.classe] || { dv: 8 }).dv}</span>` : "";
+  return `
+  <section class="bloco">
+    <div class="tit">Pontos de vida <span class="dir">${dvTxt}</span></div>
+    <div class="pv">
+      <div class="val num">${p.pv.atual}<small>/${p.pv.max}</small>${p.pv.temp ? `<small style="color:var(--gem)"> +${p.pv.temp}</small>` : ""}</div>
+      <div style="display:grid;gap:5px"><div class="barra"><i style="width:${pvPct}%"></i></div>${p.pv.temp ? `<div class="barra"><i class="temp" style="width:${tempPct}%"></i></div>` : ""}</div>
+    </div>
+    <div class="pvctl"><input type="number" id="pvQtd" inputmode="numeric" placeholder="Quantia" aria-label="Quantia de PV">
+      <button class="btn perigo" data-pv="dano">Dano</button><button class="btn" data-pv="cura">Cura</button><button class="btn" data-pv="temp">Temp.</button></div>
+    ${morte}
+  </section>
+  <section class="faixa">${faixa.map(([r, v, act]) => `<${act ? "button" : "div"} class="stat" ${act ? `data-rola="${act}"` : ""}><b>${v}</b><span>${r}</span></${act ? "button" : "div"}>`).join("")}</section>
+  <section class="bloco">
+    <div class="tit">Atributos <span class="dir">toque para rolar</span></div>
+    <div class="atrs">${ATR.map(a => `<button class="atr" data-atr="${a}"><span class="s">${a}</span><span class="m">${sinal(dv.mods[a])}</span><span class="v">${p.atr[a]}</span></button>`).join("")}</div>
+  </section>
+  <section class="bloco">
+    <div class="tit">Resistências</div>
+    <div class="lista ${p.ed === "5e" ? "cols2" : ""}">${dv.saves.map(s => `<div class="item">
+      ${p.ed === "5e" ? `<span class="prof ${s.prof ? "r1" : ""}" aria-hidden="true" style="width:14px;height:14px"></span>` : `<span class="rotulo">${s.a}</span>`}
+      <button class="nm" data-save="${s.nome}">${p.ed === "5e" ? ATR_NOME[s.nome] : { Fort: "Fortitude", Ref: "Reflexos", Von: "Vontade" }[s.nome]}${p.ed === "3.5" ? `<small>base ${sinal(s.base)}</small>` : ""}</button>
+      <span class="tot">${sinal(s.total)}</span></div>`).join("")}</div>
+  </section>
+  <section class="bloco">
+    <div class="tit">Perícias <span class="dir">${p.ed === "5e" ? "círculo: proficiente · duplo: especialista" : `graduação máx. ${dv.maxGrad}`}</span></div>
+    <div class="lista cols2">${dv.pericias.map(x => `<div class="item">
+      ${p.ed === "5e" ? `<button class="prof r${x.r}" data-prof="${esc(x.nome)}" aria-label="Proficiência em ${esc(x.nome)}"></button>`
+        : `<input class="grad num" type="number" min="0" step="0.5" value="${x.r || ""}" placeholder="0" data-grad="${esc(x.nome)}" aria-label="Graduações em ${esc(x.nome)}">`}
+      <button class="nm" data-per="${esc(x.nome)}">${esc(x.nome)}<small>${x.a}</small></button><span class="tot">${sinal(x.total)}</span></div>`).join("")}</div>
+  </section>
+  <section class="bloco">
+    <div class="tit">Ataques <span class="dir"><button class="btn peq" id="novoAtq">+ Ataque</button></span></div>
+    <div class="lista">${p.ataques.length ? p.ataques.map((a, i) => `<div class="atq"><b>${esc(a.nome)}</b><span class="num">${esc(a.bonus)}</span>
+      <button class="btn peq" data-atq="${i}">${esc(a.dano)}</button><button class="x" data-delatq="${i}" aria-label="Remover ${esc(a.nome)}">×</button></div>`).join("")
+      : `<p class="muted" style="margin:0">Nenhum ataque. Toque em “+ Ataque”.</p>`}</div>
+  </section>
+  <section class="bloco">
+    <div class="tit">Recursos de classe <span class="dir"><button class="btn peq" id="novoRec">+ Recurso</button></span></div>
+    <div class="lista">${p.recursos.length ? p.recursos.map((r, i) => `<div class="rec"><div><b>${esc(r.nome)}</b><br><small class="muted">recarrega no descanso ${r.recarga === "curto" ? "curto" : p.ed === "5e" ? "longo" : "diário"}</small></div>
+      <div class="linha"><div class="gemas">${Array.from({ length: r.max }, (_, k) => `<button class="gema ${k < r.usado ? "usada" : ""}" data-rec="${i}" data-k="${k}" aria-label="Uso ${k + 1}">${GEMA}</button>`).join("")}</div>
+      <button class="x" data-delrec="${i}" aria-label="Remover ${esc(r.nome)}">×</button></div></div>`).join("")
+      : `<p class="muted" style="margin:0">Fúria, Inspiração de Bardo, Canalizar Divindade, Expulsar Mortos-Vivos…</p>`}</div>
+  </section>
+  <section class="bloco">
+    <div class="tit">Condições</div>
+    <div class="cond">${CONDICOES.map(c => `<button class="${p.condicoes.includes(c) ? "on" : ""}" data-cond="${c}" aria-pressed="${p.condicoes.includes(c)}">${c}</button>`).join("")}</div>
+  </section>
+  <section class="bloco">
+    <div class="tit">Inventário e notas</div>
+    <div class="grade3">${["po", "pp", "pc"].map(m => `<label class="campo">${{ po: "Peças de ouro", pp: "Peças de prata", pc: "Peças de cobre" }[m]}<input type="number" class="num" id="din-${m}" value="${p.dinheiro[m] || 0}"></label>`).join("")}</div>
+    <textarea id="notas" aria-label="Notas e inventário">${esc(p.notas || "")}</textarea>
+  </section>
+  <div class="linha"><button class="btn" id="editar">Editar ficha</button>${p.ed === "5e" ? `<button class="btn" id="dCurto">Descanso curto</button><button class="btn" id="dLongo">Descanso longo</button>` : `<button class="btn" id="dLongo">Descansar 8 h</button>`}</div>`;
+}
+const GEMA = `<svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M12 2.5l7.5 7-7.5 12-7.5-12z"/></svg>`;
+
+const ligar = {};
+ligar.ficha = p => {
+  const dv = derivados(p), t = $("#tela");
+  t.querySelectorAll("[data-pv]").forEach(b => b.onclick = () => {
+    const q = Math.abs(parseInt($("#pvQtd").value, 10)); if (!q) { $("#pvQtd").focus(); return; }
+    const k = b.dataset.pv;
+    if (k === "dano") {
+      let r = q; const tp = Math.min(p.pv.temp || 0, r); p.pv.temp -= tp; r -= tp; p.pv.atual -= r;
+      if (p.ed === "5e") {
+        if (p.pv.atual <= -p.pv.max) aviso("Dano massivo: morte instantânea (5e).");
+        p.pv.atual = Math.max(0, p.pv.atual);
+        if (p.conc && r > 0) { const cd = Math.max(10, Math.floor(r / 2)); aviso(`Concentração: teste de CON CD ${cd}`); }
+      } else if (p.conc && r > 0) aviso(`Concentração: CD ${10 + r} + nível da magia`);
+    }
+    if (k === "cura") { if (p.pv.atual <= 0) p.morte = { ok: 0, mal: 0 }; p.pv.atual = Math.min(p.pv.max, Math.max(p.pv.atual, 0) + q); }
+    if (k === "temp") p.pv.temp = Math.max(p.pv.temp || 0, q);
+    salvar(); render();
+  });
+  t.querySelectorAll(".morte .pips").forEach(g => g.onclick = e => {
+    const b = e.target.closest("button"); if (!b) return; const k = g.dataset.m, i = +b.dataset.i;
+    p.morte[k] = p.morte[k] === i + 1 ? i : i + 1; salvar(); render();
+  });
+  const rm = $("#rolarMorte"); if (rm) rm.onclick = () => {
+    const v = d(20);
+    if (v === 20) { p.pv.atual = 1; p.morte = { ok: 0, mal: 0 }; }
+    else if (v === 1) p.morte.mal = Math.min(3, p.morte.mal + 2);
+    else if (v >= 10) p.morte.ok = Math.min(3, p.morte.ok + 1); else p.morte.mal = Math.min(3, p.morte.mal + 1);
+    registrar("Teste contra a morte", v, v === 20 ? "recupera 1 PV" : v === 1 ? "duas falhas" : v >= 10 ? "sucesso" : "falha", v === 20 ? "crit" : v === 1 ? "falha" : "");
+    if (p.morte.ok >= 3) { aviso("Estável."); } if (p.morte.mal >= 3) aviso("Três falhas: o personagem morreu.");
+    salvar(); render();
+  };
+  t.querySelectorAll("[data-rola]").forEach(b => b.onclick = () => b.dataset.rola === "inic" ? rolarD20("Iniciativa", dv.inic) : rolarD20("Agarrar", dv.agarrar));
+  t.querySelectorAll("[data-atr]").forEach(b => b.onclick = () => rolarD20("Teste de " + ATR_NOME[b.dataset.atr], dv.mods[b.dataset.atr]));
+  t.querySelectorAll("[data-save]").forEach(b => b.onclick = () => { const s = dv.saves.find(x => x.nome === b.dataset.save); rolarD20("Resistência: " + b.textContent.replace(/base.*/, "").trim(), s.total); });
+  t.querySelectorAll("[data-per]").forEach(b => b.onclick = () => { const x = dv.pericias.find(y => y.nome === b.dataset.per); rolarD20(x.nome, x.total); });
+  t.querySelectorAll("[data-prof]").forEach(b => b.onclick = () => { const n = b.dataset.prof; p.pericias[n] = ((p.pericias[n] | 0) + 1) % 3; salvar(); render(); });
+  t.querySelectorAll("[data-grad]").forEach(i => i.onchange = () => { const v = Math.max(0, Math.min(dv.maxGrad, +i.value || 0)); p.pericias[i.dataset.grad] = v; salvar(); render(); });
+  t.querySelectorAll("[data-atq]").forEach(b => b.onclick = () => {
+    const a = p.ataques[+b.dataset.atq]; const bonus = parseInt(String(a.bonus).replace("−", "-"), 10) || 0;
+    const tot = rolarD20(a.nome + " (ataque)", bonus);
+    const dano = rolarExpr(String(a.dano).split(" ")[0]);
+    if (dano) setTimeout(() => registrar(a.nome + " (dano)", dano.total, dano.det, ""), 900);
+  });
+  t.querySelectorAll("[data-delatq]").forEach(b => b.onclick = () => { p.ataques.splice(+b.dataset.delatq, 1); salvar(); render(); });
+  $("#novoAtq").onclick = () => folha(`<h3>Novo ataque</h3>
+    <label class="campo">Nome<input type="text" id="aNome" placeholder="Espada longa"></label>
+    <div class="grade2"><label class="campo">Bônus de ataque<input type="text" id="aBonus" placeholder="+5"></label>
+    <label class="campo">Dano<input type="text" id="aDano" placeholder="1d8+3 cortante"></label></div>
+    <p class="muted" style="margin:0;font-size:.85rem">O dano é rolado pela primeira parte (ex.: 1d8+3); o resto é descrição.</p>
+    <button class="btn pri" id="aOk">Adicionar</button>`, f => {
+    $("#aOk", f).onclick = () => { const nome = $("#aNome", f).value.trim(); if (!nome) return; p.ataques.push({ nome, bonus: $("#aBonus", f).value || "+0", dano: $("#aDano", f).value || "1d4" }); salvar(); fechar(); render(); };
+  });
+  t.querySelectorAll("[data-rec]").forEach(b => b.onclick = () => { const r = p.recursos[+b.dataset.rec], k = +b.dataset.k; r.usado = r.usado === k + 1 ? k : k + 1; salvar(); render(); });
+  t.querySelectorAll("[data-delrec]").forEach(b => b.onclick = () => { p.recursos.splice(+b.dataset.delrec, 1); salvar(); render(); });
+  $("#novoRec").onclick = () => folha(`<h3>Novo recurso</h3>
+    <label class="campo">Nome<input type="text" id="rNome" placeholder="Fúria, Canalizar Divindade…"></label>
+    <div class="grade2"><label class="campo">Usos<input type="number" id="rMax" value="2" min="1" max="20"></label>
+    <label class="campo">Recarrega<select id="rRec"><option value="longo">${p.ed === "5e" ? "Descanso longo" : "Por dia (8 h)"}</option><option value="curto">Descanso curto</option></select></label></div>
+    <button class="btn pri" id="rOk">Adicionar</button>`, f => {
+    $("#rOk", f).onclick = () => { const nome = $("#rNome", f).value.trim(); if (!nome) return; p.recursos.push({ nome, max: Math.max(1, Math.min(20, +$("#rMax", f).value || 1)), usado: 0, recarga: $("#rRec", f).value }); salvar(); fechar(); render(); };
+  });
+  t.querySelectorAll("[data-cond]").forEach(b => b.onclick = () => { const c = b.dataset.cond; p.condicoes = p.condicoes.includes(c) ? p.condicoes.filter(x => x !== c) : [...p.condicoes, c]; salvar(); render(); });
+  ["po", "pp", "pc"].forEach(m => $("#din-" + m).onchange = e => { p.dinheiro[m] = +e.target.value || 0; salvar(); });
+  $("#notas").oninput = e => { p.notas = e.target.value; salvar(); };
+  $("#editar").onclick = () => editarPersonagem(p);
+  const dc = $("#dCurto"); if (dc) dc.onclick = () => descansoCurto(p);
+  $("#dLongo").onclick = () => descansoLongo(p);
+};
+
+function descansoCurto(p) {
+  const dvc = (CLASSES_5E[p.classe] || { dv: 8 }).dv, livres = p.nivel - p.dvUsados;
+  folha(`<h3>Descanso curto</h3><p class="muted" style="margin:0">Gaste dados de vida para curar (d${dvc} + CON cada). Restam <b class="num">${livres}</b>.</p>
+    <div class="linha"><button class="btn" id="gDV" ${livres ? "" : "disabled"}>Gastar 1 dado de vida</button></div>
+    <p id="dvRes" class="num" style="margin:0"></p>
+    <p class="muted" style="margin:0">Ao concluir: recursos de descanso curto voltam${p.classe === "Bruxo" ? " e os espaços de pacto também" : ""}.</p>
+    <button class="btn pri" id="cOk">Concluir descanso curto</button>`, f => {
+    let curado = 0;
+    $("#gDV", f).onclick = () => {
+      if (p.dvUsados >= p.nivel) return;
+      const v = Math.max(0, d(dvc) + mod(p.atr.CON)); p.dvUsados++; curado += v; p.pv.atual = Math.min(p.pv.max, p.pv.atual + v);
+      $("#dvRes", f).textContent = `+${v} PV (total ${curado}) → ${p.pv.atual}/${p.pv.max}`;
+      if (p.dvUsados >= p.nivel) $("#gDV", f).disabled = true; salvar();
+    };
+    $("#cOk", f).onclick = () => { p.recursos.forEach(r => { if (r.recarga === "curto") r.usado = 0; }); p.pactoUsado = 0; salvar(); fechar(); render(); aviso("Descanso curto concluído."); };
+  });
+}
+function descansoLongo(p) {
+  const msg = p.ed === "5e" ? "PV ao máximo, todos os espaços e recursos de volta, metade dos dados de vida, concentração encerrada." : "Espaços de magia e recursos diários de volta, recupera PV igual ao nível e concentração encerrada.";
+  confirmar(p.ed === "5e" ? "Descanso longo" : "Descansar 8 horas", msg, "Descansar", () => {
+    if (p.ed === "5e") { p.pv.atual = p.pv.max; p.pv.temp = 0; p.dvUsados = Math.max(0, p.dvUsados - Math.max(1, Math.floor(p.nivel / 2))); p.morte = { ok: 0, mal: 0 }; }
+    else p.pv.atual = Math.min(p.pv.max, p.pv.atual + p.nivel);
+    p.slotsUsados = {}; p.pactoUsado = 0; p.arcanosUsados = []; p.conc = null; p.recursos.forEach(r => r.usado = 0);
+    salvar(); render(); aviso("Descansado. Tudo recarregado.");
+  });
+}
+
+// ======================= MAGIAS =======================
+function telaMagias(p) {
+  const cj = conjuracaoDe(p), esp = espacosDe(p), pacto = pactoDe(p);
+  const prepara = (p.ed === "5e" ? PREPARA_5E : PREPARA_35).includes(p.classe);
+  const lista = p.magias.map((m, i) => ({ m, i, info: infoMagia(m, p) })).filter(x => x.info);
+  const nPrep = lista.filter(x => x.m.prep && x.info.nv > 0).length;
+  let cab = "";
+  if (cj) {
+    cab = p.ed === "5e"
+      ? `<section class="conj"><div class="stat"><b>${cj.atr}</b><span>Atributo</span></div><div class="stat"><b>${cj.cd}</b><span>CD</span></div><button class="stat" id="atqMag"><b>${sinal(cj.ataque)}</b><span>Ataque</span></button></section>`
+      : `<section class="conj"><div class="stat"><b>${cj.atr}</b><span>Atributo</span></div><div class="stat"><b>${cj.cdBase}+nv</b><span>CD</span></div><button class="stat" id="nc35"><b>${p.nivel}</b><span>Nív. conj.</span></button></section>`;
+  } else {
+    cab = `<section class="bloco"><p style="margin:0"><b>${esc(p.classe)}</b> não conjura magias pela tabela da classe.</p><p class="muted" style="margin:0">Arquétipos como Cavaleiro Místico ou Trapaceiro Arcano, ou multiclasse: ajuste os espaços à mão em “Editar ficha”.</p></section>`;
+  }
+  const conc = p.conc ? (() => { const m = p.magias.find(x => (x.id || (x.custom && x.custom.nome)) === p.conc); const inf = m ? infoMagia(m, p) : IDX[p.conc] ? { nome: IDX[p.conc].pt } : { nome: p.conc };
+    return `<section class="conc" role="status"><span>Concentrando em <b>${esc(inf.nome)}</b></span><span class="linha" style="margin-left:auto"><button class="btn peq" id="tConc">Teste</button><button class="btn peq" id="fimConc">Encerrar</button></span></section>`; })() : "";
+  const slotsHtml = (esp.length || pacto) ? `<section class="bloco"><div class="tit">Espaços de magia <span class="dir">toque nas gemas para gastar</span></div><div class="espacos">
+    ${esp.map(s => { const usados = Math.min(s.total, p.slotsUsados[s.nv] || 0);
+      return `<div class="esp"><span class="nv">${s.nv === 0 ? (p.ed === "5e" ? "Truques" : "Nível 0") : s.nv + "º"}</span>
+      <div class="gemas" data-nv="${s.nv}">${Array.from({ length: s.total }, (_, k) => `<button class="gema ${k >= s.total - usados ? "usada" : ""}" data-k="${k}" aria-label="Espaço ${k + 1} de ${s.nv}º nível">${GEMA}</button>`).join("")}</div>
+      <span class="cont num">${s.total - usados}/${s.total}${s.extra ? ` <small title="bônus de atributo${s.dominio ? " e domínio" : ""}">(+${s.extra})</small>` : ""}</span></div>`; }).join("")}
+    ${pacto ? `<div class="esp"><span class="nv">Pacto ${pacto.nv}º</span><div class="gemas" data-pacto="1">${Array.from({ length: pacto.total }, (_, k) => `<button class="gema ${k >= pacto.total - p.pactoUsado ? "usada" : ""}" data-k="${k}" aria-label="Espaço de pacto ${k + 1}">${GEMA}</button>`).join("")}</div><span class="cont num">${pacto.total - p.pactoUsado}/${pacto.total}</span></div>
+      ${pacto.arcanos.length ? `<div class="esp"><span class="nv">Arcanos</span><div class="linha">${pacto.arcanos.map(nv => `<button class="pilula" data-arcano="${nv}" aria-pressed="${p.arcanosUsados.includes(nv)}">${nv}º ${p.arcanosUsados.includes(nv) ? "usado" : "livre"}</button>`).join("")}</div><span></span></div>` : ""}` : ""}
+    </div>
+    <div class="linha">${p.ed === "5e" ? `<button class="btn peq" id="mCurto">Descanso curto</button><button class="btn peq" id="mLongo">Descanso longo</button>` : `<button class="btn peq" id="mLongo">Descansar 8 h (preparar)</button>`}</div></section>` : "";
+  const grupos = {};
+  lista.forEach(x => (grupos[x.info.nv] = grupos[x.info.nv] || []).push(x));
+  const niveis = Object.keys(grupos).map(Number).sort((a, b) => a - b);
+  const corpo = lista.length ? niveis.map(nv => `<h3 class="nivel-cab">${nv === 0 ? (p.ed === "5e" ? "Truques" : "Nível 0") : nv + "º nível"} <small class="muted num">${grupos[nv].length}</small></h3>
+    <div class="lista-magias">${grupos[nv].sort((a, b) => a.info.nome.localeCompare(b.info.nome)).map(({ m, i, info }) => `<div class="magia ${prepara && nv > 0 && !m.prep ? "desprep" : ""}">
+      <button class="estrela ${m.prep ? "on" : ""}" data-prep="${i}" ${prepara && nv > 0 ? "" : "disabled"} aria-label="Preparada" aria-pressed="${!!m.prep}">★</button>
+      <button class="ab" data-ver="${i}"><b>${esc(info.nome)}</b><span class="meta">${esc(ESCOLAS[info.esc] || info.esc)} · ${esc(info.t)} · ${esc(info.al)} ${info.conc ? '<span class="tag c">C</span>' : ""}${info.rit ? '<span class="tag r">R</span>' : ""}${m.custom ? '<span class="tag">própria</span>' : ""}</span></button>
+      <button class="btn peq pri" data-conj="${i}">Conjurar</button></div>`).join("")}</div>`).join("")
+    : `<div class="vazio"><b>Grimório vazio</b><span>Adicione magias pelo Compêndio, filtradas pela sua classe.</span><button class="btn pri" id="irComp">Abrir o Compêndio</button></div>`;
+  return `${cab}${conc}${slotsHtml}
+  <section class="bloco"><div class="tit">Grimório <span class="dir">${prepara && cj && cj.prep ? `preparadas <b class="num">${nPrep}/${cj.prep}</b>` : prepara ? `preparadas <b class="num">${nPrep}</b>` : `${lista.length} magias`}</span></div>
+  ${corpo}
+  <div class="linha"><button class="btn" id="addComp">+ Do compêndio</button><button class="btn" id="addPropria">+ Magia própria</button></div></section>`;
+}
+ligar.magias = p => {
+  const t = $("#tela"), esp = espacosDe(p), pacto = pactoDe(p);
+  t.querySelectorAll(".gemas[data-nv]").forEach(g => g.onclick = e => {
+    const b = e.target.closest(".gema"); if (!b) return; const nv = +g.dataset.nv, s = esp.find(x => x.nv === nv);
+    const usados = p.slotsUsados[nv] || 0; p.slotsUsados[nv] = b.classList.contains("usada") ? Math.max(0, usados - 1) : Math.min(s.total, usados + 1);
+    salvar(); render();
+  });
+  t.querySelectorAll(".gemas[data-pacto]").forEach(g => g.onclick = e => {
+    const b = e.target.closest(".gema"); if (!b) return;
+    p.pactoUsado = b.classList.contains("usada") ? Math.max(0, p.pactoUsado - 1) : Math.min(pacto.total, p.pactoUsado + 1); salvar(); render();
+  });
+  t.querySelectorAll("[data-arcano]").forEach(b => b.onclick = () => { const nv = +b.dataset.arcano; p.arcanosUsados = p.arcanosUsados.includes(nv) ? p.arcanosUsados.filter(x => x !== nv) : [...p.arcanosUsados, nv]; salvar(); render(); });
+  const am = $("#atqMag"); if (am) am.onclick = () => rolarD20("Ataque mágico", conjuracaoDe(p).ataque);
+  const nc = $("#nc35"); if (nc) nc.onclick = () => rolarD20("Teste de nível de conjurador", p.nivel);
+  const mc = $("#mCurto"); if (mc) mc.onclick = () => descansoCurto(p);
+  const ml = $("#mLongo"); if (ml) ml.onclick = () => descansoLongo(p);
+  const fc = $("#fimConc"); if (fc) fc.onclick = () => { p.conc = null; salvar(); render(); };
+  const tc = $("#tConc"); if (tc) tc.onclick = () => testeConcentracao(p);
+  t.querySelectorAll("[data-prep]").forEach(b => b.onclick = () => { const m = p.magias[+b.dataset.prep]; m.prep = !m.prep; salvar(); render(); });
+  t.querySelectorAll("[data-ver]").forEach(b => b.onclick = () => verMagiaGrimorio(p, +b.dataset.ver));
+  t.querySelectorAll("[data-conj]").forEach(b => b.onclick = () => conjurar(p, +b.dataset.conj));
+  const ic = $("#irComp"); if (ic) ic.onclick = () => { E.filtro.ed = p.ed; mudarAba("compendio"); };
+  $("#addComp").onclick = () => { E.filtro.ed = p.ed; mudarAba("compendio"); };
+  $("#addPropria").onclick = () => magiaPropria(p);
+};
+function testeConcentracao(p) {
+  folha(`<h3>Teste de concentração</h3><label class="campo">Dano sofrido<input type="number" id="cDano" inputmode="numeric" placeholder="ex.: 14"></label>
+    ${p.ed === "3.5" ? `<label class="campo">Nível da magia mantida<input type="number" id="cNv" value="1" min="0" max="9"></label>` : ""}
+    <p class="muted" style="margin:0">${p.ed === "5e" ? "CD = 10 ou metade do dano, o que for maior. Teste de resistência de CON." : "Teste de Concentração: CD 10 + dano + nível da magia."}</p>
+    <button class="btn pri" id="cRola">Rolar</button>`, f => {
+    $("#cRola", f).onclick = () => {
+      const dano = +$("#cDano", f).value || 0, dv = derivados(p);
+      let cd, bonus;
+      if (p.ed === "5e") { cd = Math.max(10, Math.floor(dano / 2)); bonus = dv.saves.find(s => s.nome === "CON").total; }
+      else { cd = 10 + dano + (+$("#cNv", f).value || 0); bonus = dv.pericias.find(x => x.nome === "Concentração").total; }
+      fechar(); const tot = rolarD20(`Concentração (CD ${cd})`, bonus);
+      if (tot < cd) { p.conc = null; salvar(); setTimeout(() => { aviso(`Falhou (${tot} < ${cd}): concentração perdida.`); render(); }, 1600); }
+    };
+  });
+}
+function conjurar(p, i) {
+  const m = p.magias[i], info = infoMagia(m, p); if (!info) return;
+  const esp = espacosDe(p), pacto = pactoDe(p);
+  const fim = rot => {
+    let extra = "";
+    if (info.conc) { if (p.conc && p.conc !== (m.id || m.custom.nome)) extra = " Concentração anterior encerrada."; p.conc = m.id || m.custom.nome; }
+    salvar(); fechar(); render(); aviso(`${info.nome}: conjurada${rot ? " " + rot : ""}.${extra}`);
+  };
+  if (info.nv === 0) { fim(""); return; }
+  const opcoes = esp.filter(s => s.nv >= info.nv && s.nv > 0).map(s => ({ chave: "s" + s.nv, rot: `${s.nv}º nível`, resta: s.total - (p.slotsUsados[s.nv] || 0), nv: s.nv }));
+  if (pacto && pacto.nv >= info.nv) opcoes.push({ chave: "pacto", rot: `Pacto (${pacto.nv}º)`, resta: pacto.total - p.pactoUsado });
+  if (pacto) pacto.arcanos.filter(nv => nv === info.nv).forEach(nv => opcoes.push({ chave: "arc" + nv, rot: `Arcano Místico ${nv}º`, resta: p.arcanosUsados.includes(nv) ? 0 : 1 }));
+  const s = info.s;
+  const sobe = p.ed === "5e" && s && s.e5 && /por nível acima|mais (dardos|feixes)|\+1 (raio|dardo)/i.test(s.e5.r);
+  folha(`<h3>${esc(info.nome)}</h3><p class="muted" style="margin:0">${esc(info.r)}</p>
+    ${sobe ? `<p style="margin:0;font-size:.9rem;color:var(--gem)">Escala ao conjurar com espaço maior.</p>` : ""}
+    <span class="rotulo">Gastar espaço</span>
+    <div class="linha">${opcoes.length ? opcoes.map(o => `<button class="btn ${o.resta > 0 ? "pri" : ""}" data-op="${o.chave}" ${o.resta > 0 ? "" : "disabled"}>${o.rot} · <span class="num">${o.resta}</span></button>`).join("")
+      : `<span class="muted">Nenhum espaço de ${info.nv}º nível ou maior.</span>`}</div>
+    ${info.rit ? `<button class="btn" id="ritual">Conjurar como ritual (+10 min, sem espaço)</button>` : ""}
+    <button class="btn" id="semGasto">Só registrar (sem gastar)</button>`, f => {
+    f.querySelectorAll("[data-op]").forEach(b => b.onclick = () => {
+      const k = b.dataset.op;
+      if (k === "pacto") p.pactoUsado++;
+      else if (k.startsWith("arc")) p.arcanosUsados.push(+k.slice(3));
+      else { const nv = +k.slice(1); p.slotsUsados[nv] = (p.slotsUsados[nv] || 0) + 1; }
+      fim("com " + b.textContent.split("·")[0].trim());
+    });
+    const r = $("#ritual", f); if (r) r.onclick = () => fim("como ritual");
+    $("#semGasto", f).onclick = () => fim("");
+  });
+}
+function cartaoMagia(s, ed) {
+  const dd = dadoMagia(s, ed); const outra = dadoMagia(s, ed === "5e" ? "3.5" : "5e");
+  if (!dd) return `<p class="muted">Esta magia não existe no ${ed}.</p>`;
+  const nivel = ed === "5e" ? (dd.nv === 0 ? "Truque" : dd.nv + "º nível") : Object.entries(dd.niveis).map(([c, n]) => `${COD_35[c]} ${n}`).join(", ");
+  const classes = ed === "5e" ? dd.classes.map(c => COD_5E[c]).join(", ") : "";
+  return `<div class="ficha-magia">
+    <div class="meta" style="display:flex;gap:6px;flex-wrap:wrap"><span class="tag">${ed === "5e" ? "5E" : "3.5"}</span><span class="tag">${esc(ESCOLAS[dd.esc])}</span>${dd.conc ? '<span class="tag c">Concentração</span>' : ""}${dd.rit ? '<span class="tag r">Ritual</span>' : ""}</div>
+    <p style="margin:0;font-size:1.05rem">${esc(dd.r)}</p>
+    <dl><dt>Nível</dt><dd>${esc(nivel)}</dd><dt>Tempo</dt><dd>${esc(dd.t)}</dd><dt>Alcance</dt><dd>${esc(dd.al)}</dd><dt>Componentes</dt><dd>${esc(dd.c)}</dd><dt>Duração</dt><dd>${esc(dd.d)}</dd>
+    ${ed === "3.5" ? `<dt>Resistência</dt><dd>${esc(dd.sv || "—")}</dd>` : `<dt>Classes</dt><dd>${esc(classes)}</dd>`}</dl>
+    <div class="outra-ed">${outra ? `No ${ed === "5e" ? "3.5" : "5e"}: ${esc(outra.r)}` : `Não existe no ${ed === "5e" ? "3.5" : "5e"}.`}</div>
+    <p class="muted" style="margin:0;font-size:.8rem">${esc(s.en)} · resumo próprio; confira o texto completo no livro.</p></div>`;
+}
+function verMagiaGrimorio(p, i) {
+  const m = p.magias[i];
+  if (m.custom) {
+    const c = m.custom;
+    folha(`<h3>${esc(c.nome)}</h3><div class="ficha-magia"><p style="margin:0">${esc(c.r || "Sem descrição.")}</p><dl><dt>Nível</dt><dd>${c.nv}</dd><dt>Escola</dt><dd>${esc(ESCOLAS[c.esc] || c.esc || "—")}</dd><dt>Tempo</dt><dd>${esc(c.t || "—")}</dd><dt>Alcance</dt><dd>${esc(c.al || "—")}</dd><dt>Duração</dt><dd>${esc(c.d || "—")}</dd></dl></div>
+      <button class="btn perigo" id="rem">Tirar do grimório</button>`, f => { $("#rem", f).onclick = () => { p.magias.splice(i, 1); salvar(); fechar(); render(); }; });
+    return;
+  }
+  const s = IDX[m.id];
+  folha(`<h3>${esc(s.pt)}</h3>${cartaoMagia(s, p.ed)}<button class="btn perigo" id="rem">Tirar do grimório</button>`, f => { $("#rem", f).onclick = () => { p.magias.splice(i, 1); if (p.conc === m.id) p.conc = null; salvar(); fechar(); render(); }; });
+}
+function magiaPropria(p) {
+  folha(`<h3>Magia própria</h3><p class="muted" style="margin:0">Para magias de suplementos, homebrew ou que não estão no compêndio.</p>
+    <label class="campo">Nome<input type="text" id="mpNome"></label>
+    <div class="grade2"><label class="campo">Nível<input type="number" id="mpNv" min="0" max="9" value="1"></label>
+    <label class="campo">Escola<select id="mpEsc">${Object.entries(ESCOLAS).map(([k, v]) => `<option value="${k}">${v}</option>`).join("")}</select></label>
+    <label class="campo">Tempo<input type="text" id="mpT" placeholder="1 ação"></label><label class="campo">Alcance<input type="text" id="mpAl" placeholder="18 m"></label>
+    <label class="campo">Duração<input type="text" id="mpD" placeholder="1 min"></label>
+    <label class="campo">Marcas<select id="mpFl"><option value="">—</option><option value="C">Concentração</option><option value="R">Ritual</option><option value="CR">Concentração e ritual</option></select></label></div>
+    <label class="campo">Efeito<textarea id="mpR" style="min-height:80px"></textarea></label>
+    <button class="btn pri" id="mpOk">Adicionar ao grimório</button>`, f => {
+    $("#mpOk", f).onclick = () => {
+      const nome = $("#mpNome", f).value.trim(); if (!nome) { $("#mpNome", f).focus(); return; }
+      const fl = $("#mpFl", f).value;
+      p.magias.push({ prep: true, custom: { nome, nv: Math.max(0, Math.min(9, +$("#mpNv", f).value || 0)), esc: $("#mpEsc", f).value, t: $("#mpT", f).value, al: $("#mpAl", f).value, d: $("#mpD", f).value, r: $("#mpR", f).value, conc: fl.includes("C"), rit: fl.includes("R") } });
+      salvar(); fechar(); render();
+    };
+  });
+}
+
+// ======================= COMPÊNDIO =======================
+function telaCompendio(p) {
+  const F = E.filtro; if (!F.ed) F.ed = p ? p.ed : "5e";
+  const ed = F.ed;
+  const clsOpts = ed === "5e" ? COD_5E : COD_35;
+  if (F.cls && !clsOpts[F.cls]) F.cls = "";
+  const q = (F.q || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+  const res = MAGIAS.filter(s => {
+    const dd = dadoMagia(s, ed); if (!dd) return false;
+    if (F.cls && !dd.classes.includes(F.cls)) return false;
+    const nv = ed === "5e" ? dd.nv : (F.cls ? dd.niveis[F.cls] : dd.nv);
+    if (F.nv !== "todos" && nv !== +F.nv) return false;
+    if (F.esc && dd.esc !== F.esc) return false;
+    if (q) { const alvo = (s.pt + " " + s.en + " " + dd.r).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); if (!alvo.includes(q)) return false; }
+    return true;
+  }).sort((a, b) => { const na = ed === "5e" ? a.e5.nv : (F.cls ? a.e3.niveis[F.cls] : a.e3.nv), nb = ed === "5e" ? b.e5.nv : (F.cls ? b.e3.niveis[F.cls] : b.e3.nv); return na - nb || a.pt.localeCompare(b.pt); });
+  const tem = new Set(p ? p.magias.map(m => m.id) : []);
+  const podeAdd = p && p.ed === ed;
+  return `<section class="bloco filtros">
+    <div class="linha"><div class="seg" role="group" aria-label="Edição"><button data-ed="5e" aria-pressed="${ed === "5e"}">5E</button><button data-ed="3.5" aria-pressed="${ed === "3.5"}">3.5</button></div>
+    <input type="search" id="busca" placeholder="Buscar (português ou inglês)" value="${esc(F.q)}" style="flex:1;min-width:160px" aria-label="Buscar magia"></div>
+    <div class="pilulas" role="group" aria-label="Nível">${["todos", 0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<button class="pilula" data-nv="${n}" aria-pressed="${String(F.nv) === String(n)}">${n === "todos" ? "Todos" : n === 0 ? (ed === "5e" ? "Truques" : "0") : n + "º"}</button>`).join("")}</div>
+    <div class="grade2"><select id="fCls" aria-label="Classe"><option value="">Todas as classes</option>${Object.entries(clsOpts).map(([k, v]) => `<option value="${k}" ${F.cls === k ? "selected" : ""}>${v}</option>`).join("")}</select>
+    <select id="fEsc" aria-label="Escola"><option value="">Todas as escolas</option>${Object.entries(ESCOLAS).filter(([k]) => ed === "3.5" || k !== "Uni").map(([k, v]) => `<option value="${k}" ${F.esc === k ? "selected" : ""}>${v}</option>`).join("")}</select></div>
+    ${p && p.ed !== ed ? `<p class="muted" style="margin:0;font-size:.88rem">Vendo magias do ${ed}; ${esc(p.nome)} é do ${p.ed}. Para adicionar, volte para ${p.ed === "5e" ? "5E" : "3.5"}.</p>` : ""}
+  </section>
+  <div class="tit" style="padding:0 2px">${res.length} magia${res.length === 1 ? "" : "s"}${p && podeAdd ? `<span class="dir">${esc(p.classe)}: <button class="btn peq" id="minhaClasse">só a minha classe</button></span>` : ""}</div>
+  <div class="lista-magias">${res.map(s => { const dd = dadoMagia(s, ed); const nv = ed === "5e" ? dd.nv : (F.cls ? dd.niveis[F.cls] : null);
+    const nvTxt = ed === "5e" ? (nv === 0 ? "Truque" : nv + "º") : Object.entries(dd.niveis).map(([c, n]) => `${c} ${n}`).join(" · ");
+    return `<div class="magia"><span class="tag num" style="min-width:2.4em;text-align:center">${ed === "5e" ? (nv === 0 ? "T" : nv) : (nv != null ? nv : dd.nv)}</span>
+      <button class="ab" data-vers="${s.id}"><b>${esc(s.pt)}</b><span class="meta">${esc(ESCOLAS[dd.esc])} · ${esc(nvTxt)} ${dd.conc ? '<span class="tag c">C</span>' : ""}${dd.rit ? '<span class="tag r">R</span>' : ""}</span></button>
+      ${podeAdd ? (tem.has(s.id) ? `<span class="muted" style="font-size:.85rem">✓ no grimório</span>` : `<button class="btn peq" data-add="${s.id}" aria-label="Adicionar ${esc(s.pt)}">+ Adicionar</button>`) : "<span></span>"}</div>`; }).join("")
+    || `<div class="vazio"><b>Nada encontrado</b><span>Limpe a busca ou troque os filtros.</span></div>`}</div>`;
+}
+ligar.compendio = p => {
+  const F = E.filtro, t = $("#tela");
+  t.querySelectorAll("[data-ed]").forEach(b => b.onclick = () => { F.ed = b.dataset.ed; F.cls = ""; salvar(); render(); });
+  t.querySelectorAll("[data-nv]").forEach(b => b.onclick = () => { F.nv = b.dataset.nv === "todos" ? "todos" : +b.dataset.nv; salvar(); render(); });
+  $("#fCls").onchange = e => { F.cls = e.target.value; salvar(); render(); };
+  $("#fEsc").onchange = e => { F.esc = e.target.value; salvar(); render(); };
+  const bu = $("#busca"); bu.oninput = () => { F.q = bu.value; clearTimeout(bu._t); bu._t = setTimeout(() => { render(); const n = $("#busca"); n.focus(); n.setSelectionRange(n.value.length, n.value.length); }, 220); };
+  const mc = $("#minhaClasse"); if (mc) mc.onclick = () => { F.cls = (p.ed === "5e" ? CLASSES_5E : CLASSES_35)[p.classe]?.cod || ""; if (!F.cls) aviso(`${p.classe} não tem lista de magias.`); salvar(); render(); };
+  t.querySelectorAll("[data-add]").forEach(b => b.onclick = () => { p.magias.push({ id: b.dataset.add, prep: true }); salvar(); render(); aviso(`${IDX[b.dataset.add].pt} no grimório de ${p.nome.split(" ")[0]}.`); });
+  t.querySelectorAll("[data-vers]").forEach(b => b.onclick = () => { const s = IDX[b.dataset.vers];
+    const ja = p && p.magias.some(m => m.id === s.id), pode = p && p.ed === F.ed;
+    folha(`<h3>${esc(s.pt)}</h3>${cartaoMagia(s, F.ed)}${pode && !ja ? `<button class="btn pri" id="fAdd">Adicionar ao grimório</button>` : ""}`, f => {
+      const a = $("#fAdd", f); if (a) a.onclick = () => { p.magias.push({ id: s.id, prep: true }); salvar(); fechar(); render(); };
+    }); });
+};
+
+// ======================= DADOS =======================
+const FACES = [4, 6, 8, 10, 12, 20, 100];
+function iconeDado(f) {
+  const pol = { 4: "12,3 21,19 3,19", 6: "5,5 19,5 19,19 5,19", 8: "12,2 21,12 12,22 3,12", 10: "12,2 21,10 12,22 3,10", 12: "12,2 20,7 20,17 12,22 4,17 4,7", 20: "12,2 21,7 21,17 12,22 3,17 3,7", 100: "12,2 21,10 12,22 3,10" }[f];
+  return `<svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="${pol}"/></svg>`;
+}
+function telaDados() {
+  const ult = E.hist[0];
+  const modo = E.modoD20 || "normal";
+  return `<section class="bloco resultado">${ult ? `<span class="muted">${esc(ult.rotulo)}</span><span class="grande ${ult.tipo}">${ult.total}</span><span class="num muted" style="font-size:.85rem">${esc(ult.det)}</span>` : `<span class="muted">Toque num dado para rolar.</span><span class="grande muted">—</span>`}</section>
+  <section class="bloco">
+    <div class="linha"><span class="rotulo">Quantidade</span><button class="btn peq" id="qMenos" aria-label="Menos dados">−</button><b class="num" id="qtd">${E.qtd || 1}</b><button class="btn peq" id="qMais" aria-label="Mais dados">+</button>
+      <span class="rotulo" style="margin-left:auto">d20</span><div class="seg" role="group" aria-label="Modo do d20">${[["normal", "Normal"], ["vant", "Vant."], ["desv", "Desv."]].map(([k, v]) => `<button data-modo="${k}" aria-pressed="${modo === k}">${v}</button>`).join("")}</div></div>
+    <div class="dados">${FACES.map(f => `<button class="dado" data-f="${f}">${iconeDado(f)}<span>d${f}</span></button>`).join("")}<button class="dado" id="dPer"><span style="font-size:1.6rem">4d6</span><span style="font-size:.75rem">−menor</span></button></div>
+    <div class="linha"><input type="text" id="expr" placeholder="Expressão: 2d6+3, 1d20+5, 4d6kh3" value="${esc(E.ultExpr || "")}" style="flex:1;min-width:180px" aria-label="Expressão de dados"><button class="btn pri" id="rolExpr">Rolar</button></div>
+    <p class="muted" style="margin:0;font-size:.85rem">“Vant.” e “Desv.” valem para todos os d20 do app (ficha e magias). Também funciona: 2d20kh1, 8d6, 1d8+1d6+4.</p>
+  </section>
+  <section class="bloco"><div class="tit">Histórico <span class="dir">${E.hist.length ? `<button class="btn peq" id="limparHist">Limpar</button>` : ""}</span></div>
+    <div class="hist">${E.hist.length ? E.hist.map(h => `<div><span>${esc(h.rotulo)} <small class="muted num">${esc(h.det)}</small></span><b class="num" style="color:${h.tipo === "crit" ? "var(--ok)" : h.tipo === "falha" ? "var(--blood)" : "inherit"}">${h.total}</b></div>`).join("") : `<p class="muted" style="margin:0">As rolagens da ficha e daqui aparecem nesta lista.</p>`}</div></section>`;
+}
+ligar.dados = () => {
+  const t = $("#tela");
+  $("#qMenos").onclick = () => { E.qtd = Math.max(1, (E.qtd || 1) - 1); salvar(); render(); };
+  $("#qMais").onclick = () => { E.qtd = Math.min(20, (E.qtd || 1) + 1); salvar(); render(); };
+  t.querySelectorAll("[data-modo]").forEach(b => b.onclick = () => { E.modoD20 = b.dataset.modo; salvar(); render(); });
+  t.querySelectorAll("[data-f]").forEach(b => b.onclick = () => {
+    const f = +b.dataset.f, q = E.qtd || 1;
+    if (f === 20 && q === 1) { rolarD20("d20", 0); return; }
+    const r = rolarExpr(`${q}d${f}`); registrar(`${q}d${f}`, r.total, r.det, "");
+  });
+  $("#dPer").onclick = () => { const r = rolarExpr("4d6kh3"); registrar("Atributo (4d6, tira o menor)", r.total, r.det, ""); };
+  const ro = () => { const v = $("#expr").value.trim(); const r = rolarExpr(v); if (!r) { aviso("Expressão inválida. Exemplo: 2d6+3"); return; } E.ultExpr = v; registrar(v, r.total, r.det, r.d20 === 20 ? "crit" : r.d20 === 1 ? "falha" : ""); };
+  $("#rolExpr").onclick = ro; $("#expr").onkeydown = e => { if (e.key === "Enter") ro(); };
+  const lh = $("#limparHist"); if (lh) lh.onclick = () => { E.hist = []; salvar(); render(); };
+};
+
+// ======================= GRUPO (personagens, conversor, backup) =======================
+function telaMais(p) {
+  return `<section class="bloco"><div class="tit">Personagens <span class="dir"><button class="btn peq pri" id="novoP">+ Novo</button></span></div>
+    <div>${E.pers.length ? E.pers.map(x => `<div class="pers ${p && x.id === p.id ? "ativo" : ""}"><button class="ab" data-abrir="${x.id}"><b>${esc(x.nome)}</b><br><small class="muted">${esc(x.raca)} · ${esc(x.classe)} ${x.nivel} · ${x.ed === "5e" ? "5E" : "3.5"}${x.exemplo ? " · exemplo" : ""}</small></button>
+      <div class="linha"><button class="btn peq" data-dup="${x.id}">Duplicar</button><button class="btn peq perigo" data-del="${x.id}">Apagar</button></div></div>`).join("")
+      : `<div class="vazio">Nenhum personagem.</div>`}</div></section>
+  <section class="bloco"><div class="tit">Conversor 3.5 ⇄ 5e</div>
+    <p class="muted" style="margin:0">Gera uma cópia do personagem na outra edição e mostra o que mudou e o que precisa de conversa com o mestre. O original fica intacto.</p>
+    ${E.pers.length ? `<div class="linha"><select id="convSel" style="flex:1;min-width:180px" aria-label="Personagem a converter">${E.pers.map(x => `<option value="${x.id}" ${p && x.id === p.id ? "selected" : ""}>${esc(x.nome)} (${x.ed})</option>`).join("")}</select>
+    <button class="btn pri" id="convOk">Converter</button></div>` : ""}</section>
+  <section class="bloco"><div class="tit">Cópia de segurança</div>
+    <p class="muted" style="margin:0">Seus personagens ficam só neste aparelho. Copie o texto e guarde (nota, e-mail, nuvem) para levar a outro celular.</p>
+    <div class="linha"><button class="btn" id="bkCopiar">Copiar backup</button><button class="btn" id="bkImportar">Importar backup</button></div>
+    <textarea id="bkTxt" readonly hidden aria-label="Texto do backup"></textarea></section>
+  <section class="bloco"><div class="tit">Sobre</div>
+    <p class="muted" style="margin:0;font-size:.92rem">${MAGIAS.length} magias com resumos próprios, baseadas nas regras abertas (SRD 5.1 sob CC-BY-4.0 e SRD 3.5 sob OGL). Os nomes seguem as traduções brasileiras mais usadas; confira o texto completo no livro. App não oficial, sem ligação com a Wizards of the Coast.</p></section>`;
+}
+ligar.mais = p => {
+  const t = $("#tela");
+  $("#novoP").onclick = () => editarPersonagem(null);
+  t.querySelectorAll("[data-abrir]").forEach(b => b.onclick = () => { E.ativo = b.dataset.abrir; E.aba = "ficha"; salvar(); render(); });
+  t.querySelectorAll("[data-dup]").forEach(b => b.onclick = () => { const o = E.pers.find(x => x.id === b.dataset.dup); const c = JSON.parse(JSON.stringify(o)); c.id = "p" + Date.now().toString(36); c.nome += " (cópia)"; c.exemplo = false; E.pers.push(c); salvar(); render(); });
+  t.querySelectorAll("[data-del]").forEach(b => b.onclick = () => { const o = E.pers.find(x => x.id === b.dataset.del);
+    confirmar(`Apagar ${o.nome}?`, "A ficha, o grimório e as anotações somem deste aparelho. Não dá para desfazer, a não ser por um backup.", "Apagar", () => {
+      E.pers = E.pers.filter(x => x.id !== o.id); if (E.ativo === o.id) E.ativo = E.pers[0] ? E.pers[0].id : null; salvar(); render(); }); });
+  const co = $("#convOk"); if (co) co.onclick = () => mostrarConversao(E.pers.find(x => x.id === $("#convSel").value));
+  $("#bkCopiar").onclick = async () => {
+    const txt = JSON.stringify({ app: "grimorio", v: 1, pers: E.pers }); const ta = $("#bkTxt"); ta.hidden = false; ta.value = txt;
+    try { await navigator.clipboard.writeText(txt); aviso("Backup copiado."); } catch (e) { ta.focus(); ta.select(); aviso("Selecionei o texto: copie com o menu do celular."); }
+  };
+  $("#bkImportar").onclick = () => folha(`<h3>Importar backup</h3><label class="campo">Cole aqui o texto do backup<textarea id="imTxt"></textarea></label>
+    <p class="muted" style="margin:0">Os personagens do backup entram junto com os atuais; nada é apagado.</p><button class="btn pri" id="imOk">Importar</button><p id="imErr" style="color:var(--blood);margin:0"></p>`, f => {
+    $("#imOk", f).onclick = () => {
+      try { const o = JSON.parse($("#imTxt", f).value); const lista = Array.isArray(o) ? o : o.pers; if (!Array.isArray(lista)) throw 0;
+        let n = 0; lista.forEach(x => { if (!x || !x.nome || !x.atr) return; if (E.pers.some(y => y.id === x.id)) x.id = "p" + Date.now().toString(36) + n; E.pers.push(normalizar(x)); n++; });
+        if (!E.ativo && E.pers[0]) E.ativo = E.pers[0].id; salvar(); fechar(); render(); aviso(`${n} personagem(ns) importado(s).`);
+      } catch (e) { $("#imErr", f).textContent = "Não reconheci esse texto. Cole o backup inteiro, começando por {"; }
+    };
+  });
+};
+function mostrarConversao(orig) {
+  if (!orig) return;
+  const { p, rel } = converter(normalizar(orig), IDX);
+  const lst = (arr, cls) => arr.length ? `<ul class="rel ${cls}">${arr.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : "";
+  const dv = derivados(p);
+  folha(`<h3>${esc(orig.nome)}: ${orig.ed} → ${p.ed}</h3>
+    <div class="faixa" style="grid-template-columns:repeat(3,minmax(0,1fr))">${ATR.map(a => `<div class="stat"><b>${p.atr[a]}</b><span>${a} ${sinal(dv.mods[a])}</span></div>`).join("")}</div>
+    <span class="rotulo">Mantido</span>${lst(rel.ok, "ok")}
+    <span class="rotulo">Ajustado automaticamente</span>${lst(rel.ajuste, "aj")}
+    <span class="rotulo">Combinar com o mestre</span>${lst(rel.mestre, "me")}
+    <div class="linha"><button class="btn" id="cvNao">Cancelar</button><button class="btn pri" id="cvSim">Salvar como novo personagem</button></div>`, f => {
+    $("#cvNao", f).onclick = fechar;
+    $("#cvSim", f).onclick = () => { E.pers.push(p); E.ativo = p.id; E.aba = "ficha"; salvar(); fechar(); render(); aviso(`${p.nome} criado.`); };
+  });
+}
+
+// ---------- criar / editar personagem ----------
+function editarPersonagem(p) {
+  const novo = !p;
+  const base = p || { ed: "5e", nome: "", classe: "Guerreiro", raca: "Humano", nivel: 1, atr: { FOR: 15, DES: 14, CON: 13, INT: 12, SAB: 10, CAR: 8 }, ca: 10, desloc: "9 m", pv: { max: 10, atual: 10, temp: 0 } };
+  let ed = base.ed;
+  const opts = (obj, sel) => Object.keys(obj).map(k => `<option ${k === sel ? "selected" : ""}>${k}</option>`).join("");
+  const desenhar = () => `<h3>${novo ? "Novo personagem" : "Editar " + esc(base.nome)}</h3>
+    ${novo ? `<div class="seg" role="group" aria-label="Edição"><button data-ped="5e" aria-pressed="${ed === "5e"}">D&amp;D 5E</button><button data-ped="3.5" aria-pressed="${ed === "3.5"}">D&amp;D 3.5</button></div>` : ""}
+    <label class="campo">Nome<input type="text" id="pNome" value="${esc(base.nome)}" placeholder="Nome do personagem"></label>
+    <div class="grade2">
+      <label class="campo">Classe<select id="pClasse">${opts(ed === "5e" ? CLASSES_5E : CLASSES_35, base.classe)}</select></label>
+      <label class="campo">Nível<input type="number" id="pNivel" min="1" max="20" value="${base.nivel}"></label>
+      <label class="campo">Raça<select id="pRaca">${opts(ed === "5e" ? RACAS_5E : RACAS_35, base.raca)}${(ed === "5e" ? RACAS_5E : RACAS_35)[base.raca] ? "" : `<option selected>${esc(base.raca)}</option>`}</select></label>
+      <label class="campo">${ed === "5e" ? "Subclasse" : "Domínios / notas"}<input type="text" id="pSub" value="${esc(base.subclasse || "")}"></label>
+      <label class="campo">Alinhamento<input type="text" id="pAli" value="${esc(base.alinhamento || "")}"></label>
+      <label class="campo">Deslocamento<input type="text" id="pDes" value="${esc(base.desloc || "9 m")}"></label>
+    </div>
+    <span class="rotulo">Atributos ${novo ? "(já com os ajustes raciais)" : ""}</span>
+    <div class="grade3">${ATR.map(a => `<label class="campo">${a}<input type="number" class="num" id="pa-${a}" min="1" max="30" value="${base.atr[a]}"></label>`).join("")}</div>
+    <div class="linha"><button class="btn peq" id="pRolar">Rolar 4d6 (tira o menor)</button><button class="btn peq" id="pPadrao">Valores padrão 15·14·13·12·10·8</button>${novo ? `<button class="btn peq" id="pRacial">Somar ajuste racial</button>` : ""}</div>
+    <div class="grade3"><label class="campo">PV máx.<input type="number" id="pPv" min="1" value="${base.pv.max}"></label>
+      <label class="campo">CA<input type="number" id="pCa" min="0" value="${base.ca}"></label>
+      <label class="campo">&nbsp;<button class="btn peq" id="pSug">Sugerir PV</button></label></div>
+    <details ${base.slotsManual ? "open" : ""}><summary class="muted">Avançado: multiclasse ou espaços à mão</summary>
+      <p class="muted" style="font-size:.88rem">Marque para ignorar a tabela da classe (multiclasse, Cavaleiro Místico, Trapaceiro Arcano, itens).</p>
+      <label class="linha"><input type="checkbox" id="pManual" ${base.slotsManual ? "checked" : ""}> Definir espaços de magia à mão</label>
+      <div class="grade3" style="grid-template-columns:repeat(5,minmax(0,1fr))">${[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<label class="campo">${n === 0 ? "0" : n + "º"}<input type="number" min="0" max="9" id="ps-${n}" value="${(base.slotsManual || {})[n] || 0}"></label>`).join("")}</div>
+      <label class="campo">Atributo de conjuração<select id="pAtrM"><option value="">Padrão da classe</option>${ATR.map(a => `<option ${base.atrMagia === a ? "selected" : ""}>${a}</option>`).join("")}</select></label>
+    </details>
+    <button class="btn pri" id="pOk">${novo ? "Criar personagem" : "Salvar"}</button>`;
+  const montar = f => {
+    f.querySelectorAll("[data-ped]").forEach(b => b.onclick = () => { ler(f); ed = b.dataset.ped; const tb = ed === "5e" ? CLASSES_5E : CLASSES_35, mp = ed === "5e" ? CLASSE_35_PARA_5E : CLASSE_5E_PARA_35;
+      if (!tb[base.classe]) base.classe = tb[mp[base.classe]] ? mp[base.classe] : "Guerreiro";
+      if (!(ed === "5e" ? RACAS_5E : RACAS_35)[base.raca]) base.raca = "Humano"; f.innerHTML = '<div class="alca"></div>' + desenhar(); montar(f); });
+    $("#pRolar", f).onclick = () => ATR.forEach(a => $("#pa-" + a, f).value = rolarExpr("4d6kh3").total);
+    $("#pPadrao", f).onclick = () => [15, 14, 13, 12, 10, 8].forEach((v, i) => $("#pa-" + ATR[i], f).value = v);
+    const pr = $("#pRacial", f); if (pr) pr.onclick = () => { const r = (ed === "5e" ? RACAS_5E : RACAS_35)[$("#pRaca", f).value] || {}; ATR.forEach(a => $("#pa-" + a, f).value = (+$("#pa-" + a, f).value || 10) + (r[a] || 0)); pr.disabled = true; };
+    $("#pSug", f).onclick = () => $("#pPv", f).value = pvSugerido(ed, $("#pClasse", f).value, +$("#pNivel", f).value || 1, +$("#pa-CON", f).value || 10);
+    $("#pOk", f).onclick = () => {
+      ler(f); if (!base.nome.trim()) { $("#pNome", f).focus(); return; }
+      if (novo) {
+        const n = normalizar(Object.assign(base, { id: "p" + Date.now().toString(36), ed, exemplo: false, magias: [], slotsUsados: {}, conc: null }));
+        n.pv.atual = n.pv.max; E.pers.push(n); E.ativo = n.id; E.aba = "ficha";
+      } else { base.exemplo = false; base.pv.atual = Math.min(base.pv.atual, base.pv.max); }
+      salvar(); fechar(); render();
+    };
+  };
+  const ler = f => {
+    base.nome = $("#pNome", f).value; base.classe = $("#pClasse", f).value; base.nivel = Math.max(1, Math.min(20, +$("#pNivel", f).value || 1));
+    base.raca = $("#pRaca", f).value; base.subclasse = $("#pSub", f).value; base.alinhamento = $("#pAli", f).value; base.desloc = $("#pDes", f).value;
+    ATR.forEach(a => base.atr[a] = Math.max(1, Math.min(30, +$("#pa-" + a, f).value || 10)));
+    base.pv.max = Math.max(1, +$("#pPv", f).value || 1); base.ca = +$("#pCa", f).value || 10;
+    base.atrMagia = $("#pAtrM", f).value || null;
+    if ($("#pManual", f).checked) { base.slotsManual = {}; for (let n = 0; n <= 9; n++) base.slotsManual[n] = +$("#ps-" + n, f).value || 0; } else base.slotsManual = null;
+  };
+  folha(desenhar(), montar);
+}
+function trocarPersonagem() {
+  folha(`<h3>Personagens</h3><div>${E.pers.map(x => `<div class="pers ${x.id === E.ativo ? "ativo" : ""}"><button class="ab" data-ir="${x.id}"><b>${esc(x.nome)}</b><br><small class="muted">${esc(x.classe)} ${x.nivel} · ${x.ed === "5e" ? "5E" : "3.5"}</small></button><span class="ed ${x.ed === "5e" ? "e5" : "e35"}">${x.ed === "5e" ? "5E" : "3.5"}</span></div>`).join("")}</div>
+    <button class="btn pri" id="tNovo">+ Novo personagem</button>`, f => {
+    f.querySelectorAll("[data-ir]").forEach(b => b.onclick = () => { E.ativo = b.dataset.ir; E.filtro.ed = null; salvar(); fechar(); render(); });
+    $("#tNovo", f).onclick = () => editarPersonagem(null);
+  });
+}
+
+// ---------- início ----------
+carregar();
+E.pers.forEach(normalizar);
+if (location.hash && ["ficha", "magias", "compendio", "dados", "mais"].includes(location.hash.slice(1))) E.aba = location.hash.slice(1);
+render();
+window.__grimorio = { E, MAGIAS, converter, espacosDe, derivados };
+})();
+
+</script>
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
+</script>
+</body>
+</html>
