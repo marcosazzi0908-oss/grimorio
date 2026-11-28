@@ -219,6 +219,20 @@ button.stat { font: inherit; }
 .rec { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; padding: 6px 0; border-top: 1px solid var(--line); }
 .rec:first-child { border-top: 0; }
 .x { background: none; border: 0; color: var(--muted); font-size: 1.1rem; width: 30px; height: 30px; }
+/* cabeçalho da ficha */
+.cabeca { border-top: 4px solid var(--accent); }
+.cabeca.c35 { border-top-color: var(--gold); }
+.seg.mini button { min-height: 32px; padding: 4px 12px; font: 700 .8rem var(--f-num); }
+.cabeca.c35 .seg.mini button[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: var(--surface); }
+.ident { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 14px; margin: 0; }
+.ident dt { font-size: .7rem; text-transform: uppercase; letter-spacing: .09em; color: var(--muted); }
+.ident dd { margin: 0; font-weight: 700; min-width: 0; overflow-wrap: anywhere; }
+.xp { display: grid; grid-template-columns: 9.5em 1fr; gap: 12px; align-items: end; }
+.barra i.xpbar { background: var(--accent); }
+.c35 .barra i.xpbar { background: var(--gold); }
+.insp { border: 1.5px solid var(--gold); color: var(--gold); background: none; border-radius: 99px; padding: 5px 14px; min-height: 34px; font-weight: 700; }
+.insp.on { background: var(--gold); color: var(--surface); }
+@media (max-width: 520px) { .grade2.resp { grid-template-columns: 1fr; } }
 @media (max-width: 420px) { .faixa { gap: 4px; } .stat b { font-size: 1.05rem; } .stat span { font-size: .6rem; letter-spacing: .04em; } }
 </style>
 
@@ -538,6 +552,10 @@ function conjuracaoDe(p) {
   return { atr, cdBase: 10 + m, cd: nv => 10 + nv + m };
 }
 
+// ---------- XP ----------
+const XP_5E = [0, 0, 300, 900, 2700, 6500, 14000, 23000, 34000, 48000, 64000, 85000, 100000, 120000, 140000, 165000, 195000, 225000, 265000, 305000, 355000];
+const xpPara = (ed, nivel) => nivel > 20 ? null : ed === "5e" ? XP_5E[nivel] : nivel * (nivel - 1) * 500;
+
 // ---------- Ficha derivada ----------
 function derivados(p) {
   const d = { mods: {} };
@@ -588,7 +606,10 @@ function converter(orig, magiasIdx) {
   p.id = "p" + Date.now().toString(36);
   p.ed = para; p.nome = orig.nome + " (" + para + ")";
   p.slotsUsados = {}; p.pactoUsado = 0; p.arcanosUsados = []; p.conc = null; p.slotsManual = null; p.atrMagia = null;
-  p.exemplo = false;
+  p.exemplo = false; p.inspiracao = false;
+  p.xp = Math.max(xpPara(para, orig.nivel) || 0, 0);
+  if (orig.xp) rel.ajuste.push(`XP ajustado para ${p.xp.toLocaleString("pt-BR")}, o mínimo do ${orig.nivel}º nível no ${para} (as tabelas são diferentes).`);
+  if (para === "5e") rel.mestre.push("Escolha um antecedente (Acólito, Sábio, Soldado…): ele dá 2 perícias, idiomas ou ferramentas e um traço.");
 
   // Classe
   const mapaC = para === "5e" ? CLASSE_35_PARA_5E : CLASSE_5E_PARA_35;
@@ -726,6 +747,15 @@ function exemplos() {
       .map((id, i) => ({ id, prep: i < 13 && id !== "sono" })),
     slotsUsados: { 1: 1, 2: 0, 3: 1 }, pactoUsado: 0, arcanosUsados: [], conc: "teia",
     dinheiro: { po: 87, pp: 14, pc: 5 }, notas: "Grimório de couro azul. Procura o mentor desaparecido em Vauclair.\nPoção de cura ×2, componente: diamante (não tem).",
+    antecedente: "Sábio", xp: 7200, inspiracao: true,
+    textos: {
+      tracos: "Cita autores antigos em qualquer conversa. Anota tudo, até o cardápio da taverna.",
+      ideais: "Conhecimento. Todo saber deve ser guardado e passado adiante.",
+      vinculos: "Deve tudo ao mentor que a tirou da floresta; vai achá-lo.",
+      defeitos: "Não resiste a abrir um livro proibido.",
+      caracteristicas: "Visão no escuro (18 m). Ancestralidade feérica: vantagem contra enfeitiçar, não dorme por magia. Transe (4 h).\nRecuperação Arcana. Esculpir Magias (Evocação): protege aliados das próprias magias.",
+      proficiencias: "Armas: adaga, dardo, funda, bordão, besta leve, espada longa, arco curto e longo.\nArmaduras: nenhuma.\nIdiomas: Comum, Élfico, Dracônico, Silvestre."
+    },
   };
   const thorgar = {
     id: "ex-thorgar", exemplo: true, nome: "Thorgar Barba-de-Ferro", ed: "3.5", classe: "Clérigo", subclasse: "Domínios: Guerra e Cura", raca: "Anão", nivel: 6, alinhamento: "Leal e Bom",
@@ -737,12 +767,21 @@ function exemplos() {
       .map(id => ({ id, prep: true })),
     slotsUsados: { 1: 2 }, pactoUsado: 0, arcanosUsados: [], conc: null,
     dinheiro: { po: 210, pp: 30, pc: 0 }, notas: "Símbolo sagrado de Moradin. Deve um favor ao templo de Pedra Funda.",
+    xp: 17400,
+    textos: {
+      talentos: "Usar Armadura (pesada) [1º]. Magia em Combate [3º]. Vitalidade [6º].",
+      caracteristicas: "Anão: visão no escuro 18 m, estabilidade, +2 contra veneno e magias, conhecimento de pedras.\nClérigo: aura, expulsar mortos-vivos, conversão espontânea em magias de cura. Domínios Guerra (Foco em Arma: martelo) e Cura (+1 nível de conjurador em curas).",
+      idiomas: "Comum, Anão, Terran."
+    },
   };
   return [liora, thorgar];
 }
 let E;
 function carregar() {
-  try { const t = localStorage.getItem(CHAVE); if (t) { E = JSON.parse(t); if (E && Array.isArray(E.pers)) return; } } catch (e) {}
+  try { const t = localStorage.getItem(CHAVE); if (t) { E = JSON.parse(t); if (E && Array.isArray(E.pers)) {
+    // exemplos salvos antes da v2 ganham os campos novos (antecedente, XP, personalidade…)
+    exemplos().forEach(ex => { const v = E.pers.find(x => x.id === ex.id && x.exemplo); if (v && !v.textos) ["antecedente", "xp", "inspiracao", "textos"].forEach(k => { if (ex[k] !== undefined) v[k] = ex[k]; }); });
+    return; } } } catch (e) {}
   const ex = exemplos();
   E = { pers: ex, ativo: ex[0].id, aba: "ficha", hist: [], filtro: { ed: null, nv: "todos", cls: "", esc: "", q: "" } };
 }
@@ -752,7 +791,7 @@ function normalizar(p) {
   p.pv = p.pv || { max: 10, atual: 10, temp: 0 }; p.morte = p.morte || { ok: 0, mal: 0 }; p.condicoes = p.condicoes || [];
   p.ataques = p.ataques || []; p.recursos = p.recursos || []; p.magias = p.magias || []; p.slotsUsados = p.slotsUsados || {};
   p.arcanosUsados = p.arcanosUsados || []; p.dinheiro = p.dinheiro || { po: 0, pp: 0, pc: 0 }; p.pericias = p.pericias || {};
-  p.dvUsados = p.dvUsados || 0; return p;
+  p.dvUsados = p.dvUsados || 0; p.textos = p.textos || {}; p.xp = +p.xp || 0; p.inspiracao = !!p.inspiracao; return p;
 }
 
 // ---------- dados ----------
@@ -854,7 +893,39 @@ function telaFicha(p) {
       <button class="btn peq" id="rolarMorte">Rolar d20</button></div>`
     : p.ed === "3.5" && p.pv.atual < 0 ? `<p class="muted" style="margin:0">${p.pv.atual <= -10 ? "Morto (−10 PV)." : "Morrendo: perde 1 PV por rodada; 10% por rodada de estabilizar."}</p>` : "";
   const dvTxt = p.ed === "5e" ? `<span class="muted">Dados de vida: <b class="num">${p.nivel - p.dvUsados}/${p.nivel}</b> d${(CLASSES_5E[p.classe] || { dv: 8 }).dv}</span>` : "";
-  return `
+  const xpAtual = xpPara(p.ed, p.nivel) || 0, xpProx = xpPara(p.ed, p.nivel + 1);
+  const xpPct = xpProx ? Math.max(0, Math.min(100, 100 * (p.xp - xpAtual) / (xpProx - xpAtual))) : 100;
+  const podeSubir = p.nivel < 20 && xpProx != null && p.xp >= xpProx;
+  const e5 = p.ed === "5e";
+  const cab = `<section class="bloco cabeca ${e5 ? "c5" : "c35"}">
+    <div class="linha" style="justify-content:space-between">
+      <span class="rotulo">Ficha de personagem · ${e5 ? "D&amp;D 5ª edição" : "D&amp;D 3.5"}</span>
+      <div class="seg mini" role="group" aria-label="Edição da ficha"><button data-ired="5e" aria-pressed="${e5}">5E</button><button data-ired="3.5" aria-pressed="${!e5}">3.5</button></div>
+    </div>
+    <dl class="ident">
+      <div><dt>Classe e nível</dt><dd>${esc(p.classe)} ${p.nivel}${p.subclasse ? ` <small class="muted">· ${esc(p.subclasse)}</small>` : ""}</dd></div>
+      <div><dt>Raça</dt><dd>${esc(p.raca)}</dd></div>
+      ${e5 ? `<div><dt>Antecedente</dt><dd>${esc(p.antecedente || "—")}</dd></div>` : ""}
+      <div><dt>Tendência</dt><dd>${esc(p.alinhamento || "—")}</dd></div>
+    </dl>
+    <div class="xp"><label class="campo" style="margin:0">Pontos de experiência<input type="number" class="num" id="xp" min="0" value="${p.xp}" inputmode="numeric"></label>
+      <div style="display:grid;gap:4px;min-width:0"><div class="barra"><i class="xpbar" style="width:${xpPct}%"></i></div>
+      <small class="muted num">${xpProx != null ? `${p.xp.toLocaleString("pt-BR")} / ${xpProx.toLocaleString("pt-BR")} para o ${p.nivel + 1}º` : "Nível máximo"}</small></div></div>
+    <div class="linha">${e5 ? `<button class="insp ${p.inspiracao ? "on" : ""}" id="insp" aria-pressed="${p.inspiracao}">${p.inspiracao ? "★" : "☆"} Inspiração</button>` : ""}
+      <button class="btn peq ${podeSubir ? "pri" : ""}" id="subir" ${p.nivel >= 20 ? "disabled" : ""}>${podeSubir ? "Subir de nível!" : "Subir de nível"}</button></div>
+  </section>`;
+  const T = p.textos;
+  const caixa = (k, rot, ph, alt) => `<label class="campo">${rot}<textarea data-txt="${k}" placeholder="${esc(ph)}" style="min-height:${alt || 70}px">${esc(T[k] || "")}</textarea></label>`;
+  const extras = e5 ? `
+  <section class="bloco"><div class="tit">Personalidade</div>
+    <div class="grade2 resp">${caixa("tracos", "Traços de personalidade", "Como ele age, fala, reage")}${caixa("ideais", "Ideais", "No que acredita")}${caixa("vinculos", "Vínculos", "Pessoas, lugares, promessas")}${caixa("defeitos", "Defeitos", "Fraquezas, vícios, medos")}</div></section>
+  <section class="bloco"><div class="tit">Características e traços</div>${caixa("caracteristicas", "Da raça, da classe, da subclasse e talentos", "Visão no escuro, Fúria, Ataque Furtivo…", 110)}</section>
+  <section class="bloco"><div class="tit">Outras proficiências e idiomas</div>${caixa("proficiencias", "Armaduras, armas, ferramentas e idiomas", "Armaduras leves, espadas curtas, ferramentas de ladrão, Comum, Élfico…", 90)}</section>`
+  : `
+  <section class="bloco"><div class="tit">Talentos</div>${caixa("talentos", "Talentos (um a cada 3 níveis, mais os bônus)", "Iniciativa Aprimorada [1º], Ataque Poderoso [3º]…", 80)}</section>
+  <section class="bloco"><div class="tit">Habilidades de classe e raça</div>${caixa("caracteristicas", "Habilidades especiais", "Esquiva sobrenatural, visão no escuro, expulsar mortos-vivos…", 110)}</section>
+  <section class="bloco"><div class="tit">Idiomas</div>${caixa("idiomas", "Idiomas", "Comum, Anão…", 50)}</section>`;
+  return `${cab}
   <section class="bloco">
     <div class="tit">Pontos de vida <span class="dir">${dvTxt}</span></div>
     <div class="pv">
@@ -901,8 +972,9 @@ function telaFicha(p) {
     <div class="tit">Condições</div>
     <div class="cond">${CONDICOES.map(c => `<button class="${p.condicoes.includes(c) ? "on" : ""}" data-cond="${c}" aria-pressed="${p.condicoes.includes(c)}">${c}</button>`).join("")}</div>
   </section>
+  ${extras}
   <section class="bloco">
-    <div class="tit">Inventário e notas</div>
+    <div class="tit">${e5 ? "Equipamento e notas" : "Inventário e notas"}</div>
     <div class="grade3">${["po", "pp", "pc"].map(m => `<label class="campo">${{ po: "Peças de ouro", pp: "Peças de prata", pc: "Peças de cobre" }[m]}<input type="number" class="num" id="din-${m}" value="${p.dinheiro[m] || 0}"></label>`).join("")}</div>
     <textarea id="notas" aria-label="Notas e inventário">${esc(p.notas || "")}</textarea>
   </section>
@@ -975,10 +1047,47 @@ ligar.ficha = p => {
   ["po", "pp", "pc"].forEach(m => $("#din-" + m).onchange = e => { p.dinheiro[m] = +e.target.value || 0; salvar(); });
   $("#notas").oninput = e => { p.notas = e.target.value; salvar(); };
   $("#editar").onclick = () => editarPersonagem(p);
+  t.querySelectorAll("[data-ired]").forEach(b => b.onclick = () => irParaEdicao(b.dataset.ired));
+  $("#xp").onchange = e => { p.xp = Math.max(0, +e.target.value || 0); salvar(); render(); };
+  const ins = $("#insp"); if (ins) ins.onclick = () => { p.inspiracao = !p.inspiracao; salvar(); render(); };
+  $("#subir").onclick = () => subirNivel(p);
+  t.querySelectorAll("[data-txt]").forEach(a => a.oninput = () => { p.textos[a.dataset.txt] = a.value; salvar(); });
   const dc = $("#dCurto"); if (dc) dc.onclick = () => descansoCurto(p);
   $("#dLongo").onclick = () => descansoLongo(p);
 };
 
+function irParaEdicao(ed) {
+  const p = P(); if (p && p.ed === ed) return;
+  const outro = E.pers.find(x => x.ed === ed);
+  if (outro) { E.ativo = outro.id; E.filtro.ed = null; salvar(); render(); aviso(`Ficha ${ed === "5e" ? "5ª edição" : "3.5"}: ${outro.nome}`); return; }
+  folha(`<h3>Nenhum personagem de ${ed === "5e" ? "5ª edição" : "3.5"}</h3><p class="muted" style="margin:0">Crie um do zero ou converta ${p ? esc(p.nome) : "um personagem"} para ${ed}.</p>
+    <div class="linha"><button class="btn pri" id="iNovo">Criar ficha ${ed === "5e" ? "5E" : "3.5"}</button>${p ? `<button class="btn" id="iConv">Converter ${esc(p.nome.split(" ")[0])}</button>` : ""}</div>`, f => {
+    $("#iNovo", f).onclick = () => editarPersonagem(null, ed);
+    const c = $("#iConv", f); if (c) c.onclick = () => mostrarConversao(p);
+  });
+}
+function subirNivel(p) {
+  if (p.nivel >= 20) return;
+  const n = p.nivel + 1, tb = p.ed === "5e" ? CLASSES_5E : CLASSES_35, dvc = (tb[p.classe] || { dv: 8 }).dv, mc = mod(p.atr.CON);
+  const media = p.ed === "5e" ? dvc / 2 + 1 : Math.floor(dvc / 2) + 1;
+  const antes = { esp: espacosDe(p), prof: p.ed === "5e" ? prof5(p.nivel) : bba35(p.classe, p.nivel) };
+  const depois = Object.assign({}, p, { nivel: n });
+  const espN = espacosDe(depois);
+  const ganhos = [];
+  if (p.ed === "5e") { if (prof5(n) > antes.prof) ganhos.push(`Bônus de proficiência sobe para +${prof5(n)}.`); if ([4, 8, 12, 16, 19].includes(n)) ganhos.push("Melhoria de atributo (+2 ou +1/+1) ou um talento: ajuste em “Editar ficha”."); }
+  else { if (bba35(p.classe, n) > antes.prof) ganhos.push(`BBA sobe para +${bba35(p.classe, n)}.`); if (n % 3 === 0) ganhos.push("Novo talento."); if (n % 4 === 0) ganhos.push("+1 num atributo: ajuste em “Editar ficha”."); ganhos.push(`Pontos de perícia: ${((CLASSES_35[p.classe] || { pericias: 2 }).pericias + mod(p.atr.INT))} (máx. ${n + 3} graduações).`); }
+  espN.forEach(s => { const a = antes.esp.find(x => x.nv === s.nv); if (!a) ganhos.push(`Novo círculo de magia: ${s.nv}º nível (${s.total} espaço${s.total > 1 ? "s" : ""}).`); else if (s.total > a.total) ganhos.push(`${s.nv === 0 ? "Nível 0" : s.nv + "º nível"}: ${a.total} → ${s.total} espaços.`); });
+  const pacto = pactoDe(depois); if (pacto && p.classe === "Bruxo") ganhos.push(`Pacto: ${pacto.total} espaço(s) de ${pacto.nv}º nível.`);
+  folha(`<h3>${esc(p.nome.split(" ")[0])} sobe para o ${n}º nível</h3>
+    <span class="rotulo">Pontos de vida (d${dvc} ${sinal(mc)} CON)</span>
+    <div class="linha"><button class="btn pri" id="sMedia">Média: +${Math.max(1, media + mc)}</button><button class="btn" id="sRolar">Rolar d${dvc}</button></div>
+    ${ganhos.length ? `<span class="rotulo">O que muda</span><ul class="rel aj">${ganhos.map(g => `<li>${esc(g)}</li>`).join("")}</ul>` : ""}
+    <p class="muted" style="margin:0;font-size:.88rem">Habilidades novas da classe: confira no livro e anote em ${p.ed === "5e" ? "Características e traços" : "Habilidades de classe e raça"}.</p>`, f => {
+    const aplicar = ganho => { p.nivel = n; p.pv.max += ganho; p.pv.atual += ganho; salvar(); fechar(); render(); aviso(`${p.classe} ${n}: +${ganho} PV.`); };
+    $("#sMedia", f).onclick = () => aplicar(Math.max(1, media + mc));
+    $("#sRolar", f).onclick = () => { const r = d(dvc); registrar(`PV do ${n}º nível`, Math.max(1, r + mc), `d${dvc}[${r}] ${sinal(mc)}`, ""); aplicar(Math.max(1, r + mc)); };
+  });
+}
 function descansoCurto(p) {
   const dvc = (CLASSES_5E[p.classe] || { dv: 8 }).dv, livres = p.nivel - p.dvUsados;
   folha(`<h3>Descanso curto</h3><p class="muted" style="margin:0">Gaste dados de vida para curar (d${dvc} + CON cada). Restam <b class="num">${livres}</b>.</p>
@@ -1303,9 +1412,9 @@ function mostrarConversao(orig) {
 }
 
 // ---------- criar / editar personagem ----------
-function editarPersonagem(p) {
+function editarPersonagem(p, edPadrao) {
   const novo = !p;
-  const base = p || { ed: "5e", nome: "", classe: "Guerreiro", raca: "Humano", nivel: 1, atr: { FOR: 15, DES: 14, CON: 13, INT: 12, SAB: 10, CAR: 8 }, ca: 10, desloc: "9 m", pv: { max: 10, atual: 10, temp: 0 } };
+  const base = p || { ed: edPadrao || "5e", nome: "", classe: "Guerreiro", raca: "Humano", nivel: 1, atr: { FOR: 15, DES: 14, CON: 13, INT: 12, SAB: 10, CAR: 8 }, ca: 10, desloc: "9 m", pv: { max: 10, atual: 10, temp: 0 } };
   let ed = base.ed;
   const opts = (obj, sel) => Object.keys(obj).map(k => `<option ${k === sel ? "selected" : ""}>${k}</option>`).join("");
   const desenhar = () => `<h3>${novo ? "Novo personagem" : "Editar " + esc(base.nome)}</h3>
@@ -1316,7 +1425,8 @@ function editarPersonagem(p) {
       <label class="campo">Nível<input type="number" id="pNivel" min="1" max="20" value="${base.nivel}"></label>
       <label class="campo">Raça<select id="pRaca">${opts(ed === "5e" ? RACAS_5E : RACAS_35, base.raca)}${(ed === "5e" ? RACAS_5E : RACAS_35)[base.raca] ? "" : `<option selected>${esc(base.raca)}</option>`}</select></label>
       <label class="campo">${ed === "5e" ? "Subclasse" : "Domínios / notas"}<input type="text" id="pSub" value="${esc(base.subclasse || "")}"></label>
-      <label class="campo">Alinhamento<input type="text" id="pAli" value="${esc(base.alinhamento || "")}"></label>
+      ${ed === "5e" ? `<label class="campo">Antecedente<input type="text" id="pAnt" value="${esc(base.antecedente || "")}" placeholder="Acólito, Sábio, Soldado…"></label>` : ""}
+      <label class="campo">Tendência<input type="text" id="pAli" value="${esc(base.alinhamento || "")}" placeholder="Leal e Bom…"></label>
       <label class="campo">Deslocamento<input type="text" id="pDes" value="${esc(base.desloc || "9 m")}"></label>
     </div>
     <span class="rotulo">Atributos ${novo ? "(já com os ajustes raciais)" : ""}</span>
@@ -1343,7 +1453,7 @@ function editarPersonagem(p) {
     $("#pOk", f).onclick = () => {
       ler(f); if (!base.nome.trim()) { $("#pNome", f).focus(); return; }
       if (novo) {
-        const n = normalizar(Object.assign(base, { id: "p" + Date.now().toString(36), ed, exemplo: false, magias: [], slotsUsados: {}, conc: null }));
+        const n = normalizar(Object.assign(base, { id: "p" + Date.now().toString(36), ed, exemplo: false, magias: [], slotsUsados: {}, conc: null, xp: xpPara(ed, base.nivel) || 0 }));
         n.pv.atual = n.pv.max; E.pers.push(n); E.ativo = n.id; E.aba = "ficha";
       } else { base.exemplo = false; base.pv.atual = Math.min(base.pv.atual, base.pv.max); }
       salvar(); fechar(); render();
@@ -1351,7 +1461,7 @@ function editarPersonagem(p) {
   };
   const ler = f => {
     base.nome = $("#pNome", f).value; base.classe = $("#pClasse", f).value; base.nivel = Math.max(1, Math.min(20, +$("#pNivel", f).value || 1));
-    base.raca = $("#pRaca", f).value; base.subclasse = $("#pSub", f).value; base.alinhamento = $("#pAli", f).value; base.desloc = $("#pDes", f).value;
+    base.raca = $("#pRaca", f).value; base.subclasse = $("#pSub", f).value; base.alinhamento = $("#pAli", f).value; if ($("#pAnt", f)) base.antecedente = $("#pAnt", f).value; base.desloc = $("#pDes", f).value;
     ATR.forEach(a => base.atr[a] = Math.max(1, Math.min(30, +$("#pa-" + a, f).value || 10)));
     base.pv.max = Math.max(1, +$("#pPv", f).value || 1); base.ca = +$("#pCa", f).value || 10;
     base.atrMagia = $("#pAtrM", f).value || null;
