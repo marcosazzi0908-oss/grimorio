@@ -1621,6 +1621,9 @@ function ligarFichaResto(p, dv, t) {
   $("#dLongo").onclick = () => descansoLongo(p);
 };
 
+// No artifact do claude.ai, download só passa pela capability "downloads"; no app instalado, o link normal funciona.
+let DOWNLOADS = null;
+try { if (window.claude && typeof window.claude.use === "function") window.claude.use("downloads").then(x => { DOWNLOADS = x; }, () => {}); } catch (e) {}
 async function exportarQuicksheet(p) {
   try { await document.fonts.ready; } catch (e) {}
   const prepara = (p.ed === "5e" ? PREPARA_5E : PREPARA_35).includes(p.classe);
@@ -1634,9 +1637,16 @@ async function exportarQuicksheet(p) {
   const podeCompartilhar = !!(arquivo && navigator.canShare && navigator.canShare({ files: [arquivo] }));
   folha(`<h3>Quicksheet de ${esc(p.nome.split(" ")[0])}</h3>
     <img src="${url}" alt="Quicksheet de ${esc(p.nome)}: status principais em 1080 por 1920" class="qs-img">
-    <div class="linha"><a class="btn pri" id="qsBaixar" href="${url}" download="${nomeArq}">Baixar JPEG</a>${podeCompartilhar ? `<button class="btn" id="qsShare">Compartilhar</button>` : ""}</div>
-    <p class="muted" style="margin:0;font-size:.88rem">1080×1920 (9:16). Se o botão não baixar, toque e segure na imagem e escolha “Baixar imagem”.</p>`, f => {
+    <div class="linha">${DOWNLOADS ? `<button class="btn pri" id="qsSalvar">Baixar JPEG</button>` : `<a class="btn pri" id="qsBaixar" href="${url}" download="${nomeArq}">Baixar JPEG</a>`}${podeCompartilhar ? `<button class="btn" id="qsShare">Compartilhar</button>` : ""}</div>
+    <p class="muted" style="margin:0;font-size:.88rem" id="qsMsg">1080×1920 (9:16). Se o botão não baixar, toque e segure na imagem e escolha “Baixar imagem”.</p>`, f => {
     const sh = $("#qsShare", f); if (sh) sh.onclick = async () => { try { await navigator.share({ files: [arquivo], title: p.nome }); } catch (e) {} };
+    const sv = $("#qsSalvar", f); if (sv) sv.onclick = () => {
+      DOWNLOADS.save({ filename: nomeArq, data: blob }).then(() => aviso("Quicksheet salvo."), e => {
+        const c = e && e.code;
+        $("#qsMsg", f).textContent = c === "declined" ? "Download cancelado." : c === "rate_limited" ? "Já há um pedido de download aberto. Tente de novo em instantes."
+          : c === "host_unavailable" ? "Este app não salva arquivos: abra no navegador ou toque e segure na imagem." : "Não deu para baixar aqui: toque e segure na imagem e escolha “Baixar imagem”.";
+      });
+    };
   });
 }
 function irParaEdicao(ed) {
