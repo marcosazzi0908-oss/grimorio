@@ -707,6 +707,10 @@ const MAGIAS_35_PATCH = {
 "e3": "Brd1 Rgr1 FM1|Abj|Padrão|Curto (7,5 m +1,5 m/2 níveis)|V, G, F/FD|2 horas/nível (D)|Nenhum|Área de 6 m avisa quando alguém entra.|",
 "pt35": ""
 },
+"aliado-planar": {
+"e3": "Clr6|Con||||||Troca um serviço por ajuda de um extraplanar de até 12 DV.|",
+"pt35": "Aliado Extra-Planar"
+},
 "alterar-forma": {
 "e3": "Drd9 FM9|Tra|Padrão|Pessoal|V, G, F|10 minutos/nível (D)|Nenhum|Vira qualquer criatura e troca de forma uma vez por rodada.|Animal 9",
 "pt35": ""
@@ -717,6 +721,10 @@ const MAGIAS_35_PATCH = {
 },
 "ampliar-plantas": {
 "e3": "Drd3 Rgr3|Tra|Padrão|Veja texto Alvos ou Área: Veja texto|V, G, FD|Instantânea|Nenhum|Plantas crescem densas ou mais produtivas.|Planta 3",
+"pt35": ""
+},
+"ancora-planar": {
+"e3": "FM6|Con|10 minutos|Curto (7,5 metros + 1,5 metro/2 níveis)|V, G|Instantânea|Vontade anula|Prende um extraplanar de até 12 DV até que ele cumpra uma tarefa.|",
 "pt35": ""
 },
 "animar-objetos": {
@@ -839,6 +847,10 @@ const MAGIAS_35_PATCH = {
 "e3": "FM6|Tra|Padrão|Médio (30 metros + 3 metros/nível)|V, G, M|Instantânea|Fortitude anula|Transforma o alvo numa estátua.|",
 "pt35": ""
 },
+"cativar": {
+"e3": "Brd2 Clr2|Enc||Médio (30 m + 3 m/nível)|V, G Tempo de Formulação: 1 rodada|Até 1 hora|Vontade anula (veja texto)|Plateia fica cativada enquanto você fala ou canta.|",
+"pt35": ""
+},
 "cegueira-surdez": {
 "e3": "Brd2 Clr3 FM2|Nec|Padrão|Médio (30 m + 3 m/nível)|V|Permanente (D)|Fortitude anula|Deixa o alvo cego ou surdo (Fort anula).|",
 "pt35": ""
@@ -873,6 +885,10 @@ const MAGIAS_35_PATCH = {
 },
 "coluna-de-chamas": {
 "e3": "Clr5 Drd4|Evo|Padrão|Médio (30 metros + 3 metros/nível)|V, G, FD|Instantânea|Reflexos para reduzir à metade|1d6 por nível (máx. 15d6), metade fogo, metade divino.|Sol 5, Guerra 5",
+"pt35": ""
+},
+"comando": {
+"e3": "Clr1|Enc|Padrão|Curto (7,5 m + 1,5 m/2 níveis)|V|1 rodada|Vontade anula|Ordem de uma palavra: aproxime, fuja, caia, pare, largue.|",
 "pt35": ""
 },
 "fabricar": {
@@ -1403,6 +1419,10 @@ const MAGIAS_35_PATCH = {
 "e3": "FM8|Enc|Padrão|Curto (7,5 m + 1,5 m/2 níveis)|V|Veja texto|Nenhum|Atordoa: até 50 PV 4d4 rodadas, até 100 2d4, até 150 1d4.|Guerra 8",
 "pt35": ""
 },
+"palavra-de-poder-matar": {
+"e3": "FM9|Enc|Padrão|Curto (7,5 m + 1,5 m/2 níveis)|V|Instantânea|Nenhum|Mata uma criatura com 100 PV ou menos.|Guerra 9",
+"pt35": ""
+},
 "palavra-de-recordacao": {
 "e3": "Clr6 Drd8|Con|Padrão|Ilimitado|V|Instantânea|Nenhum ou Vontade anula (benéfica, objeto)|Teleporta você de volta a um lugar designado.|",
 "pt35": ""
@@ -1639,6 +1659,10 @@ const MAGIAS_35_PATCH = {
 "e3": "Brd2 FM3|Enc|Padrão|Curto (7,5 m + 1,5 m/2 níveis)|V, M|1 hora/nível ou até ser completa|Vontade anula|Alvo segue uma sugestão razoável.|",
 "pt35": ""
 },
+"sugestao-em-massa": {
+"e3": "Brd6 FM6|Enc|Padrão|Médio (30 m + 3 m/nível)|V, M|1 hora/nível ou até ser completa|Vontade anula|Como sugestão, em uma criatura por nível.|",
+"pt35": ""
+},
 "teia": {
 "e3": "FM2|Con|Padrão|Médio (50 m + 3 m/nível)|V, G, M|10 minutos/nível (D)|Reflexos anula; veja texto|Teias num raio de 6 m prendem criaturas.|",
 "pt35": ""
@@ -1747,12 +1771,14 @@ const MAGIAS_35_RAW = [
 ["acalmar-animais-35", "Acalmar Animais", "Calm Animals", null, "Drd1 Rgr1|Enc|Padrão|Curto (7,5 m + 1,5 m/2 níveis)|V, G|1 minuto/nível|Vontade anula (veja texto)|Acalma 2d4 + nível DV de animais.|Animal 1"],
 ["agilidade-do-gato-35", "Agilidade do Gato", "Cat's Grace", null, "Brd2 Drd2 Rgr2 FM2|Tra|Padrão|Toque|V, G, M|l min/nível|Vontade anula (inofensiva)|Alvo ganha +4 em DES por 1 min/nível.|"],
 ["agilidade-do-gato-em-massa-35", "Agilidade do Gato em Massa", "Mass Cat's Grace", null, "Brd6 Drd6 FM6|Tra|Padrão|Curto (7,5 m + 1,5 m/2 níveis)|V, G, M|l min/nível|Vontade anula (inofensiva)|Como agilidade do gato, em uma criatura por nível.|"],
+["aliado-extra-planar-maior-35", "Aliado Extra-Planar Maior", "Greater Planar Ally", null, "Clr8|Con||||||Troca um serviço por ajuda de um extraplanar de até 18 DV.|"],
 ["aliado-extra-planar-menor-35", "Aliado Extra-Planar Menor", "Lesser Planar Ally", null, "Clr4|Con|10 minutos|Curto (7,5 metros + 1,5 metro/2 níveis)|V, G, FD, XP|Instantânea|Nenhum|Troca um serviço por ajuda de um extraplanar de até 6 DV.|"],
 ["amaldicoar-agua-35", "Amaldiçoar Água", "Curse Water", null, "Clr1|Nec|1 minuto|Toque|V, G, M|Instantânea|Vontade anula (objeto)|Transforma um frasco de água em água profana.|"],
 ["amolecer-terra-e-pedra-35", "Amolecer Terra e Pedra", "Soften Earth and Stone", null, "Drd2|Tra|Padrão|Curto (7,5 metros + 1,5 metro/2 níveis)|V, G, FD|Instantânea|Nenhum|Transforma pedra em argila ou terra em areia ou lama.|Terra 2"],
 ["ampliar-animais-35", "Ampliar Animais", "Animal Growth", null, "Drd5 Rgr4 FM5|Tra|Padrão|Médio (30 m + 3 m/nível)|V, G|1 minuto/nível|Fortitude anula|Um animal a cada 2 níveis dobra de tamanho.|"],
 ["analisar-encantamento-35", "Analisar Encantamento", "Analyze Dweomer", null, "Brd6 FM6|Adv|Padrão|Curto (7,5 m + 1,5 m/2 níveis)|V, G, F|1 rodada/nível (D)|Nenhum ou Vontade anula (veja texto)|Revela os aspectos de uma magia ou item mágico.|"],
 ["ancora-dimensional-35", "Âncora Dimensional", "Dimensional Anchor", null, "Clr4 FM4|Abj|Padrão|Médio (30 m + 3 m/nível)|V, G|1 min/nível|Nenhum|Impede movimento extradimensional.|"],
+["ancora-planar-maior-35", "Âncora Planar Maior", "Greater Planar Binding", null, "FM8|Con|10 minutos|Curto (7,5 metros + 1,5 metro/2 níveis)|V, G|Instantânea|Vontade anula|Prende um extraplanar de até 18 DV até que ele cumpra uma tarefa.|"],
 ["ancora-planar-menor-35", "Âncora Planar Menor", "Lesser Planar Binding", null, "FM5|Con|10 minutos|Curto (7,5 metros + 1,5 metro/2 níveis)|V, G|Instantânea|Vontade anula|Prende um extraplanar de até 6 DV até que ele cumpra uma tarefa.|"],
 ["andar-no-ar-35", "Andar no Ar", "Air Walk", null, "Clr4 Drd4|Tra|Padrão|Toque|V, G, FD|10 minutos/nível|Nenhum|Alvo anda no ar como se fosse chão sólido.|Ar 4"],
 ["andar-nas-sombras-35", "Andar nas Sombras", "Shadow Walk", null, "Brd5 FM6|Ilu|Padrão|Toque|V, G|1 hora/nível (D)|Vontade anula|Entra numa sombra para viajar rápido.|"],
@@ -1791,6 +1817,7 @@ const MAGIAS_35_RAW = [
 ["colera-da-ordem-35", "Cólera da Ordem", "Order's Wrath", null, "Dom4|Evo|Padrão|Médio (50 metros + 3 metros/nível)|V, G|Instantânea|Vontade parcial; veja texto|Causa dano a criaturas caóticas e as atordoa.|Ordem 4"],
 ["comandar-mortos-vivos-35", "Comandar Mortos-Vivos", "Command Undead", null, "FM2|Nec|Padrão|Curto (7,5 m + 1,5 m/2 níveis)|V, G, M|1 dia/nível|Vontade anula (veja texto)|Morto-vivo obedece suas ordens.|"],
 ["comandar-plantas-35", "Comandar Plantas", "Command Plants", null, "Drd4 Rgr3|Tra|Padrão|Curto (7,5 m + 1,5 m/2 níveis)|V|1 dia/nível|Vontade anula|Criaturas vegetais obedecem você.|Planta 4"],
+["comando-maior-35", "Comando Maior", "Greater Command", null, "Clr5|Enc|Veja texto|Curto (7,5 metros +1,5 metro/2 níveis)|V, G, M|1 rodada/nível Similar a comando, mas é possível afetar uma criatura por nível e as atividades continuam depois da primeira rodada. No início de cada turno após o pri- meiro, as criaturas afetadas devem realizar outro teste de resistência para libertar-se do efeito. Todas as criaturas devem obedecer a um mesmo comando. Compor Transmutação Nível: Fet/Mag 5||Como comando, mas em uma criatura por nível e por várias rodadas.|"],
 ["condicao-35", "Condição", "Status", null, "Clr2|Adv|Padrão|Toque|V, G|1 hora/nível|Vontade anula (inofensiva)|Monitora a posição e o estado de aliados.|"],
 ["confundir-deteccao-35", "Confundir Detecção", "Misdirection", null, "Brd2 FM2|Ilu|Padrão|Curto (7,5 m + 1,5 m/2 níveis)|V, G|1 hora/nível|Nenhum ou Vontade anula; veja texto|Engana magias de adivinhação sobre uma criatura ou objeto.|"],
 ["confusao-menor-35", "Confusão Menor", "Lesser Confusion", null, "Brd1|Enc||Curto (7,5 m + 1,5 m/2 níveis)|V, G, FD|1 rodada||Uma criatura fica confusa por 1 rodada.|"],
@@ -1915,12 +1942,21 @@ const MAGIAS_35_RAW = [
 ["invocar-aliado-da-natureza-viii-35", "Invocar Aliado da Natureza VIII", "Summon Nature's Ally VIII", null, "Drd8|Con|1 rodada|Curto (7,5 m + 1,5 m/2 níveis)|V, G, FD|1 rodada/nível (D)|Nenhum|Invoca uma criatura natural para lutar por você.|Animal 8"],
 ["invocar-aliado-da-natureza-ix-35", "Invocar Aliado da Natureza IX", "Summon Nature's Ally IX", null, "Drd9|Con|1 rodada|Curto (7,5 m + 1,5 m/2 níveis)|V, G, FD|1 rodada/nível (D)|Nenhum|Invoca uma criatura natural para lutar por você.|"],
 ["invocar-criaturas-i-35", "Invocar Criaturas I", "Summon Monster I", null, "Brd1 Clr1 FM1|Con|1 rodada|Curto (7,5 m 4 1,5 m/2 níveis)|V, G, F/FD|1 rodada/nível (D)|Nenhum|Invoca uma criatura extraplanar para lutar por você.|"],
+["invocar-criaturas-ii-35", "Invocar Criaturas II", "Summon Monster II", null, "Brd2 Clr2 FM2|Con|1 rodada|Curto (7,5 m 4 1,5 m/2 níveis)|V, G, F/FD|1 rodada/nível (D)|Nenhum|Invoca uma criatura extraplanar (ou várias mais fracas) para lutar por você.|"],
+["invocar-criaturas-iii-35", "Invocar Criaturas III", "Summon Monster III", null, "Brd3 Clr3 FM3|Con|1 rodada|Curto (7,5 m 4 1,5 m/2 níveis)|V, G, F/FD|1 rodada/nível (D)|Nenhum|Invoca uma criatura extraplanar (ou várias mais fracas) para lutar por você.|"],
+["invocar-criaturas-iv-35", "Invocar Criaturas IV", "Summon Monster IV", null, "Brd4 Clr4 FM4|Con|1 rodada|Curto (7,5 m 4 1,5 m/2 níveis)|V, G, F/FD|1 rodada/nível (D)|Nenhum|Invoca uma criatura extraplanar (ou várias mais fracas) para lutar por você.|"],
+["invocar-criaturas-v-35", "Invocar Criaturas V", "Summon Monster V", null, "Brd5 Clr5 FM5|Con|1 rodada|Curto (7,5 m 4 1,5 m/2 níveis)|V, G, F/FD|1 rodada/nível (D)|Nenhum|Invoca uma criatura extraplanar (ou várias mais fracas) para lutar por você.|"],
+["invocar-criaturas-vi-35", "Invocar Criaturas VI", "Summon Monster VI", null, "Brd6 Clr6 FM6|Con|1 rodada|Curto (7,5 m 4 1,5 m/2 níveis)|V, G, F/FD|1 rodada/nível (D)|Nenhum|Invoca uma criatura extraplanar (ou várias mais fracas) para lutar por você.|"],
+["invocar-criaturas-vii-35", "Invocar Criaturas VII", "Summon Monster VII", null, "Clr7 FM7|Con||||||Invoca uma criatura extraplanar (ou várias mais fracas) para lutar por você.|"],
+["invocar-criaturas-viii-35", "Invocar Criaturas VIII", "Summon Monster VIII", null, "Clr8 FM8|Con|1 rodada|Curto (7,5 m 4 1,5 m/2 níveis)|V, G, F/FD|1 rodada/nível (D)|Nenhum|Invoca uma criatura extraplanar (ou várias mais fracas) para lutar por você.|"],
+["invocar-criaturas-ix-35", "Invocar Criaturas IX", "Summon Monster IX", null, "Clr9 FM9|Con|1 rodada|Curto (7,5 m 4 1,5 m/2 níveis)|V, G, F/FD|1 rodada/nível (D)|Nenhum|Invoca uma criatura extraplanar (ou várias mais fracas) para lutar por você.|Caos 9, Mal 9, Bem 9, Ordem 9"],
 ["invocar-enxames-35", "Invocar Enxames", "Summon Swarm", null, "Brd2 Drd2 FM2|Con|1 rodada|Curto (7,5 m + 1,5 m/2 níveis)|V, G, M/FD|Concentração + 2 rodadas|Nenhum|Invoca um enxame de morcegos, ratos ou aranhas.|"],
 ["lama-em-pedra-35", "Lama em Pedra", "Transmute Mud to Rock", null, "Drd5 FM5|Tra|Padrão|Médio (30 metros + 3 metros/nível)|V, G, M/FD|Permanente|Veja texto|Transforma lama ou areia em pedra.|"],
 ["lamina-afiada-35", "Lâmina Afiada", "Keen Edge", null, "FM3|Tra|Padrão|Curto (7,5 m + 1,5 m/2 níveis)|V, G|10 minutos/nível|Vontade anula (inofensiva, objeto)|Dobra a margem de ameaça de uma arma.|"],
 ["libertacao-35", "Libertação", "Freedom", null, "FM9|Abj|Padrão|Curto (7,5 metros +1,5 metro/2 níveis)|V, G|Instantânea|Vontade anula (inofensiva)|Liberta uma criatura presa por aprisionamento.|"],
 ["luz-cegante-35", "Luz Cegante", "Searing Light", null, "Clr3|Evo|Padrão|Médio (30 metros + 3 metros/nível)|V, G|Instantânea|Nenhum|Raio causa 1d8/2 níveis (mais contra mortos-vivos).|Sol 3"],
 ["madeira-ferro-35", "Madeira-Ferro", "Ironwood", null, "Drd6|Tra|1 minuto/0,5 kg criado|0 metro|V, G, M|Um dia/nível (D)|Nenhum|Madeira mágica tão forte quanto aço.|"],
+["maldicao-menor-35", "Maldição Menor", "Lesser Geas", null, "Clr1|Enc|Padrão|15 m|V, G, FD|l minuto/nível|Vontade anula|Criatura de até 7 DV cumpre uma tarefa ou sofre penalidades.|"],
 ["manto-do-caos-35", "Manto do Caos", "Cloak of Chaos", null, "Clr8|Abj|Padrão|6 m|V, G, F|1 rodada/nível (D)|Veja texto|+4 na CA, +4 em resistências, RM 25 contra a ordem.|Caos 8"],
 ["mao-esmagadora-de-bigby-a-35", "Mão Esmagadora de Bigby, A", "Crushing Hand", null, "FM9|Evo|||V, G, M, F/FD|||Mão grande dá cobertura, empurra ou esmaga.|Força 9"],
 ["mao-espectral-35", "Mão Espectral", "Spectral Hand", null, "FM2|Nec|Padrão|Médio (30 metros + 3 metros/nível)|V, G|1 minuto/nível (D)|Nenhum|Mão fantasmagórica entrega magias de toque por você.|"],
@@ -1938,6 +1974,7 @@ const MAGIAS_35_RAW = [
 ["metamorfosear-objetos-35", "Metamorfosear Objetos", "Polymorph Any Object", null, "FM8|Tra|Padrão|Curto (7,5 m + 1,5 m/2 níveis)|V, G, M/F D|Veja texto|Fortitude anula (objeto); veja texto|Transforma qualquer coisa em quase outra coisa.|Enganação 8"],
 ["milagre-35", "Milagre", "Miracle", null, "Clr9|Evo|Padrão|Veja texto Alvos, Efeito ou Área: Veja texto|V, G, XP; veja texto|Veja texto|Veja texto|Pede a intervenção da divindade.|Sorte 9"],
 ["miragem-arcana-35", "Miragem Arcana", "Mirage Arcana", null, "Brd5 FM5|Ilu|l ação padrão|Longo (120 m + 12 m/nível)|V, G|Concentração + 1 hora/nível (D)|Vontade desacredita (se interagir)|Como terreno ilusório, mas com construções.|"],
+["missao-menor-35", "Missão Menor", "Lesser Geas", null, "Brd3 FM4|Enc|1 rodada|Curto (7,5 metros +1,5 metro/2 níveis)|V|1 dia/nível ou até ser descarregada (D)|Vontade anula|Criatura de até 7 DV cumpre uma tarefa ou sofre penalidades.|"],
 ["moldar-madeira-35", "Moldar Madeira", "Wood Shape", null, "Drd2|Tra|Padrão|Toque|V, G, FD|Instantânea|Vontade anula (objeto)|Molda madeira como quiser.|"],
 ["montaria-arcana-35", "Montaria Arcana", "Mount", null, "FM1|Con|1 rodada|Curto (7,5 m + 1,5 m/2 níveis)|V, G, M|2 horas/nível (D)|Nenhum|Invoca um cavalo de montaria por 2 h/nível.|"],
 ["muralha-de-ferro-35", "Muralha de Ferro", "Wall of Iron", null, "FM6|Con|Padrão|Médio (30 metros + 3 metros/nível)|V, G, M|Instantânea|Veja texto|30 PV a cada 4 níveis; pode tombar sobre inimigos.|"],
@@ -2025,6 +2062,7 @@ const MAGIAS_35_RAW = [
 ["sombras-35", "Sombras", "Shades", null, "FM9|Ilu||||||Como conjuração de sombras, mas até 8º nível e 80% real.|"],
 ["sono-profundo-35", "Sono Profundo", "Deep Slumber", null, "Brd3 FM3|Enc|1 rodada|Curto (7,5 m + 1,5 m/2 uiveis)|V, G, M|1 minuto/nível|Vontade anula|Põe para dormir 10 DV de criaturas.|"],
 ["suportar-elementos-35", "Suportar Elementos", "Endure Elements", null, "Clr1 Drd1 Pal1 Rgr1 FM1|Abj|Padrão|Toque|V, G|24 horas|Vontade anula (inofensiva)|Fica confortável em calor e frio extremos.|"],
+["tarefa-missao-35", "Tarefa/Missão", "Geas/Quest", null, "Brd6 Clr6 FM6|Enc||||||Como missão menor, mas em qualquer criatura e sem teste.|"],
 ["teletransporte-maior-35", "Teletransporte Maior", "Greater Teleport", null, "FM7|Con|Padrão|Pessoal e toque|V|Instantânea|Nenhum e Vontade anula (objeto)|Como teletransporte, mas sem limite de distância e sem erro.|Viagem 7"],
 ["tendencia-em-arma-35", "Tendência em Arma", "Align Weapon", null, "Clr2|Tra|Padrão|Toque|V, G, FD|1 minuto/nível|Vontade anula (benéfica, objeto)|Arma vira bondosa, maligna, leal ou caótica.|"],
 ["toque-do-carnical-35", "Toque do Carniçal", "Ghoul Touch", null, "FM2|Nec|Padrão|Toque|V, G, M|1d6+2 rodadas|Fortitude anula|Paralisa uma criatura e deixa as próximas enjoadas.|"],
@@ -2034,6 +2072,7 @@ const MAGIAS_35_RAW = [
 ["torcer-madeira-35", "Torcer Madeira", "Warp Wood", null, "Drd2|Tra|Padrão|Curto (7,5 m + 1,5 m/2 níveis)|V, G|Instantânea|Vontade anula (objeto)|Entorta madeira (arcos, flechas, portas).|"],
 ["tornar-inteiro-35", "Tornar Inteiro", "Make Whole", null, "Clr2|Tra|Padrão|Curto (7,5 m + 1,5 m/2 níveis)|V, G|Instantânea|Vontade anula (inofensiva, objeto)|Repara um objeto.|"],
 ["trava-dimensional-35", "Trava Dimensional", "Dimensional Lock", null, "Clr8 FM8|Abj|Padrão|Médio (30 m + 3 m/nível)|V, G|1 dia/nível|Nenhum|Barreira bloqueia teletransporte e viagem planar.|"],
+["transe-animal-35", "Transe Animal", "Animal Trance", null, "Brd2 Drd2|Enc|Padrão|Curto (7,5 m + 1,5 m/2 níveis)|V, G|Concentração|Vontade anula (veja texto)|Fascina 2d6 DV de animais.|"],
 ["transferencia-de-poder-divino-35", "Transferência de Poder Divino", "Imbue with Spell Ability", null, "Clr4|Evo|10 minutos|Toque|V, G, FD|Permanente até descarregada (D)|Fortitude anula (inofensiva)|Transfere magias para um aliado.|Magia 4"],
 ["transformacao-de-tenser-35", "Transformação de Tenser", "Tenser's Transformation", null, "FM6|Tra|Padrão|Pessoal|V, G, M|1 rodada/nível O personagem se torna uma formidável maquina de combate – mais forte, mais resistente, mais rápido e mais habilidoso para o combate. Sua mente se modifica para que ele paste a apreciar o combate e não pode conjurar magias, nem mesmo de itens mágicos. Ele recebe +4 de bônus de aprimoramento na Força, Destreza e Constituição, +4 de bônus de arma- dura natural na CA, +5 de bônus de competência em testes de resistência de Fortitude e perícia com todas as armas simples e comuns. Seu bônus de ataque é igual ao seu nível de personagem (o que lhe pode conceder||Você ganha bônus de combate.|"],
 ["vento-sussurrante-35", "Vento Sussurrante", "Whispering Wind", null, "Brd2 FM2|Tra|Padrão|1,5 km/nível|V, G|não mais que 1 hora/nível ou até ser descarregada (destino é alcançado)|Nenhum O personagem envia uma mensagem ou um som juntamente com o vento até um local escolhido. O vento sussurrante viaja até o local escolhido, dentro do alcance que seja familiar ao conjurador, desde que consiga encontrar um caminho até esse local. (Ele não pode atravessar paredes, por exemplo.) O vento sussurrante é delicado e tão imperceptível quanto uma brisa até chegar no local determinado. Ao chegar, ele profere sua mensagem ou emite o som determinado.|Envia uma mensagem curta a 1,5 km/nível.|"],
