@@ -669,6 +669,1371 @@ const MAGIAS_PHB_RAW = [
 ["tempestade-da-vinganca", "Tempestade da Vingança", "Storm of Vengeance", "9|Con|1 ação|Visão|V,S|Até 1 min|C|Dr|Tempestade de 110 m com trovões, ácido, raios e granizo por turnos.", null, "so5e"]
 ];
 
+// Magias do Livro do Jogador 3.5 (gerado por verificacao35/gerar35.py). Ficha técnica tirada do livro; resumos próprios.
+// e3: "níveis|escola|tempo|alcance|componentes|duração|resistência|resumo|domínios"
+const MAGIAS_35_PATCH = {
+"acalmar-emocoes": {
+"e3": "Brd2 Clr2|Enc|Padrão|Médio (30 m + 3 m/nível)|V, G, FD|Concentração, até 1 rodada/nível (D)|Vontade anula|Acalma criaturas e anula efeitos de emoção.|Ordem 2",
+"pt35": ""
+},
+"adivinhacao": {
+"e3": "Clr4|Adv|1 minuto|Pessoal|V, G, M CAPÍTULO 11: MAGIAS 169 Tempo de Formulação: 10 minutos|Instantânea||Conselho útil sobre uma ação planejada.|Conhecimento 4",
+"pt35": ""
+},
+"auxilio": {
+"e3": "Clr2|Enc|Padrão|Toque|V, G, FD|1 minuto/nível|Nenhum|+1 em ataques e contra medo, e 1d8 +1/nível PV temporários.|Bem 2, Sorte 2",
+"pt35": ""
+},
+"alarme": {
+"e3": "Brd1 Rgr1 FM1|Abj|Padrão|Curto (7,5 m +1,5 m/2 níveis)|V, G, F/FD|2 horas/nível (D)|Nenhum|Área de 6 m avisa quando alguém entra.|",
+"pt35": ""
+},
+"alterar-forma": {
+"e3": "Drd9 FM9|Tra|Padrão|Pessoal|V, G, F|10 minutos/nível (D)|Nenhum|Vira qualquer criatura e troca de forma uma vez por rodada.|Animal 9",
+"pt35": ""
+},
+"alterar-se": {
+"e3": "Brd2 FM2|Tra|Padrão|Pessoal|V, G|10 minutos/nível (D) O conjurador assume a forma de uma criatura do mesmo tipo que o seu (como humanóide ou besta mágica). A nova forma deve pertencer, no máximo, a uma categoria de tamanho superior ao tamanho normal do conjurador. O máximo de DV da forma assumida equivale ao nível de conjurador do alvo, limitado 5 DV Ele é capaz de se transformar num membro da sua própria raça ou em si mesmo. O conjurador conserva seus valores de habilidade, classe, nível, pontos de vida, tendência, bônus base de ataque, bônus base de resistência, ataques e qualidades||Assume a forma de uma criatura parecida.|",
+"pt35": ""
+},
+"ampliar-plantas": {
+"e3": "Drd3 Rgr3|Tra|Padrão|Veja texto Alvos ou Área: Veja texto|V, G, FD|Instantânea|Nenhum|Plantas crescem densas ou mais produtivas.|Planta 3",
+"pt35": ""
+},
+"animar-objetos": {
+"e3": "Brd6 Clr6|Tra|Padrão|Médio (30 m + 3 m/nível)|V, G|1 rodada/nível|Nenhum|Objetos atacam seus inimigos.|Caos 6",
+"pt35": ""
+},
+"aprisionamento": {
+"e3": "FM9|Abj|Padrão|Toque|V, G|Instantânea|Vontade anula; veja texto|Prende a criatura sob a terra.|",
+"pt35": ""
+},
+"area-escorregadia": {
+"e3": "Brd1 FM1|Con|Padrão|Curto (7,5 m + 1,5 m/2 níveis) Alvos ou Área: Um objeto ou um quadrado de 3 metros|V, G, M|1 rodada/nível (D)|Veja texto|Torna uma área ou objeto de 3 m escorregadio.|",
+"pt35": ""
+},
+"arca-secreta-de-leomund": {
+"e3": "FM5|Con|10 minutos|Veja texto|V, G, F|Sessenta dias ou até ser dissipada|Nenhum|Esconde um baú caro no Plano Etéreo.|",
+"pt35": ""
+},
+"shillelagh": {
+"e3": "Drd1|Tra|Padrão|Toque|V, G, FD|1 minuto/nível|Vontade anula (objeto)|Clava/bordão vira arma +1 com dano de duas categorias maior.|",
+"pt35": "Arma Abençoada"
+},
+"arma-espiritual": {
+"e3": "Clr2|Evo|Padrão|Médio (30 metros + 3 metros/nível)|V, G, FD|1 rodada/nível (D)|Nenhum|Arma de energia ataca com seu BBA: 1d8 +1 a cada 3 níveis.|Guerra 2",
+"pt35": ""
+},
+"arma-magica": {
+"e3": "Clr1 Pal1 FM1|Tra|Padrão|Toque|V, G, FD|1 minuto/nível|Vontade anula (inofensiva, objeto)|Arma ganha +1 de melhoria.|Guerra 1",
+"pt35": ""
+},
+"armadura-arcana": {
+"e3": "FM1|Con|Padrão|Toque|V, G, F|1 hora/nível (D)|Vontade anula (inofensiva)|+4 de armadura na CA.|",
+"pt35": ""
+},
+"arrombar": {
+"e3": "FM2|Tra|Padrão|Médio (30 metros + 3 metros/nível)|V|Instantânea; veja texto|Nenhum|Abre portas trancadas ou presas.|",
+"pt35": ""
+},
+"assassino-fantasmagorico": {
+"e3": "FM4|Ilu|Padrão|Médio (30 metros + 3 metros/nível)|V, G|Instantânea|Vontade desacredita (se interagir), então Fortitude parcial; veja texto Resistência á Magia: Sim O personagem cria uma imagem fantasmagórica da criatura mais temida que o alvo possa imaginar, sim- plesmente reunindo os medos do subconsciente em algo que o consciente seja capaz de visualizar a besta mais horrível para aquela vítima. Apenas o alvo da magia consegue enxergar o assassino fantasmagórico e o conju- rador distingue apenas uma forma sombria. Primeiro, a vitima realiza um teste de resistência de Vontade para|Medo mortal: Von, depois Fort ou morre (3d6 se passar).|",
+"pt35": ""
+},
+"ataque-certeiro": {
+"e3": "FM1|Adv|Padrão|Pessoal|V, F|Veja texto O personagem adquire uma intuição temporária do futuro imediato durante seu próximo ataque. Sua próxima jogada de ataque (se acontecer antes do final da próxima rodada) recebe +20 de bônus de intuição. Além disso, ele não será afetado pela chance de falha aplicada a ataques contra alvos camuflados. Foco: Uma pequena réplica de um alvo para arqueiros. Ataque Visual Necromancia [Mal] Nível: Brd 6, Fet/Mag 6||+20 de intuição no seu próximo ataque.|",
+"pt35": ""
+},
+"ataque-visual": {
+"e3": "Brd6 FM6|Nec|Padrão|Curto (7,5 m + 1,5 m/2 níveis)|V, G|1 rodada/três níveis (veja texto)|Fortitude anula|Alvo fica apavorado, enjoado ou em coma.|",
+"pt35": ""
+},
+"augurio": {
+"e3": "Clr2|Adv|1 minuto|Pessoal|V, G, M, F|Instantânea Um augúrio pode informar se uma ação em parti- cular trará resultados bons ou ruins no futuro imediato. Por exemplo, se um grupo está pensando em destruir um selo estranho que mantém um portal fechado, augúrio pode indicar se isso é uma boa idéia. A chance para receber uma resposta com algum significado é de 70% +1% por nível de conjurador (máximo de 90%); o Mestre faz o teste secretamente e pode determinar que uma pergunta é tão clara que o sucesso é automático (ou tão vaga que não há chance de sucesso). Se o augúrio funcionar, o clérigo recebe||Diz se uma ação será boa ou ruim.|",
+"pt35": ""
+},
+"aura-magica-de-nystul": {
+"e3": "Brd1 FM1|Ilu|Padrão|Toque|V, G, F|Um dia/nível (D)|Nenhum; veja texto|Altera a aura mágica de um item.|Magia 1",
+"pt35": ""
+},
+"aura-sagrada": {
+"e3": "Clr8|Abj|Padrão||V, G, F|1 rodada/nível (D)|Veja texto|+4 na CA, +4 em resistências, RM 25 contra o mal.|Bem 8",
+"pt35": ""
+},
+"auxilio-divino": {
+"e3": "Clr1 Pal1|Evo|Padrão|Curto (7,5 m + 1,5 m/2 níveis)|V, G, F|1 minuto Invocando a força e a sabedoria de sua divindade, o personagem recebe +1 de bônus de sorte para joga- das de ataque e dano a cada três níveis de conjurador (mínimo +1, máximo +6). O bônus não se aplica ao dano causado por magias. Banimento Abjuração Nível: Clr 6, Fet/Mag 7||+1 de sorte em ataque e dano a cada 3 níveis (máx. +3).|",
+"pt35": ""
+},
+"banimento": {
+"e3": "Clr6 FM7|Abj|Padrão|Curto (7,5 m + 1,5 m/2 níveis)|V, G, F|Instantânea|Vontade anula|Expulsa 2 DV/nível de criaturas extraplanares.|",
+"pt35": ""
+},
+"banquete-dos-herois": {
+"e3": "Brd6 Clr6|Con|10 minutos|Curto (7,5 m + 1,5 m/2 níveis)|V, G, FD|1 hora mais 12 horas; veja texto|Nenhum|Banquete: cura, +1 em ataques, imunidade a medo e veneno.|",
+"pt35": ""
+},
+"barreira-de-laminas": {
+"e3": "Clr6|Evo|Padrão|Médio (30 m + 3 m/nível)|V, G|1 min/nível (D)|Reflexos para reduzir à metade ou evita (veja texto)|Muralha de lâminas causa 1d6/nível.|Bem 6, Guerra 6",
+"pt35": ""
+},
+"bencao": {
+"e3": "Clr1 Pal1|Enc|Padrão|15 m|V, G, FD|1 minuto/nível|Nenhum|Aliados ganham +1 de moral em ataques e contra medo.|",
+"pt35": ""
+},
+"boca-encantada": {
+"e3": "FM2|Ilu|Padrão|Curto (7,5 m + 1,5 m/2 níveis)|V, G, M|Permanente até ser dissipada.|Vontade anula (objeto)|Objeto fala uma vez quando ativado.|",
+"pt35": ""
+},
+"bola-de-fogo": {
+"e3": "FM3|Evo|Padrão|Longo (120 m + 12 m/nível)|V, G, M|Instantânea|Reflexos para reduzir á metade|1d6 de fogo por nível (máx. 10d6) em raio de 6 m.|",
+"pt35": ""
+},
+"bola-de-fogo-controlavel": {
+"e3": "FM7|Evo||||Até 5 rodadas (veja texto) Similar a bola de fogo, mas esta magia é mais poderosa e pode ser detonada até cinco rodadas depois que a magia foi conjurada. A explosão de fogo causa 1d6 pontos de dano de fogo por nível de conjurador (máximo 20d6). A pedra brilhante criada por esta magia pode detonar imediatamente se o conjurador desejar, mas é possível determinar um adiamento de até 5 rodadas. É preciso decidir o período de adiamento ao completar a conjuração, sendo impossível alterar essa decisão, a menos que alguém arremesse a pedra (veja a seguir). Se decidir pelo adiamento, a pedra brilhante ficará no local até detonar. Uma criatura seria capaz de apanhar a pedra e arremessá-la, como uma arma de arremesso (incremento de distância de 3 m). Se uma criatura tocar||1d6/nível de fogo (máx. 20d6); pode atrasar a explosão até 5 rodadas.|",
+"pt35": ""
+},
+"bom-fruto": {
+"e3": "Drd1|Tra|Padrão|toque|V, G, FD|Um dia/nível|Nenhum|2d4 frutas; cada uma cura 1 PV e alimenta.|",
+"pt35": ""
+},
+"andar-na-agua": {
+"e3": "Clr3 Rgr3|Tra|Padrão|Toque|V, G, FD|10 minutos/nível (D)|Vontade anula (inofensiva)|Alvos andam sobre a água como se fosse chão.|",
+"pt35": "Caminhar na Água"
+},
+"caminhar-em-arvores": {
+"e3": "Drd5 Rgr4|Con|Padrão|Pessoal|V, G, FD|1 hora/nível ou até ser gasta; veja texto O personagem adquire a habilidade de entrar em árvores e deslocar-se entre o interior delas. A primeira árvore que ele entra e todas as outras devem ser da mesma espécie, estar vivas e possuir um diâmetro igual ou maior que a cintura do conjurador. Ao entrar em um carvalho (por exemplo), ele saberá instantaneamente a localização de todos os outros carvalhos dentro do alcance da magia (veja a seguir) e pode escolher sair em outro local ou simplesmente sair da árvore onde está. Pode-se escolher qualquer árvore do tipo apropriado dentro da distância do transporte, conforme indicado||Passa de uma árvore para outra a longa distância.|",
+"pt35": ""
+},
+"caminhar-no-vento": {
+"e3": "Clr6 Drd7|Tra|Padrão|Toque|V, G, FD|1 hora/nível (D); veja texto|Nenhum e Vontade anula (inofensiva)|Você e aliados viram vapor e viajam rápido.|",
+"pt35": ""
+},
+"campo-antimagia": {
+"e3": "Clr8 FM6|Abj|Padrão|3 m|V, G, M/FD|10 minutos/nível (D)|Nenhum|Anula magia a até 3 m.|Magia 6, Proteção 6",
+"pt35": ""
+},
+"cao-fiel-de-mordenkainen": {
+"e3": "FM5|Con|Padrão|Curto (7,5 m + 1,5 m/2 níveis)|V, G, M|1 hora/nível do conjurador ou até ser descarregado, então 1 rodada/nível do conjurador, veja texto|Nenhum|Cão fantasmagórico vigia, late e morde.|",
+"pt35": ""
+},
+"carne-para-pedra": {
+"e3": "FM6|Tra|Padrão|Médio (30 metros + 3 metros/nível)|V, G, M|Instantânea|Fortitude anula|Transforma o alvo numa estátua.|",
+"pt35": ""
+},
+"cegueira-surdez": {
+"e3": "Brd2 Clr3 FM2|Nec|Padrão|Médio (30 m + 3 m/nível)|V|Permanente (D)|Fortitude anula|Deixa o alvo cego ou surdo (Fort anula).|",
+"pt35": ""
+},
+"chama-continua": {
+"e3": "Clr3 FM2|Evo|Padrão|Toque|V, G, M|Permanente|Nenhum|Faz uma tocha permanente e sem calor.|",
+"pt35": ""
+},
+"chuva-de-meteoros": {
+"e3": "FM9|Evo|Padrão|Longo (120 m + 12 m/nível)|V, G|Instantânea|Nenhum ou Reflexos para reduzir à metade; veja texto|Quatro esferas: 2d6 de impacto + 6d6 de fogo cada.|",
+"pt35": ""
+},
+"circulo-magico": {
+"e3": "Clr3 Pal3 FM3|Abj|Padrão|Toque|V, G, M/FD|10 minutos/nível|Vontade anula (inofensiva)|Proteção contra o Mal num raio de 3 m (ou prisão).|Bem 3",
+"pt35": "Círculo Mágico Contra o Mal"
+},
+"circulo-da-morte": {
+"e3": "FM6|Nec|Padrão|Médio (30 m + 3 m/nível)|V, G, M|Instantânea|Fortitude anula|Mata 1d4/nível DV de criaturas.|",
+"pt35": ""
+},
+"circulo-de-teletransporte": {
+"e3": "FM9|Con|10 minutos|0 metros|V, M|10 minutos/nível (D)|Nenhum|Círculo teleporta quem pisar nele.|",
+"pt35": ""
+},
+"clarividencia": {
+"e3": "Brd3 FM3|Adv|10 minutos|Longo (120 m + 12 m/nível)|V, G, F/FD|1 minuto/nível (D)|Nenhum|Vê ou ouve um lugar distante.|Conhecimento 3",
+"pt35": "Clariaudiência/Clarividência"
+},
+"clone": {
+"e3": "FM8|Nec|10 minutos|0 m|V, G, M, F|Instantânea|Nenhum|Duplicata desperta quando o original morre.|",
+"pt35": ""
+},
+"coluna-de-chamas": {
+"e3": "Clr5 Drd4|Evo|Padrão|Médio (30 metros + 3 metros/nível)|V, G, FD|Instantânea|Reflexos para reduzir à metade|1d6 por nível (máx. 15d6), metade fogo, metade divino.|Sol 5, Guerra 5",
+"pt35": ""
+},
+"fabricar": {
+"e3": "FM5|Tra|Veja texto|Curto (7,5 metros +1,5 metro/2 níveis)|V, G, M|Instantânea|Nenhum|Transforma matéria-prima em objetos prontos.|",
+"pt35": "Compor"
+},
+"compreender-idiomas": {
+"e3": "Brd1 Clr1 FM1|Adv|l ação padrão|Pessoal|V, G M/FD|10 minutos/nível O conjurador pode entender as palavras pronun- ciadas por uma criatura ou ler uma mensagem escrita num idioma incompreensível. Em ambos os casos, é necessário tocar o objeto ou a criatura. Entretanto, a habilidade de ler não assegura a compreensão do material, simplesmente seu sentido literal. Note que a magia também não permite escrever ou comunicar-se usando uma linguagem desconhecida. É possível ler uma página (250 palavras) por minu- to. Os escritos mágicos não podem ser decifrados, mas torna-se evidente que são inscrições arcanas ou divinas.||Entende idiomas falados e escritos (não fala).|",
+"pt35": ""
+},
+"comunhao": {
+"e3": "Clr5|Adv|10 minutos|Pessoal|V, G, M, FD, XP|1 rodada/nível O conjurador pode contatar seu deus – ou seus agentes dele – e fazer indagações possíveis de serem respondidas com sim ou não (um clérigo sem divindade específica contata um deus filosoficamente aliado). É possível fazer uma pergunta por nível de conjurador. As respostas são dadas de acordo com o conhecimento do deus, “Indeterminado” é uma resposta aceitável, pois os seres poderosos dos Planos Exteriores não são necessariamente oniscientes. Quando uma resposta de uma palavra não for suficiente ou contrária aos interesses do deus, o Mestre pode substituí-la por uma||Uma pergunta de sim ou não por nível.|",
+"pt35": ""
+},
+"comunhao-com-a-natureza": {
+"e3": "Drd5 Rgr4|Adv|10 minutos|Pessoal|V, G|Instantânea O personagem se une com a natureza e obtém informações sobre a região ao seu redor É possível des- cobrir até três fatos sobre os seguintes temas: o terreno, as plantas, os minerais, os cursos d’água, a população, os animais em geral, a presença de criaturas, a presença de criaturas antinaturais poderosas ou o estado geral daquele ambiente natural. Por exemplo, o conjurador poderia determinar a localização de qualquer morto- vivo poderoso, a localização de todas as grandes fontes de água pura e a localização de qualquer construção (registradas como pontos cegos).||Aprende sobre o terreno por 1,5 km/nível.|Animal 5",
+"pt35": ""
+},
+"cone-de-frio": {
+"e3": "FM5|Evo|Padrão|18 m|V, G, M/FD|Instantânea|Reflexos para reduzir à metade|1d6 de frio por nível (máx. 15d6).|Água 6",
+"pt35": "Cone Glacial"
+},
+"confusao": {
+"e3": "Brd3 FM4|Enc|Padrão|Médio (30 m + 3 m/nível)|V, G, M/FD|1 rodada/nível|Vontade anula|Criaturas num raio de 4,5 m agem ao acaso.|Enganação 4",
+"pt35": ""
+},
+"consertar": {
+"e3": "Brd0 Clr0 Drd0 FM0|Tra|Padrão|3 metros|V, G|Instantânea|Vontade anula (inofensiva, objeto)|Repara pequenas quebras em objetos.|",
+"pt35": ""
+},
+"enredar": {
+"e3": "Drd1 Rgr1|Tra|Padrão|Longo (120 m + 12 m/nível)|V, G, FD|1 min./nível (D)|Reflexos parcial (veja texto)|Plantas prendem criaturas num raio de 12 m.|Planta 1",
+"pt35": ""
+},
+"contato-extraplanar": {
+"e3": "FM5|Adv|10 minutos|Pessoal|V|Concentração O personagem envia sua mente para outro plano de existência (um Plano Elemental ou qualquer outro plano remoto), com o objetivo de obter informação e conselho dos poderes encontrados lá (veja a tabela para as possíveis conseqüências e resultados dessa tentativa). Os poderes respondem em uma linguagem inteligível, mas como não apreciam esse tipo de contato, concede- rão apenas respostas curtas e breves. O Mestre responde a todas as questões com “sim”, “não”, “talvez”, “nunca”, “irrelevante” ou qualquer outra resposta de apenas uma palavra. O personagem deve se concentrar para susten-||Faz perguntas a uma entidade de outro plano.|",
+"pt35": "Contato Extra-Planar"
+},
+"contingencia": {
+"e3": "FM6|Evo|Ao menos 10 minutos (veja texto)|Pessoal|V, G, Mf F|1 dia/nível (D) ou até ser descarregada O personagem é capaz de conjurar outra magia sobre si mesmo, ativando-a sob alguma condição pré- determinada durante a execução de contingência. A magia latente é conjurada no mesmo momento que a contingência. O tempo de execução de 10 minutos é o mínimo para as duas magias; se a magia latente tiver um tempo de execução superior a 10 minutos, consi- dere esse tempo. A magia latente de uma contingência precisa afetar o conjurador (queda suave, levitação, vôo, teletransporte e similares) e o nível da magia não pode||Prepara uma magia para disparar sozinha numa condição.|",
+"pt35": ""
+},
+"controlar-a-agua": {
+"e3": "Clr4 Drd4 FM6|Tra|Padrão|Longo (120 m + 12 m/nível)|V, G, M/FD|10 minutos/nível|Nenhum (veja texto)|Eleva ou abaixa massas de água.|Água 4",
+"pt35": "Controlar Água"
+},
+"controlar-o-clima": {
+"e3": "Clr7 Drd7 FM6|Tra|10 minutos (veja texto)|3 km|V, G|4d12 horas (veja texto)|Nenhum|Muda o clima local.|Ar 7",
+"pt35": ""
+},
+"invocacao-instantanea-de-drawmij": {
+"e3": "FM7|Con|Padrão|Veja texto|V, G, M|Permanente até ser descarregada|Nenhum|Um objeto preparado aparece na sua mão.|",
+"pt35": "Convocação Instantânea de Drawmij, A"
+},
+"invocar-relampago": {
+"e3": "Drd3|Evo|1 rodada|Médio (30 m + 3 m/nível)|V, G|1 min/nível|Reflexos para reduzir à|Um raio de 3d6 por rodada (até 1 por nível, máx. 10).|",
+"pt35": ""
+},
+"corrente-de-relampagos": {
+"e3": "FM6|Evo|Padrão|Longo (120 m + 12 m/nível)|V, G, F|Instantânea|Reflexos para reduzir à metade|1d6/nível (máx. 20d6) no alvo; metade em um alvo extra por nível.|Ar 6",
+"pt35": ""
+},
+"crescer-espinhos": {
+"e3": "Drd3 Rgr2|Tra|Padrão|Médio (30 metros + 3 metros/nível)|V, G, FD|1 hora/nível (D)|Reflexos parcial|Vegetação causa 1d4 de dano a quem passar e pode reduzir o deslocamento.|",
+"pt35": ""
+},
+"criar-agua": {
+"e3": "Clr0 Drd0 Pal1|Con|Padrão|Curto (7,5 m + 1,5 m/2 níveis)|V, G|Instantânea|Nenhum|Cria 8 litros de água por nível.|",
+"pt35": "Criar Água"
+},
+"criar-alimentos": {
+"e3": "Clr3|Con|10 minutos|Curto (7,5 m + 1,5 m/2 níveis)|V, G|24 horas (veja texto)|Nenhum|Alimenta três humanoides (ou um cavalo) por nível.|",
+"pt35": ""
+},
+"produzir-chama": {
+"e3": "Drd1|Evo|Padrão|0 metro|V, G|1 minuto/nível (D)|Nenhum|Chama na mão: toque ou arremesso causa 1d6 +1/nível (máx. +5).|Fogo 2",
+"pt35": ""
+},
+"criar-mortos-vivos": {
+"e3": "Clr6 FM6|Nec|1 hora|Curto (7,5 m + 1,5 m/2 níveis)|V, G, M|Instantânea|Nenhum|Cria carniçais, lívidos, múmias ou mohrgs.|Morte 6, Mal 6",
+"pt35": ""
+},
+"animar-mortos": {
+"e3": "Clr3 FM4|Nec|Padrão|Toque|V, G, M|Instantânea|Nenhum|Cria mortos-vivos, até 2 DV por nível (ônix).|Morte 3",
+"pt35": "Criar Mortos-Vivos Menor"
+},
+"criar-passagem": {
+"e3": "FM5|Tra|Padrão|Toque|V, G, M|1 hora/nível (D)|Nenhum|Abre uma passagem em paredes de madeira ou pedra.|",
+"pt35": "Criar Passagens"
+},
+"prisao-de-energia": {
+"e3": "FM7|Evo|Padrão|Curto (7,5 m + 1,5 m/2 níveis)|V S, M|2 horas/nível (D)|Nenhum|Cubo ou jaula de energia prende criaturas.|",
+"pt35": "Cubo de Energia"
+},
+"cupula-antivida": {
+"e3": "Clr6 Drd6|Abj|1 rodada|3 m|V, G, FD|10 minutos/nível (D)|Nenhum|Barreira de 3 m impede criaturas vivas.|Animal 6",
+"pt35": "Barreira Antivida"
+},
+"curar": {
+"e3": "Clr6 Drd7|Con|Padrão|Toque|V, G|Instantânea|Vontade anula (inofensiva)|Cura 10 PV por nível (máx. 150) e várias condições.|Cura 6",
+"pt35": ""
+},
+"cura-completa-em-massa": {
+"e3": "Clr9|Con|Padrão|Curto (7,5 m + 1,5 m/2 níveis)|V, G|Instantânea|Vontade anula (inofensiva)|Como cura completa, em várias criaturas.|Cura 9",
+"pt35": ""
+},
+"curar-criticos": {
+"e3": "Brd4 Clr4 Drd5|Con|Padrão|Toque|V, G|Instantânea|Vontade metade (inofensi- va) (veja texto)|Cura 4d8 +1/nível (máx. +20).|Cura 4",
+"pt35": ""
+},
+"curar-graves": {
+"e3": "Brd3 Clr3 Drd4 Pal4 Rgr4|Con|Padrão|Toque|V, G|Instantânea|Vontade metade (inofensi- va) (veja texto)|Cura 3d8 +1/nível (máx. +15).|Cura 3",
+"pt35": ""
+},
+"curar-ferimentos": {
+"e3": "Brd1 Clr1 Drd1 Pal1 Rgr2|Con|Padrão|Toque|V, G|Instantânea|Vontade metade (inofensi- va) (veja texto)|Curar Ferimentos Leves: 1d8 +1/nível (máx. +5). Fere mortos-vivos.|Cura 1",
+"pt35": "Curar Ferimentos Leves"
+},
+"curar-massa": {
+"e3": "Brd5 Clr5 Drd6|Con|Padrão|Curto|V, G|Instantânea|Vontade metade (inofensi- va) ou Vontade metade (veja texto)|Leves em massa: 1 alvo/nível cura 1d8 +1/nível (máx. +25).|Cura 5",
+"pt35": "Curar Ferimentos Leves em Massa"
+},
+"curar-ferimentos-minimos": {
+"e3": "Clr0 Drd0|Con|Padrão|Toque|V, G|Instantânea|Vontade metade (inofensi- va) (veja texto)|Cura 1 PV.|",
+"pt35": ""
+},
+"curar-moderados": {
+"e3": "Brd2 Clr2 Drd3 Pal3 Rgr3|Con|Padrão|Toque|V, G|Instantânea|Vontade metade (inofensi- va) (veja texto)|Cura 2d8 +1/nível (máx. +10).|Cura 2",
+"pt35": ""
+},
+"danca-irresistivel-de-otto": {
+"e3": "Brd6 FM8|Enc|Padrão|Toque|V|1d4+l rodadas|Nenhum|Força o alvo a dançar.|",
+"pt35": ""
+},
+"dedo-da-morte": {
+"e3": "Drd8 FM7|Nec|Padrão|Curto (7,5 m + 1,5 m/2 níveis)|V, G|Instantânea|Fortitude parcial|Mata o alvo; se passar, 3d6 +1/nível.|",
+"pt35": ""
+},
+"repouso-tranquilo": {
+"e3": "Clr2 FM3|Nec|Padrão|Toque|V, G, M/FD|Um dia/nível|Vontade anula (objeto)|Preserva um cadáver.|",
+"pt35": "Descanso Tranqüilo"
+},
+"desejo": {
+"e3": "FM9|Uni|Padrão|Veja texto Alvos, Efeito ou Área: Veja texto|V, XP|Veja texto|Veja texto|Altera a realidade; custa 5.000 XP.|",
+"pt35": ""
+},
+"desintegrar": {
+"e3": "FM6|Tra|Padrão|Médio (30 m + 3 m/nível)|V, G, M/FD|Instantânea|Fortitude parcial (objeto)|Raio: 2d6 por nível (máx. 40d6); 5d6 se passar.|Destruição 7",
+"pt35": ""
+},
+"despedacar": {
+"e3": "Brd2 Clr2|Evo||||||O som quebra objetos ou causa 1d6/nível a criatura cristalina.|Caos 2, Destruição 2",
+"pt35": ""
+},
+"despertar": {
+"e3": "Drd5|Tra|24 horas|Toque|V, G, FD, XP|Instantânea|Vontade anula|Animal ou árvore ganha inteligência.|",
+"pt35": ""
+},
+"despistar": {
+"e3": "Brd5 FM6|Ilu|Padrão|Curto (7,5 m + 1,5 m/2 níveis) Alvos/Efeito: Você/uma duplicata ilusória|G|1 rodada/nível (D) e concentração + 3 rodadas; veja texto|Nenhum ou Vontade desacredita (se interagir); veja texto|Você fica invisível e cria uma cópia ilusória.|sorte 6, Enganação 6",
+"pt35": ""
+},
+"detectar-magia": {
+"e3": "Brd0 Clr0 Drd0 FM0|Uni|Padrão|18 m|V, G|Concentração, até 1 min./nível (D)|Nenhum|Detecta auras mágicas; em 3 rodadas, intensidade e escola.|",
+"pt35": ""
+},
+"detectar-pensamentos": {
+"e3": "Brd2 FM2|Adv|Padrão|18 m|V, G, F/F D|Concentração, até 1 min./nível (D)|Vontade anula (veja texto)|Lê pensamentos superficiais.|Conhecimento 2",
+"pt35": ""
+},
+"dificultar-deteccao": {
+"e3": "Rgr4 FM3|Abj|Padrão|Toque|V, G, M|1 hora/nível|Vontade anula (inofensiva, objeto)|Esconde o alvo de adivinhação e vidência.|Enganação 3",
+"pt35": ""
+},
+"disco-flutuante": {
+"e3": "FM1|Evo|Padrão|Curto (7,5 metros + 1,5 metro/2 níveis)|V, G, M|1 hora/nível|Nenhum|Disco carrega 50 kg por nível.|",
+"pt35": ""
+},
+"dissipar-magia": {
+"e3": "Brd3 Clr3 Drd4 Pal3 FM3|Abj|Padrão|Médio (30 m + 3 m/nível) Alvo ou Área: 1 conjurador, 1 criatura ou 1 objeto; ou explosão de 6 m de raio|V, G|Instantânea|Nenhum|Teste de dissipar: d20 + nível (máx. +10) contra 11 + nível do conjurador.|Magia 3",
+"pt35": ""
+},
+"prejudicar": {
+"e3": "Clr6|Nec|Padrão|Toque|V, G|Instantânea|Vontade para reduzir à metade; veja texto|10 de dano por nível (máx. 150).|Destruição 6",
+"pt35": ""
+},
+"dominar-monstro": {
+"e3": "FM9|Enc|1 rodada|Curto (7,5 m + 1,5 m/2 níveis)|V, G|1 dia/nível|Vontade anula|Como dominar pessoa, mas em qualquer criatura.|",
+"pt35": ""
+},
+"dominar-pessoa": {
+"e3": "Brd4 FM5|Enc|1 rodada|Curto (7,5 m + 1,5 m/2 níveis)|V, G|1 dia/nível|Vontade anula|Controle telepático de um humanoide.|",
+"pt35": ""
+},
+"encarnacao-fantasmagorica": {
+"e3": "FM9|Ilu|Padrão|Médio (30 metros + 3 metros/nível)|V, G|Instantânea|Vontade desacredita (se interagir), então Fortitude parcial; veja texto Resistência á Magia: Sim O personagem cria uma imagem fantasmagórica da criatura mais temida que o alvo possa imaginar, sim- plesmente reunindo os medos do subconsciente em algo que o consciente seja capaz de visualizar a besta mais horrível para aquela vítima. Apenas o alvo da magia consegue enxergar o assassino fantasmagórico e o conju- rador distingue apenas uma forma sombria. Primeiro, a vitima realiza um teste de resistência de Vontade para|Como assassino fantasmagórico, mas em vários alvos.|",
+"pt35": ""
+},
+"encontrar-armadilhas": {
+"e3": "Clr2|Adv|Padrão|Pessoal|V, G|1 minuto/nível O personagem adquire uma intuição sobre o funcionamento de armadilhas. Ele pode usar a perícia Procurar para detectar armadilhas como um ladino. Além disso, ele recebe um bônus de intuição equivalente à metade do seu nível de conjurador (máximo +10) em testes de Procurar para encontrar armadilhas enquanto a magia permanecer ativa. Observe que encontrar armadilhas não concede a habilidade de desarmar as armadilhas encontradas. Encontrar o Caminho Adivinhação||Encontra armadilhas como um ladino.|",
+"pt35": ""
+},
+"encontrar-o-caminho": {
+"e3": "Brd6 Clr6 Drd6|Adv|3 rodadas|Pessoal ou toque|V, G, F|10 minutos/nível|Nenhum ou Vontade anula (inofensiva)|Mostra o caminho mais direto até um lugar.|Conhecimento 6, Viagem 6",
+"pt35": ""
+},
+"enfeiticar-pessoa": {
+"e3": "Brd1 FM1|Enc|Padrão|Curto (7,5 m + 1,5 m/2 níveis)|V, G|1 hora/nível|Vontade anula|Humanoide te trata como amigo de confiança.|",
+"pt35": ""
+},
+"enfraquecer-intelecto": {
+"e3": "FM5|Enc|l ação padrão|Médio (30 metros + 3 metros/nível)|V, G, M|Instantânea|Vontade anula; veja texto|INT e CAR do alvo caem para 1.|",
+"pt35": "Enfraquecer o Intelecto"
+},
+"enviar-mensagem": {
+"e3": "Clr4 FM5|Evo|10 minutos|Veja texto|V, G, M/FD|1 rodada; veja texto|Nenhum|Mensagem de 25 palavras a qualquer criatura conhecida.|",
+"pt35": ""
+},
+"escrita-ilusoria": {
+"e3": "Brd3 FM3|Ilu|1 minuto ou mais; veja texto|Toque|V, G, M|Um dia/nível (D)|Vontade anula; veja texto|Só o leitor certo entende a mensagem.|",
+"pt35": ""
+},
+"escudo-arcano": {
+"e3": "FM1|Abj|Padrão|Pessoal|V, G|1 minuto/nível (D) O escudo arcano cria um disco de força invisível e móvel do tamanho de um escudo de corpo, que flutua na frente do personagem. Ele anula ataques de mísseis mágicos que visem o conjurador. O disco também concede +4 de bônus de escudo na CA. Esse bônus é aplicado contra ataques de toque incorpóreos, desde que sejam provenientes de efeitos de energia. O escudo arcano não aplica penalidade de armadura ou chance de falha de magia arcana. Diferente do escudo de corpo normal, o personagem não é capaz de usar a magia escudo arcano como cobertura.||+4 de escudo na CA e bloqueia Mísseis Mágicos.|",
+"pt35": ""
+},
+"escudo-da-fe": {
+"e3": "Clr1|Abj|Padrão|Toque|V, G, M|1 minuto/nível|Vontade anula (inofensiva)|+2 de deflexão na CA (+1 a cada 6 níveis, máx. +5).|",
+"pt35": ""
+},
+"escudo-de-fogo": {
+"e3": "FM4|Evo|Padrão|Pessoal|V, G, M/FD|1 rodada/nível (D)||Quem te bate sofre dano; você resiste a fogo ou frio.|Fogo 5, Sol 4",
+"pt35": ""
+},
+"escuridao": {
+"e3": "Brd2 Clr2 FM2|Evo||||||Objeto irradia escuridão (camuflagem) em 6 m.|",
+"pt35": ""
+},
+"esfera-flamejante": {
+"e3": "Drd2 FM2|Evo|Padrão|Médio (30 metros + 3 metros/nível)|V, G, M/FD|1 rodada/nível|Reflexos anula|Bola rola 9 m por rodada: 2d6 de fogo.|",
+"pt35": ""
+},
+"esfera-resiliente-de-otiluke": {
+"e3": "FM4|Evo|l ação padrão|Curto (7,5 metros + 1,5 metro/2 níveis)|V, G, M|1 minuto/nível (D)|Reflexos anula|Globo de energia prende uma criatura.|",
+"pt35": ""
+},
+"espada-de-mordenkainen": {
+"e3": "FM7|Evo|Padrão|Curto (7,5 m + 1,5 m/2 níveis)|V, G, F|1 rodada/nível (D)|Nenhum|Espada de energia ataca sozinha.|",
+"pt35": ""
+},
+"esquentar-metal": {
+"e3": "Drd2|Tra|Padrão|Curto (7,5 metros + 1,5 metro/2 níveis)|V, G, FD|7 rodadas|Vontade anula (objeto)|Metal fica quente e causa dano a quem tocar.|Sol 2",
+"pt35": ""
+},
+"explosao-solar": {
+"e3": "Drd8 FM8|Evo|Padrão|Longo (120 m + 12 m/nível)|V, G, M/FD|Instantânea|Reflexos parcial (veja texto)|Cega e causa 6d6 (1d6/nível a mortos-vivos).|Sol 8",
+"pt35": ""
+},
+"falar-com-animais": {
+"e3": "Brd3 Drd1 Rgr1|Adv|Padrão|Pessoal|V, G|1 minuto/nível O personagem é capaz de compreender e se comu- nicar com animais. Ele é capaz de formular questões e receber informações dos animais, apesar da magia não os tornar mais amigáveis ou cooperativos que o normal. Além disso, os animais agressivos ou astutos são tensos e evasivos, enquanto os animais simplórios podem fazer comentários sem sentido. Se o animal for amigável, poderá realizar algum favor ou servir o personagem (determinado pelo Mestre). Falar com os Mortos Necromancia [Dependente de Idioma]||Conversa com animais.|",
+"pt35": ""
+},
+"falar-com-mortos": {
+"e3": "Clr3|Nec|10 minutos|3 metros|V, G, FD|1 minuto/nível|Vontade anula; veja texto|Cadáver responde 1 pergunta a cada 2 níveis.|",
+"pt35": ""
+},
+"falar-com-plantas": {
+"e3": "Brd4 Drd3 Rgr2|Adv|Padrão|Pessoal|V, G|1 minuto/nível O personagem é capaz de compreender e co- municar-se com plantas, incluindo plantas normais e criaturas planta. Ele consegue formular perguntas e receber respostas, O senso normal que uma planta possui de seus arredores é limitado, então ela não poderá fornecer (ou reconhecer) descrições físicas detalhadas de criaturas ou responder perguntas sobre eventos que ocorreram longe de seus arredores. A magia não torna as criaturas planta mais ami- gáveis ou cooperativas que o normal. Além disso, as criaturas planta agressivas ou astutas são tensas e eva-||Conversa com plantas e criaturas vegetais.|",
+"pt35": ""
+},
+"flecha-acida": {
+"e3": "FM2|Con|Padrão|Longo (120 m + 12 m/nível)|V, G, M, F|1 rodada + 1 rodada a cada três níveis|Nenhum|Toque à distância: 2d4 de ácido por rodada.|",
+"pt35": ""
+},
+"fogo-das-fadas": {
+"e3": "Drd1|Evo|Padrão|Longo (120 metros + 12 metros/nível)|V, G, FD|1 minuto/nível (D)|Nenhum|Contorna criaturas de luz, anulando nublar, invisibilidade e afins.|",
+"pt35": ""
+},
+"aprimorar-atributo": {
+"e3": "Clr2 Drd2 Pal2 FM2|Tra|Padrão|Toque|V, G, M/F D|1 min/nível|Vontade anula (inofensiva)|+4 de aprimoramento em FOR (há versões para os outros atributos).|Força 2",
+"pt35": "Força do Touro"
+},
+"formas-animais": {
+"e3": "Drd8|Tra|Padrão|Curto (7,5 m + 1,5 m/2 níveis)|V, G, FD|1 hora/nível (D)|Nenhum (veja texto)|Uma criatura aliada por nível vira animal.|Animal 7",
+"pt35": "Forma Animal"
+},
+"forma-eterea": {
+"e3": "Clr9 FM9|Tra|Padrão|Toque (veja texto)|V, G|1 minuto/nível (D)||Viaja para o Plano Etéreo com aliados.|",
+"pt35": ""
+},
+"forma-gasosa": {
+"e3": "Brd3 FM3|Tra|Padrão|Toque|G, M/FD|2 minutos/nível (D)|Nenhum|Alvo vira névoa e voa lentamente.|Ar 3",
+"pt35": ""
+},
+"globo-de-invulnerabilidade": {
+"e3": "FM6|Abj||||||Barra magias de 4º nível ou menor.|",
+"pt35": ""
+},
+"globos-de-luz": {
+"e3": "Brd0 FM0|Evo|Padrão|Médio (30 m + 3 m/nível)|V, G|1 minuto (D)|Nenhum|Até quatro luzes (como tochas) que você move.|",
+"pt35": ""
+},
+"heroismo": {
+"e3": "Brd2 FM3|Enc|Padrão|Toque|V, G|10 minutos/nível|Vontade anula (objeto)|+2 em ataques, resistências e perícias.|",
+"pt35": ""
+},
+"identificar": {
+"e3": "Brd1 FM1|Adv|1 hora|Toque|V, G, M/FD|Instantânea|Nenhum|Revela as propriedades de um item mágico.|Magia 2",
+"pt35": ""
+},
+"idiomas": {
+"e3": "Brd2 Clr4 FM3|Adv|Padrão|Toque|V, M/FD|10 minutos/nível|Vontade anula (inofensiva)|Fala qualquer idioma.|",
+"pt35": ""
+},
+"imagem-maior": {
+"e3": "Brd3 FM3|Ilu||||Concentração + 3 rodadas||Como imagem silenciosa, mas com som, cheiro e calor.|",
+"pt35": ""
+},
+"imobilizar-monstro": {
+"e3": "Brd4 FM5|Enc|Padrão|Médio (30 metros 4 3 metros/nível)|V, G, M/FD|1 rodada/nível (D), veja texto|Vontade anula, veja texto|Qualquer criatura fica paralisada.|Ordem 6",
+"pt35": ""
+},
+"imobilizar-pessoa": {
+"e3": "Brd2 Clr2 FM3|Enc|Padrão|Médio (30 metros 4 3 metros/nível)|V, G F/FD|1 rodada/nível (D), veja texto|Vontade anula, veja texto|Humanoide paralisado; novo teste a cada rodada.|",
+"pt35": ""
+},
+"infligir-ferimentos": {
+"e3": "Clr1|Nec|Padrão|Toque|V, G|Instantânea|Vontade metade|Infligir Ferimentos Leves: 1d8 +1/nível (máx. +5).|Destruição 1",
+"pt35": "Infligir Ferimentos Leves"
+},
+"inseto-gigante": {
+"e3": "Clr4 Drd4|Tra|Padrão|Curto (7,5 metros +1,5 metro/2 níveis)|V G, FD|1 minuto/nível|Nenhum|Transforma insetos em gigantes.|",
+"pt35": ""
+},
+"inverter-gravidade": {
+"e3": "Drd8 FM7|Tra|Padrão|Médio (30 metros + 3 metros/nível)|V, G, M/FD|1 rodada/nível (D)|Nenhum; veja texto|Inverte a gravidade numa área.|",
+"pt35": ""
+},
+"invisibilidade": {
+"e3": "Brd2 FM2|Ilu|Padrão|Pessoal ou toque|V, G, M/FD|1 minuto/nível (D)|Vontade anula (inofensiva) ou Vontade anula (inofensiva, objeto)|Alvo invisível até atacar.|Enganação 2",
+"pt35": ""
+},
+"invisibilidade-maior": {
+"e3": "Brd4 FM4|Ilu|Padrão|Pessoal ou toque|V, G|1 rodada /nível (D)|Vontade anula (inofensiva)|Invisível mesmo atacando.|",
+"pt35": ""
+},
+"labirinto": {
+"e3": "FM8|Con|Padrão|Curto (7,5 metros + 1,5 metro/2 ní- veis)|V, G|Veja texto|Nenhum|Alvo preso num labirinto extradimensional.|",
+"pt35": ""
+},
+"lamina-flamejante": {
+"e3": "Drd2|Evo|Padrão|0 metros|V, G, FD|1 minuto/nível (D)|Nenhum CAPÍTULO 11: MAGIAS 213 Um jato de chamas vermelhas à de 90 cm de comprimento surge na mão do conjurador. Ele pode empunhá-lo como uma cimitarra. Os ataques com a lâmina flamejante são ataques de toque corporal. Ela cauta 1d8 pontos de dano +1 ponto para cada dois níveis do conjurador (máximo +10). Como a lamina não é física, o modificador de Força não é aplicado ao dano. A lâmina flamejante pode incendiar materiais|Toque causa 1d8 +1/2 níveis de fogo.|",
+"pt35": ""
+},
+"conhecimento-lendario": {
+"e3": "Brd4 FM6|Adv|Veja texto|Pessoal|V, G, M, F|Veja texto Lendas e histórias inunda a mente do personagem com as lendas sobre uma pessoa, local, ou objeto importante. Se a pessoa ou objeto estiver em contato com o personagem ou ele estiver no lugar em questão, o tempo de execução é 1d4 x 10 minutos. Se ele tiver informações detalhadas sobre o local, pessoa ou objeto, o tempo de execução é 1d10 dias e o resultado obtido é menos completo e específico (apesar de muitas vezes fornecer informações úteis o suficiente para ajudar a encontrar a pessoa, local ou objeto, assim permitindo um resultado melhor na próxima vez). Se ele só conhece||Descobre histórias sobre uma pessoa, lugar ou coisa.|Conhecimento 7",
+"pt35": "Lendas e Histórias"
+},
+"lentidao": {
+"e3": "Brd3 FM3|Tra|Padrão|Curto (7,5 m + 1,5 m/2 níveis)|V, G, M|1 rodada/nível|Vontade anula|Um alvo por nível: só uma ação por rodada, −1 em ataque e CA.|",
+"pt35": ""
+},
+"leque-cromatico": {
+"e3": "FM1|Ilu|Padrão|4,5 m|V, G, M|Instantânea (veja texto)|Vontade anula|Cone deixa criaturas inconscientes, cegas ou atordoadas conforme os DV.|",
+"pt35": ""
+},
+"ler-magias": {
+"e3": "Brd0 Clr0 Drd0 Pal1 Rgr1 FM0|Adv|Padrão|Pessoal|V, G, F|10 minutos/nível Usando ler magias, o personagem pode decifrar inscrições mágicas em objetos, livros, pergaminhos, armas, etc., que seriam ininteligíveis de outra forma. Normalmente, esse processo não ativa a magia contida na escrita, mas isso pode acontecer com pergaminhos amaldiçoados. Além disso, uma vez que a magia tenha sido conjurada e o personagem tenha lido a inscrição, será possível ler o mesmo escrito sem utilizar ler mapas novamente. Pode-se ler uma página (250 palavras) por minuto. A magia permite identificar um símbolo de proteção com um teste de Identificar Magia (CD 13)||Lê pergaminhos e grimórios.|",
+"pt35": ""
+},
+"levitacao": {
+"e3": "FM2|Tra|Padrão|Pessoal ou curto (7,5 metros + 1,5 metro/2 níveis)|V, G, F|1 minuto/nível (D)|Nenhum|Alvo sobe e desce sob seu comando.|",
+"pt35": ""
+},
+"ligacao-telepatica-de-rary": {
+"e3": "FM5|Adv|Padrão|Curto (7,5 m + 1,5 m/2 níveis)|V, G, M|10 minutos/nível (D)|Nenhum|Liga aliados por telepatia.|",
+"pt35": ""
+},
+"limpar-a-mente": {
+"e3": "FM8|Abj|Padrão|Curto (7,5 m + 1,5 m/2 níveis)|V, G|24 horas|Vontade anula (inofensiva) Resistência é Magia: Sim (inofensiva) O alvo fica protegido de todos os dispositivos e magias que detectam, influenciam ou lêem emoções ou pensamentos. Essa magia protege contra todas as ma- gias e efeitos de ação mental, assim como as magias ou efeitos de adivinhação para obter informações. Limpar a mente até engana as magias desejo restrito, milagre e desejo quando elas são usadas de alguma forma para afetar a mente do alvo ou conseguir uma informação sobre ele. No caso de uma adivinhação que analise a área em que|Imune a adivinhação e efeitos mentais.|Proteção 8",
+"pt35": ""
+},
+"localizar-criatura": {
+"e3": "Brd4 FM4|Adv|||V, G, M|10 minutos/nível||Sente a direção de uma criatura conhecida.|",
+"pt35": ""
+},
+"localizar-objeto": {
+"e3": "Brd2 Clr2 FM2|Adv|Padrão|Longo (120 m + 12 m/nível)|V, G, F/FD|1 minuto/nível|Nenhum|Sente a direção de um objeto.|Viajem 2",
+"pt35": "Localizar Objetos"
+},
+"loquacidade": {
+"e3": "Brd3|Tra|Padrão|Pessoal|G|10 minutos/nível (D) A fala do conjurador torna-se fluente e com mais contabilidade. Ele recebe +30 de bônus nos testes de Blefar realizados para convencer alguém de que suas palavras são verdadeiras. (Esse bônus não se aplica a outros usos da perícia Blefar, como fintar em combate, criar distração para esconder-se ou comunicar-se através de mensagens secretas.) Se for lançada uma adivinhação que detectaria mentiras ou forçaria o personagem a falar a verdade (como discernir mentiras ou zona da verdade), o conjura- dor da adivinhação deve obter um sucesso em um teste||+30 em Blefar; suas mentiras escapam de detecção mágica.|",
+"pt35": ""
+},
+"luz": {
+"e3": "Brd0 Clr0 Drd0 FM0|Evo|Padrão|Toque|V, M/FD|10 minutos/nível (D)|Nenhum|Objeto brilha como uma tocha (6 m).|",
+"pt35": ""
+},
+"luz-do-dia": {
+"e3": "Brd3 Clr3 Drd3 Pal3 FM3|Evo|Padrão|Toque|V, G|10 minutos/nível (D)|Nenhum|Luz do dia num raio de 18 m.|",
+"pt35": ""
+},
+"malogro": {
+"e3": "Drd4 FM5|Nec|Padrão|Toque|V, G, FD|Instantânea|Fortitude para reduzir à metade (veja texto)|Fere plantas ou criaturas vegetais.|",
+"pt35": ""
+},
+"mansao-magnifica-de-mordenkainen": {
+"e3": "FM7|Con|Padrão|Curto (7,5 metros + 1,5 metro/2 níveis)|V, G, F|2 horas/nível (D)|Nenhum|Abre uma mansão extradimensional.|",
+"pt35": ""
+},
+"maos-flamejantes": {
+"e3": "FM1|Evo|Padrão|4,5 m|V, G|Instantânea|Reflexos para reduzir à metade|1d4 de fogo por nível (máx. 5d4).|Fogo 1",
+"pt35": ""
+},
+"maos-magicas": {
+"e3": "Brd0 FM0|Tra|Padrão|Curto (7,5 m + 1,5 m/2 níveis)|V, G|Concentração|Nenhum|Move por telecinese um objeto de até 2,5 kg.|",
+"pt35": ""
+},
+"medo": {
+"e3": "Brd3 FM4|Nec|Padrão|9 metros|V, G, M|1 rodada/nível ou 1 rodada; veja texto|Vontade parcial|Criaturas no cone fogem apavoradas.|",
+"pt35": ""
+},
+"mensageiro-animal": {
+"e3": "Brd2 Drd2 Rgr1|Enc|Padrão|Curto (7,5 m + 1,5 m/2 níveis)|V, G, M|1 dia/nível|Nenhum (veja texto)|Envia um animal Miúdo a um lugar específico.|",
+"pt35": ""
+},
+"mensagem": {
+"e3": "Brd0 FM0|Tra|Padrão|Médio (30 metros + 3 metros/nível)|V, G, F|10 minutos/nível|Nenhum|Conversa sussurrada com uma criatura por nível.|",
+"pt35": ""
+},
+"mesclar-se-as-rochas": {
+"e3": "Clr3 Drd3|Tra|Padrão|Pessoal|V, G FD|10 minutos/nível A magia mesclar-se às rochas permite ao personagem fundir seu corpo e seu equipamento em um bloco único de pedra. A pedra deve ser grande o suficiente para acomodar o personagem nas três dimensões. Quando a conjuração terminar, o personagem e cerca de 50 kg de matéria inanimada de fundem à rocha. Se qualquer condição não for cumprida a magia fracassa e é perdida. Enquanto estiver mesclado à pedra, o personagem mantém contato, ainda que tênue, com a superfície da pedra. Ele continua consciente da passagem do tempo||Você e seu equipamento entram numa rocha.|",
+"pt35": ""
+},
+"metamorfose": {
+"e3": "FM4|Tra|Padrão|Toque|V, G, M|1 minuto/nível (D)|Nenhum|Alvo voluntário assume outra forma (até 15 DV).|",
+"pt35": ""
+},
+"misseis-magicos": {
+"e3": "FM1|Evo|Padrão|Médio (30 metros + 3 metros/nível)|V, G|Instantânea|Nenhum|1d4+1 por míssil; 1 míssil, +1 a cada 2 níveis acima do 1º (máx. 5).|",
+"pt35": ""
+},
+"modificar-memoria": {
+"e3": "Brd4|Enc|1 rodada; veja texto|Curto (7,5 m + 1,5 m/2 níveis)|V, G|Permanente|Vontade anula|Muda 5 minutos das lembranças do alvo.|",
+"pt35": ""
+},
+"moldar-rochas": {
+"e3": "Clr3 Drd3 FM5|Tra|Padrão|Toque|V, G, M/H)|Instantânea|Nenhum|Molda pedra como quiser.|Terra 3",
+"pt35": ""
+},
+"montaria-fantasmagorica": {
+"e3": "Brd3 FM3|Con||||||Cavalo mágico aparece por 1 h/nível.|",
+"pt35": ""
+},
+"mover-terra": {
+"e3": "Drd6 FM6|Tra|Veja texto|Longo (120 m + 12 m/nível)|V, G, M|Instantânea|Nenhum|Escava sulcos e eleva morros.|",
+"pt35": ""
+},
+"liberdade-de-movimento": {
+"e3": "Brd4 Drd4 Rgr4|Abj|Padrão|Pessoal ou toque|V, G, M, FD|10 minutos/nível|Vontade anula (inofensiva)|Move-se normalmente apesar de magias que prendem.|Sorte 4",
+"pt35": ""
+},
+"muralha-de-energia": {
+"e3": "FM5|Evo|Padrão|Curto (7,5 m + 1,5 m/2 níveis)|V, G, M|1 roda da/nível (D)|Nenhum|Muralha imune a dano.|",
+"pt35": ""
+},
+"muralha-de-espinhos": {
+"e3": "Drd5|Con|Padrão|Médio (30 metros + 3 metros/nível)|V, G|10 minutos/nível (D)|Nenhum|Espinhos causam dano a quem atravessa.|Planta 5",
+"pt35": ""
+},
+"muralha-de-fogo": {
+"e3": "Drd5 FM4|Evo|Padrão|Médio (30 metros + 3 metros/nível)|V, G, M/FD|Concentração + 1 rodada/nível|Nenhum|Calor de 2d4 a até 3 m; atravessar: 2d6 +1/nível.|fogo 4",
+"pt35": ""
+},
+"muralha-de-gelo": {
+"e3": "FM4|Evo|Padrão|Médio (30 metros + 3 metros/nível)|V, G, M|1 minuto/nível|Reflexos anula; veja texto|Plano de gelo ou hemisfério que causa dano a quem passa.|",
+"pt35": ""
+},
+"muralha-de-pedra": {
+"e3": "Clr5 Drd6 FM5|Con|Padrão|Médio (30 metros + 3 metros/nível)|V, G, M/FD|Instantânea|Veja texto|Parede de pedra permanente que você molda.|Terra 5",
+"pt35": ""
+},
+"muralha-de-vento": {
+"e3": "Clr3 Drd3 Rgr2 FM3|Evo|Padrão|Médio (30 metros + 3 metros/nível)|V, G, M/FD|1 rodada/nível|Nenhum; veja texto|Desvia flechas, gases e criaturas pequenas.|Ar 2",
+"pt35": ""
+},
+"muralha-prismatica": {
+"e3": "FM8|Abj|Padrão|Curto (7,5 m + 1,5 m/2 níveis)|V, G|10 minutos/nível (D)|Veja texto|Muralha com várias camadas e efeitos.|",
+"pt35": ""
+},
+"nevasca": {
+"e3": "Drd3 FM3|Con|Padrão|Longo (120 m + 12 m/nível)|V, G, M/FD|1 rodada/nível|Nenhum|Bloqueia a visão e o movimento numa área.|",
+"pt35": ""
+},
+"nevoa-fetida": {
+"e3": "FM3|Con|Padrão|Médio (30 m + 3 m/nível)|V, G, M|1 rodada/nível|Fortitude anula (veja texto)|Gás nauseante em raio de 6 m.|",
+"pt35": ""
+},
+"nevoa-mortal": {
+"e3": "FM5|Con|Padrão|Médio (30 m + 3 m/nível)|V, G|1 minuto/nível|Fortitude parcial (veja texto)|Mata criaturas de até 3 DV; 4–6 DV testam; acima disso, dano de CON.|",
+"pt35": ""
+},
+"nevoa": {
+"e3": "Clr1 Drd1 FM1|Con|Padrão|6 m|V, G|1 minuto/nível|Nenhum|Névoa ao seu redor dá camuflagem.|Ar 1, Água 1",
+"pt35": "Névoa Obscurescente"
+},
+"nublar": {
+"e3": "Brd2 FM2|Ilu|Padrão|Toque|V|1 minuto/nível (D)|Vontade anula (inofensiva)|Camuflagem (20% de chance de errar).|",
+"pt35": ""
+},
+"nuvem-incendiaria": {
+"e3": "FM8|Con|Padrão|Médio (30 m + 3 m/nível)|V, G|1 rodada/nível|Reflexos reduz à metade; veja texto|Nuvem causa 4d6 de fogo por rodada.|Fogo 8",
+"pt35": ""
+},
+"olho-arcano": {
+"e3": "FM4|Adv|10 minutos|Ilimitado|V, G, M|1 minuto/nível (D)|Nenhum|Olho flutuante invisível que se move 9 m por rodada.|",
+"pt35": ""
+},
+"orientacao": {
+"e3": "Clr0 Drd0|Adv|Padrão|Toque|V, G|1 minuto ou até ser descarregada|Vontade anula (inofensiva)|+1 de competência numa jogada de ataque, resistência ou perícia.|",
+"pt35": ""
+},
+"padrao-hipnotico": {
+"e3": "Brd2 FM2|Ilu|Padrão|Médio (30 m + 3 m/nível)|V (somente Brd), S, M; veja texto|Concentração + 2 rodadas|Vontade anula|Fascina 2d4 + nível DV de criaturas.|",
+"pt35": ""
+},
+"palavra-de-poder-atordoar": {
+"e3": "FM8|Enc|Padrão|Curto (7,5 m + 1,5 m/2 níveis)|V|Veja texto|Nenhum|Atordoa: até 50 PV 4d4 rodadas, até 100 2d4, até 150 1d4.|Guerra 8",
+"pt35": ""
+},
+"palavra-de-recordacao": {
+"e3": "Clr6 Drd8|Con|Padrão|Ilimitado|V|Instantânea|Nenhum ou Vontade anula (benéfica, objeto)|Teleporta você de volta a um lugar designado.|",
+"pt35": ""
+},
+"parar-o-tempo": {
+"e3": "FM9|Tra|Padrão|Pessoal|V|1d4+l rodadas (tempo aparente); veja texto||Você age 1d4+1 rodadas com o tempo parado.|Enganação 9",
+"pt35": ""
+},
+"pasmar": {
+"e3": "Brd0 FM0|Enc|Padrão|Curto (7,5 m + 1,5 m/2 níveis)|V, G, M|1 rodada|Vontade anula|Humanoide de até 4 DV perde a próxima ação.|",
+"pt35": ""
+},
+"passos-longos": {
+"e3": "Drd1 Rgr1|Tra|Padrão|Pessoal|V, G, M|1 hora/nível (D)||+3 m no deslocamento.|Viagem 1",
+"pt35": ""
+},
+"passos-sem-pegadas": {
+"e3": "Drd1 Rgr1|Tra|Padrão|Toque|V, G, FD|1 hora/nível (D)|Vontade anula (inofensiva)|Uma criatura por nível não deixa rastros.|",
+"pt35": ""
+},
+"patas-de-aranha": {
+"e3": "Drd2 FM2|Tra|Padrão|Toque|V, G, M|10 minutos/nível|Vontade anula (inofensiva)|Escala paredes e tetos (6 m).|",
+"pt35": ""
+},
+"pele-de-arvore": {
+"e3": "Drd2 Rgr2|Tra|Padrão|Toque|V, G, FD|10 minutos/nível|Nenhum|+2 de armadura natural (+1 a cada 3 níveis acima do 3º, máx. +5).|Plantas 2",
+"pt35": ""
+},
+"pele-de-pedra": {
+"e3": "Drd5 FM4|Abj|Padrão|Toque|V, G, M|10 minutos/nível ou até ser descar- regada|Vontade anula (inofensiva)|RD 10/adamante (absorve até 10/nível, máx. 150).|Terra 6, Força 6",
+"pt35": "Pele Rochosa"
+},
+"pequena-cabana-de-leomund": {
+"e3": "Brd3 FM3|Evo|Padrão|6 m|V, G, M|2 horas/nível (D)|Nenhum|Abrigo para dez criaturas.|",
+"pt35": "Pequeno Refúgio de Leomund"
+},
+"piscar": {
+"e3": "Brd3 FM3|Tra|Padrão|Pessoal|V, G|1 rodada/nível (D)||Você some e aparece aleatoriamente por 1 rodada/nível.|",
+"pt35": ""
+},
+"porta-dimensional": {
+"e3": "Brd4 FM4|Tra|Padrão|Longo (120 m + 12 m/nível)|V|Instantânea|Nenhum e Vontade anula (objeto)|Teleporta você e quem tocar (até 50 kg/nível).|Viagem 4",
+"pt35": ""
+},
+"portal": {
+"e3": "Clr9 FM9|Con|Padrão|Médio (30 m + 3 m/nível)|V, G, XP; veja texto|Instantânea ou concentração (até 1 rodada/nível); veja texto|Nenhum|Portal planar ou invocação.|",
+"pt35": ""
+},
+"praga": {
+"e3": "Clr3 Drd3 FM4|Nec|Padrão|Toque|V, G|Instantânea|Fortitude anula|Contamina o alvo com uma doença.|Destruição 3",
+"pt35": ""
+},
+"praga-de-insetos": {
+"e3": "Clr5 Drd5|Con|1 rodada|Longo (120 m + 12 m/nível)|V, G, FD|1 minuto/nível|Nenhum|Enxames de gafanhotos atacam criaturas.|",
+"pt35": ""
+},
+"prestidigitacao": {
+"e3": "Brd0 FM0|Uni|Padrão|3 m Alvos, Efeito ou Área: Veja texto|V, G|1 hora|Veja texto|Efeitos menores: limpar, sujar, aquecer, dar sabor, criar objetos pequenos.|",
+"pt35": ""
+},
+"proibicao": {
+"e3": "Clr6|Abj|6 rodadas||V, G, M, FD|Permanente|Veja texto|Bloqueia viagem planar e fere criaturas de outra tendência.|",
+"pt35": ""
+},
+"projecao-astral": {
+"e3": "Clr9 FM9|Nec|30 minutos|Toque|V, G, M|Veja texto|Nenhum|Projeta você e aliados no Plano Astral.|Viagem 9",
+"pt35": ""
+},
+"projetar-imagem": {
+"e3": "Brd6 FM7|Ilu|Padrão|Médio (30 m + 3 m/nível)|V, G, M||Vontade desacredita (se interagir)|Duplicata ilusória pode falar e conjurar.|",
+"pt35": ""
+},
+"protecao-contra-energia": {
+"e3": "Clr3 Drd3 Rgr2 FM3|Abj|Padrão|Toque|V, G, FD|10 minutos/nível ou até ser descar- regada|Fortitude anula (inofen- siva)|Absorve 12 de dano de energia por nível (máx. 120).|Sorte 3, Proteção 3",
+"pt35": "Proteção contra Elementos"
+},
+"protecao-mal": {
+"e3": "Clr1 FM1|Abj|Padrão|Toque|V, G, M/FD|1 minuto/nível (D)|Vontade anula (inofensiva)|+2 na CA e resistências contra o mal; bloqueia possessão.|Bem 1",
+"pt35": "Proteção contra o Mal"
+},
+"protecao-contra-a-morte": {
+"e3": "Clr4 Drd5 Pal4|Nec|Padrão|Toque|V, G, FD|1 min./nível|Vontade anula (inofensiva)|Imunidade a magias de morte e efeitos negativos.|Morte 4",
+"pt35": ""
+},
+"proteger-fortaleza": {
+"e3": "FM6|Abj|30 minutos|Qualquer um na área a ser protegida|V, G, M, F|2 horas/nível (D)|Veja texto|Várias defesas protegem uma construção.|",
+"pt35": "Proteger Fortalezas"
+},
+"purificar-alimentos": {
+"e3": "Clr0 Drd0|Tra|Padrão CAPÍTULO 11: MAGIAS 235|3 m|V, G|Instantânea|Vontade anula (inofensiva)|Purifica 0,03 m³ de comida ou água por nível.|",
+"pt35": ""
+},
+"queda-suave": {
+"e3": "Brd1 FM1|Tra|1 ação simples|Curto (7,5 m + 1,5 m/2 níveis)|V|Até aterrissar ou 1 rodada/nível|Vontade anula (inofensiva) ou Vontade anula (objeto)|Criaturas ou objetos caem devagar, sem dano.|",
+"pt35": ""
+},
+"espirro-acido": {
+"e3": "FM0|Con|Padrão|curto (7,5 m + 1,5 m/2 níveis)|V, G|Instantânea|Nenhum|Orbe de ácido (toque à distância): 1d3.|",
+"pt35": "Raio de Ácido"
+},
+"raio-ardente": {
+"e3": "FM2|Evo|Padrão|Curto (7,5 m + 1,5 m/2 níveis)|V, G|Instantânea|Nenhum|Raio de 4d6 de fogo; 2 raios no 7º e 3 no 11º.|",
+"pt35": ""
+},
+"raio-do-enfraquecimento": {
+"e3": "FM1|Nec|Padrão|Curto (7,5 m + 1,5 m/2 níveis)|V, G|1 minuto/nível|Nenhum|Raio causa 1d6 +1 a cada 2 níveis de penalidade em FOR.|",
+"pt35": ""
+},
+"raio-de-gelo": {
+"e3": "FM0|Evo|Padrão|Curto (7,5 m + 1,5 m/2 níveis)|V, G|Instantânea|Nenhum|Raio (toque à distância): 1d3 de frio.|",
+"pt35": ""
+},
+"raio-solar": {
+"e3": "Drd7|Evo|Padrão|18 m|V, G, FD|1 rodada/nível ou até que todos os raios acabem|Reflexos anula e metade (veja texto)|Raio cega e causa 4d6 de dano.|Sol 7",
+"pt35": "Raio de Sol"
+},
+"rajada-prismatica": {
+"e3": "FM7|Evo|Padrão|18 m|V, G|Instantânea|Veja texto|Raios de cores com efeitos aleatórios.|",
+"pt35": ""
+},
+"recipiente-arcano": {
+"e3": "FM5|Nec|Padrão|Médio (30 m + 3 m/nível)|V, G, F|1 hora/nível ou até o personagem retornar ao seu corpo|Vontade anula; veja texto|Permite possuir outra criatura.|",
+"pt35": ""
+},
+"recuo-acelerado": {
+"e3": "Brd1 FM1|Tra|Padrão|Pessoal|V, G|1 min./nível (D)||+9 m no deslocamento base.|",
+"pt35": ""
+},
+"reencarnacao": {
+"e3": "Drd4|Tra|10 minutos|Toque|V, G, M, FD|Instantânea|Nenhum; veja texto|Traz um morto de volta num corpo aleatório.|",
+"pt35": ""
+},
+"reflexos": {
+"e3": "Brd2 FM2|Ilu|Padrão|Pessoal; veja texto|V, G|1 minuto/nível (D)||1d4 +1 a cada 3 níveis imagens (máx. 8) confundem atacantes.|",
+"pt35": ""
+},
+"isolamento": {
+"e3": "FM7|Abj|Padrão|Toque|V, G, M|Um dia/nível (D)|Nenhum ou Vontade anula (objeto)|Esconde o alvo de adivinhação e da vista.|Fct/Mag 7",
+"pt35": "Refugiar Itens"
+},
+"relampago": {
+"e3": "FM3|Evo|Padrão|36 m|V, G, M|Instantânea|Reflexos reduz à metade|1d6 de eletricidade por nível (máx. 10d6) em linha.|",
+"pt35": ""
+},
+"remover-maldicao": {
+"e3": "Brd3 Clr3 Pal3 FM4|Abj|Padrão|Toque|V, G|Instantânea|Vontade anula (inofensiva)|Remove maldições.|",
+"pt35": ""
+},
+"resistencia": {
+"e3": "Brd0 Clr0 Drd0 Pal0 FM0|Abj|Padrão|Toque|V, G, M/FD|1 minuto|Vontade anula (inofensiva)|+1 de resistência nos testes de resistência.|",
+"pt35": ""
+},
+"respirar-na-agua": {
+"e3": "Clr3 Drd3 FM3|Tra|Padrão|Toque|V, G, M/FD|2 horas/nível; veja texto|Vontade anula (inofensiva)|Criaturas respiram na água.|Água 3",
+"pt35": ""
+},
+"ressurreicao": {
+"e3": "Clr7|Con|10 minutos|Toque|V, G, M, FD|Instantânea|Nenhum; veja texto|Revive morto há até 10 anos/nível.|",
+"pt35": ""
+},
+"ressurreicao-verdadeira": {
+"e3": "Clr9|Con|10 minutos|Toque|V, G, M, FD|Instantânea|Nenhum; veja texto|Revive mesmo sem corpo, sem perder nível.|",
+"pt35": ""
+},
+"restauracao-menor": {
+"e3": "Clr2 Drd2 Pal1|Con|3 rodadas|Toque|V, G|Instantânea|Vontade anula (inofensiva)|Cura 1d4 de dano de atributo e penalidades mágicas.|",
+"pt35": ""
+},
+"reviver-mortos": {
+"e3": "Clr5|Con|1 minuto|Toque|V, G, M, FD|Instantânea|Nenhum; veja texto|Revive morto há até 1 dia/nível; perde um nível.|",
+"pt35": ""
+},
+"riso-histerico-de-tasha": {
+"e3": "Brd1 FM2|Enc|Padrão|Curto (7,5 m + 1,5 m/2 níveis)|V, G, M|1 rodada/nível|Vontade anula|Alvo perde as ações rindo por 1 rodada/nível.|",
+"pt35": "Riso Histérico de Tasha, O"
+},
+"rogar-maldicao": {
+"e3": "Clr3 FM4|Nec|Padrão|Toque|V, G|Permanente|Vontade anula|−6 num atributo, −4 em testes ou 50% de perder a ação.|",
+"pt35": ""
+},
+"salto": {
+"e3": "Drd1 Rgr1 FM1|Tra|Padrão|Toque|V, G, M|1 minuto/nível (D)|Vontade anula (inofensiva)|+10 em Saltar (+20 no 5º, +30 no 9º).|",
+"pt35": ""
+},
+"consagrar": {
+"e3": "Clr5 Drd5|Evo|24 horas|Toque|V, G, M, FD|Instantânea|Veja texto|Área sagrada com uma magia fixa.|",
+"pt35": "Santificar"
+},
+"santuario": {
+"e3": "Clr1|Abj|Padrão|Toque|V, G, FD|1 rodada/nível|Vontade anula|Inimigos precisam de Von para atacar o alvo.|Proteção 1",
+"pt35": ""
+},
+"santuario-particular-de-mordenkainen": {
+"e3": "FM5|Abj|10 minutos|Curto (7,5 m + 1,5 m/2 níveis)|V, G, M|24 horas (D)|Nenhum|Impede ver ou espionar uma área.|",
+"pt35": ""
+},
+"servo-invisivel": {
+"e3": "Brd1 FM1|Con|Padrão|Curto (7,5 m +1,5 m/2 níveis)|V, G, M|1 hora/nível|Nenhum|Força invisível obedece ordens simples.|",
+"pt35": ""
+},
+"sexto-sentido": {
+"e3": "Drd9 FM9|Adv|Padrão|Pessoal ou toque veja texto|V, G, M/FD|10 minutos/nível|Nenhum ou Vontade anula (inofensiva)|Avisos de perigo; você não é pego desprevenido.|Conhecimento 9",
+"pt35": ""
+},
+"silencio": {
+"e3": "Brd2 Clr2|Ilu|Padrão|Longo (120 m + 12 m/nível)|V, G|1 minuto/nível (D) CAPÍTULO 11: MAGIAS 243|Vontade anula; veja texto ou Nenhum (objeto)|Raio de 6 m sem som.|",
+"pt35": ""
+},
+"glifo-de-vigilancia": {
+"e3": "Clr3|Abj|10 minutos|Toque Alvos ou Área: Objetos tocados ou até 1,5 m /nível|V, G, M|Permanente até ser descarregada (D)|Veja texto|Inscrição fere quem passar por ela.|",
+"pt35": "Símbolo de Proteção"
+},
+"similaridade": {
+"e3": "Brd5 FM5|Ilu|Padrão|Curto (7,5 m + 1,5 m/2 níveis)|V, G|12 horas (D)|Vontade anula ou Vontade desacredita (se interagir)|Muda a aparência de uma pessoa a cada 2 níveis.|",
+"pt35": ""
+},
+"simulacro": {
+"e3": "FM7|Ilu|12 horas|0 m Eleito: Uma criatura duplicata|V, G, M, XP|Instantânea|Nenhum|Cria uma duplicata parcialmente real de uma criatura.|",
+"pt35": ""
+},
+"som-fantasma": {
+"e3": "Brd0 FM0|Ilu|Padrão|Curto (7,5 m + 1,5 m/2 níveis)|V, G, M|1 rodada/nível (D)|Vontade desacredita (se interagir)|Sons ilusórios (volume de até 4 humanos por nível).|",
+"pt35": ""
+},
+"sonho": {
+"e3": "Brd5 FM5|Ilu|1 minuto|Ilimitado|V, G|Veja texto|Nenhum|Envia uma mensagem a quem está dormindo.|",
+"pt35": ""
+},
+"sono": {
+"e3": "Brd1 FM1|Enc|1 rodada|Médio (30 m + 3 m/nível)|V, G, M|1 minuto/nível|Vontade anula|Até 4 DV de criaturas dormem (raio de 3 m).|",
+"pt35": ""
+},
+"sugestao": {
+"e3": "Brd2 FM3|Enc|Padrão|Curto (7,5 m + 1,5 m/2 níveis)|V, M|1 hora/nível ou até ser completa|Vontade anula|Alvo segue uma sugestão razoável.|",
+"pt35": ""
+},
+"teia": {
+"e3": "FM2|Con|Padrão|Médio (50 m + 3 m/nível)|V, G, M|10 minutos/nível (D)|Reflexos anula; veja texto|Teias num raio de 6 m prendem criaturas.|",
+"pt35": ""
+},
+"telecinesia": {
+"e3": "FM5|Tra|Padrão|Longo (120 m + 12 m/nível) Alvo ou Alvos: Veja texto|V, G|Concentração (até 1 rodada/nível) ou instantânea (veja texto)|Vontade anula (objeto) ou nenhum (veja texto)|Move objetos, ataca criaturas ou arremessa.|",
+"pt35": ""
+},
+"teletransporte": {
+"e3": "FM5|Con|Padrão|Pessoal e toque|V|Instantânea|Nenhum e Vontade anula (objeto)|Até 160 km por nível, com chance de erro.|Viagem 5",
+"pt35": ""
+},
+"teletransporte-por-arvores": {
+"e3": "Drd6|Tra|Padrão|Ilimitado|V, G|1 rodada|Nenhum|Move-se instantaneamente de uma planta a outra da mesma espécie.|",
+"pt35": ""
+},
+"tempestade-de-fogo": {
+"e3": "Clr8 Drd7|Evo|1 rodada|Médio (30 m + 3 m/nível)|V, G|Instantânea|Reflexos reduz a metade|Causa 1d6/nível de fogo.|Fogo 7",
+"pt35": ""
+},
+"tempestade-de-gelo": {
+"e3": "Drd4 FM4|Evo|Padrão|Longo (120 m + 12 m/nível)|V, G, M/F D|1 rodada completa|Nenhum|Granizo: 3d6 de concussão + 2d6 de frio.|Água 5",
+"pt35": "Tempestade Glacial"
+},
+"tempestade-da-vinganca": {
+"e3": "Drd9 Clr9|Con|||V, G Teletransporte Familiaridade No alvo Fora do alvo Área similar Fiasco Muito familiar 01-97 98-99 100 - Estudado cuidadosamente 01-94 95-97 98-99|||Tempestade de ácido, raios e granizo.|",
+"pt35": ""
+},
+"tentaculos-negros-de-evard": {
+"e3": "FM4|Con|Padrão|Médio (30 m + 3 m/nível)|V, G, M|1 rodada/nível (D)|Nenhum|Tentáculos agarram todos num raio de 6 m.|",
+"pt35": "Tentáculos Negros de Evard, Os"
+},
+"terremoto": {
+"e3": "Clr8 Drd8|Evo|Padrão|Longo (120 m + 12 m/nível)|V, G, FD|1 rodada|Veja texto|Tremor num raio de 24 m.|Destruição 8, Terra 7",
+"pt35": ""
+},
+"terreno-alucinogeno": {
+"e3": "Brd4 FM4|Ilu|10 minutos|Longo (120 m + 12 m/nível)|V, M, M|2 horas/nível (D)|Vontade desacredita (se interagir)|Faz um terreno parecer outro.|",
+"pt35": "Terreno Ilusório"
+},
+"toque-chocante": {
+"e3": "FM1|Evo|Padrão|Toque|V, G CAPÍTULO 11: MAGIAS 249|Instantânea|Nenhum|Toque: 1d6/nível de eletricidade (máx. 5d6); +3 para acertar contra metal.|",
+"pt35": ""
+},
+"toque-arrepiante": {
+"e3": "FM1|Nec|Padrão|Toque|V, G|Instantânea|Fortitude parcial ou Von- tade anula (veja texto)|Um toque por nível: 1d6 e 1 de dano de FOR (Fort evita a FOR).|",
+"pt35": "Toque Macabro"
+},
+"toque-vampirico": {
+"e3": "FM3|Nec|Padrão|Toque|V, G|Instantânea/1 hora; veja texto|Nenhum|Toque: 1d6 a cada 2 níveis (máx. 10d6); você ganha PV temporários.|",
+"pt35": ""
+},
+"tranca-arcana": {
+"e3": "FM2|Abj|Padrão|Toque|V, G, M|Permanente|Nenhum|Tranca magicamente uma porta ou baú.|",
+"pt35": ""
+},
+"disfarcar-se": {
+"e3": "Brd1 FM1|Ilu|Padrão|Pessoal|V, G|10 min/nível (D) Você pode mudar sua aparência – inclusive vestes, armas, armaduras e equipamento. Essa magia altera sua altura ou largura em até 30 cm. Não se pode mudar seu tipo corpóreo: um humano poderia parecer humano, humanóide, ou qualquer criatura que tenha forma humana e seja bípede. Mesmo assim, a extensão da mudança depende da sua vontade. Você pode adicionar ou remover um pequeno detalhe, como uma barba, ou se tornar uma pessoa inteiramente diferente. A magia não fornece as habilidades da forma escolhida. Ela não altera sua percepção táctil (toque)||Muda sua aparência (+10 em Disfarce).|Enganação 1",
+"pt35": "Transformação Momentânea"
+},
+"truque-de-corda": {
+"e3": "FM2|Tra|Padrão|Toque|V, G, M|||Até 8 criaturas se escondem num espaço extradimensional.|",
+"pt35": "Truque da Corda"
+},
+"velocidade": {
+"e3": "Brd3 FM3|Tra|Padrão|Curto (7,5 m + 1,5 m/2 níveis)|V, G, M|1 rodada/nível|Fortitude anula (inofen- siva)|Um alvo por nível: ataque extra, +1 em ataque e CA, +9 m.|",
+"pt35": ""
+},
+"ver-invisivel": {
+"e3": "Brd3 FM2|Adv|Padrão|Pessoal|V, G, M|10 minutos/nível (D) O personagem enxerga qualquer objeto ou ser que esteja invisível dentro da área de visão, assim como qual- quer ser astral ou etéreo, como se fosse normalmente visível. Tais criaturas são visíveis a ele como formas translúcidas, permitindo-o facilmente discernir a dife- rença entre criaturas visíveis, invisíveis e etéreas. A magia não revela o meio utilizado para obter a invisibilidade. Ela não revela ilusões ou permite en- xergar através de objetos opacos e não revela criaturas que estejam simplesmente escondidas, camufladas ou estejam de alguma forma difíceis de enxergar||Vê criaturas e objetos invisíveis.|",
+"pt35": ""
+},
+"viagem-planar": {
+"e3": "Clr5 FM7|Con|Padrão|Toque|V, G, F|Instantânea|Vontade anula|Leva até 8 criaturas para outro plano.|",
+"pt35": ""
+},
+"videncia": {
+"e3": "Brd3 Clr5 Drd4 FM4|Adv|1 hora|Veja texto|V, G, M, FD, F|1 minuto/nível|Vontade anula|Espia uma criatura à distância.|",
+"pt35": ""
+},
+"visao-no-escuro": {
+"e3": "Rgr2 FM2|Tra|Padrão|Toque|V, G, M|1 hora/n ível|Nenhum|Enxerga 18 m no escuro.|",
+"pt35": ""
+},
+"visao-da-verdade": {
+"e3": "Clr5 Drd7 FM6|Adv|Padrão|Toque|V G, M|1 minuto/nível|Vontade anula (inofensiva)|Vê através de ilusões e transformações.|Conhecimento 5",
+"pt35": ""
+},
+"vitalidade-falsa": {
+"e3": "FM2|Nec|Padrão|Pessoal|V, G, M|1 hora/nível ou até ser descarregada; veja texto O personagem adquiri uma capacidade limitada de evitar a morte. Enquanto essa magia permanecer ativa, o conjurador adquiri 1d10 pontos de vida temporários + 1 por nível do conjurador (máximo +10). Componente Material: Uma pequena dose de álcool ou bebida destilada que deve ser usada para traçar runas arcanas no corpo durante a conjuração. Essas runas não podem ser vistas assim que o álcool ou destilado evaporar Vôo||Ganha 1d10 +1/nível PV temporários (máx. +10).|",
+"pt35": "Vitalidade Ilusória"
+},
+"voo": {
+"e3": "FM3|Tra|Padrão|Toque|V, G, F/F D|1 minuto/nível|Vontade anula (inofensiva)|Voo a 18 m (boa manobrabilidade).|Viagem 3",
+"pt35": ""
+},
+"zona-da-verdade": {
+"e3": "Clr2 Pal2|Enc|Padrão|Curto (7,5 m + 1,5 m/2 níveis)|V, G, FD|1 minuto/nível|Vontade anula|Criaturas na área não podem mentir.|",
+"pt35": ""
+}
+};
+const MAGIAS_35_RAW = [
+["abencoar-agua-35", "Abençoar Água", "Bless Water", null, "Clr1 Pal1|Tra|1 minuto|Toque|V, G, M|Instantânea|Vontade anula (objeto)|Transforma um frasco de água em água benta.|"],
+["abencoar-arma-35", "Abençoar Arma", "Bless Weapon", null, "Pal1|Tra|Padrão|Toque|V, G|1 minuto/nível|Nenhum|Arma vira bondosa e confirma críticos automaticamente contra o mal.|"],
+["abrir-fechar-35", "Abrir/Fechar", "Open/Close", null, "Brd0 FM0|Tra|Padrão|Curto (7,5 m + 1,5 m/2 níveis)|V, G, F|Instantânea|Vontade anula (objeto)|Abre ou fecha porta, baú ou recipiente de até 15 kg.|"],
+["acalmar-animais-35", "Acalmar Animais", "Calm Animals", null, "Drd1 Rgr1|Enc|Padrão|Curto (7,5 m + 1,5 m/2 níveis)|V, G|1 minuto/nível|Vontade anula (veja texto)|Acalma 2d4 + nível DV de animais.|Animal 1"],
+["agilidade-do-gato-35", "Agilidade do Gato", "Cat's Grace", null, "Brd2 Drd2 Rgr2 FM2|Tra|Padrão|Toque|V, G, M|l min/nível|Vontade anula (inofensiva)|Alvo ganha +4 em DES por 1 min/nível.|"],
+["agilidade-do-gato-em-massa-35", "Agilidade do Gato em Massa", "Mass Cat's Grace", null, "Brd6 Drd6 FM6|Tra|Padrão|Curto (7,5 m + 1,5 m/2 níveis)|V, G, M|l min/nível|Vontade anula (inofensiva)|Como agilidade do gato, em uma criatura por nível.|"],
+["aliado-extra-planar-menor-35", "Aliado Extra-Planar Menor", "Lesser Planar Ally", null, "Clr4|Con|10 minutos|Curto (7,5 metros + 1,5 metro/2 níveis)|V, G, FD, XP|Instantânea|Nenhum|Troca um serviço por ajuda de um extraplanar de até 6 DV.|"],
+["amaldicoar-agua-35", "Amaldiçoar Água", "Curse Water", null, "Clr1|Nec|1 minuto|Toque|V, G, M|Instantânea|Vontade anula (objeto)|Transforma um frasco de água em água profana.|"],
+["amolecer-terra-e-pedra-35", "Amolecer Terra e Pedra", "Soften Earth and Stone", null, "Drd2|Tra|Padrão|Curto (7,5 metros + 1,5 metro/2 níveis)|V, G, FD|Instantânea|Nenhum|Transforma pedra em argila ou terra em areia ou lama.|Terra 2"],
+["ampliar-animais-35", "Ampliar Animais", "Animal Growth", null, "Drd5 Rgr4 FM5|Tra|Padrão|Médio (30 m + 3 m/nível)|V, G|1 minuto/nível|Fortitude anula|Um animal a cada 2 níveis dobra de tamanho.|"],
+["analisar-encantamento-35", "Analisar Encantamento", "Analyze Dweomer", null, "Brd6 FM6|Adv|Padrão|Curto (7,5 m + 1,5 m/2 níveis)|V, G, F|1 rodada/nível (D)|Nenhum ou Vontade anula (veja texto)|Revela os aspectos de uma magia ou item mágico.|"],
+["ancora-dimensional-35", "Âncora Dimensional", "Dimensional Anchor", null, "Clr4 FM4|Abj|Padrão|Médio (30 m + 3 m/nível)|V, G|1 min/nível|Nenhum|Impede movimento extradimensional.|"],
+["ancora-planar-menor-35", "Âncora Planar Menor", "Lesser Planar Binding", null, "FM5|Con|10 minutos|Curto (7,5 metros + 1,5 metro/2 níveis)|V, G|Instantânea|Vontade anula|Prende um extraplanar de até 6 DV até que ele cumpra uma tarefa.|"],
+["andar-no-ar-35", "Andar no Ar", "Air Walk", null, "Clr4 Drd4|Tra|Padrão|Toque|V, G, FD|10 minutos/nível|Nenhum|Alvo anda no ar como se fosse chão sólido.|Ar 4"],
+["andar-nas-sombras-35", "Andar nas Sombras", "Shadow Walk", null, "Brd5 FM6|Ilu|Padrão|Toque|V, G|1 hora/nível (D)|Vontade anula|Entra numa sombra para viajar rápido.|"],
+["animacao-ilusoria-35", "Animação Ilusória", "Screen", null, "FM8|Ilu|10 minutos|Curto (7,5 m + 1,5 m/2 níveis)|V, G|24 horas|Nenhum ou Vontade desacredita (se interagir); veja texto|Ilusão esconde uma área da vista e da vidência.|Enganação 7"],
+["animar-corda-35", "Animar Corda", "Animate Rope", null, "Brd1 FM1|Tra|Padrão|Médio (30 m + 3 m/nível)|V, G|1 rodada/nível|Nenhum|Faz uma corda se mover e amarrar sob seu comando.|"],
+["animar-plantas-35", "Animar Plantas", "Animate Plants", null, "Drd7|Tra|Padrão|Curto (7,5 m + 1,5 m/2 níveis)|V CAPÍTULO 11: MAGIAS 173|1 rodada/nível ou 1 hora/nível (veja texto)|Nenhum|Uma planta grande ataca seus inimigos.|Planta 7"],
+["antipatia-35", "Antipatia", "Antipathy", null, "Drd9 FM8|Enc|1 hora Alcance: Curto (7,5 m + 1,5 m/2 níveis)||V, G, M/FD|2 horas/nível (D)|Vontade parcial|Objeto ou lugar repele certas criaturas.|"],
+["apagar-35", "Apagar", "Erase", null, "Brd1 FM1|Tra|Padrão|Curto (7,5 m + 1,5 m/2 níveis)|V, G|Instantânea|Veja texto|Apaga escrita mundana ou mágica.|"],
+["aprisionar-a-alma-35", "Aprisionar a Alma", "Trap the Soul", null, "FM8|Con|Padrão ou veja texto|Curto (7,5 m + 1,5 m/2 níveis)|V, G, M (F); veja texto|Permanente; veja texto|Veja texto|Prende a alma do alvo numa gema.|"],
+["arma-magica-maior-35", "Arma Mágica Maior", "Greater Magic Weapon", null, "Clr4 Pal3 FM3|Tra|Padrão|Curto (7,5 metros +1,5 metro/2 níveis)|V, G, M/FD|1 hora/nível|Vontade anula (inofensiva, objeto)|+1 de melhoria a cada 4 níveis (máx. +5).|"],
+["arma-do-rompimento-35", "Arma do Rompimento", "Disrupting Weapon", null, "Clr5|Tra|Padrão|Toque|V, G|1 rodada/nível|Vontade anula (inofensiva, objeto) (veja texto)|Arma corpo a corpo destrói mortos-vivos.|"],
+["armadilha-35", "Armadilha", "Snare", null, "Rgr2 Drd3|Tra|3 rodadas|Toque|V, G, FD|Até ser disparada ou destruída|Nenhum|Cria um laço mágico que prende quem pisar.|"],
+["armadilha-de-fogo-35", "Armadilha de Fogo", "Fire Trap", null, "Drd2 FM4|Abj|10 minutos|Toque|V, G, M|Permanente ou até ser descarregada (D)|Reflexos para reduzir à metade; veja texto|Objeto aberto explode: 1d4 +1/nível de fogo.|"],
+["armadilha-de-leomund-35", "Armadilha de Leomund", "Leomund's Trap", null, "FM2|Ilu|Padrão|Toque|V, G, M|Permanente (D)|Nenhum|Faz um objeto parecer ter armadilha.|"],
+["astucia-da-raposa-35", "Astúcia da Raposa", "Fox's Cunning", null, "Brd2 FM2|Tra|Padrão|Toque|V, G, M/FD 176 CAPÍTULO 11: MAGIAS|1 minuto/nível|Vontade anula (inofensiva)|Alvo ganha +4 em INT por 1 min/nível.|"],
+["astucia-da-raposa-em-massa-35", "Astúcia da Raposa em Massa", "Mass Fox's Cunning", null, "Brd6 FM6|Tra|Padrão|Curto (7,5 m + 1,5 m/2 níveis)|V, G, M/FD 176 CAPÍTULO 11: MAGIAS|1 minuto/nível|Vontade anula (inofensiva)|Como astúcia da raposa, em uma criatura por nível.|"],
+["aterrorizar-35", "Aterrorizar", "Scare", null, "Brd2 FM2|Nec|Padrão|Médio (30 metros + 3 metros/nível)|V, G, M|1 rodada/nível ou 1 rodada, veja o texto de causar medo|Vontade parcial|Criaturas de menos de 6 DV ficam apavoradas.|"],
+["aumentar-pessoa-35", "Aumentar Pessoa", "Enlarge Person", null, "FM1|Tra|1 rodada|Curto (7,5 m + 1,5 m/2 níveis)|V, G, M|1 min,/nível (D)|Fortitude anula|Humanoide dobra de tamanho: +2 FOR, −2 DES, −1 ataque e CA.|Força 1"],
+["aumentar-pessoa-em-massa-35", "Aumentar Pessoa em Massa", "Mass Enlarge Person", null, "FM4|Tra|1 rodada|Curto (7,5 m + 1,5 m/2 níveis)|V, G, M|1 min,/nível (D)|Fortitude anula|Como aumentar pessoa, em uma criatura por nível.|"],
+["aura-profana-35", "Aura Profana", "Unholy Aura", null, "Clr8|Abj|Padrão|6 metros|V, G, F|1 rodada/nível (D)|Veja texto|+4 na CA, +4 em resistências, RM 25 contra o bem.|Mal 8"],
+["blasfemia-35", "Blasfêmia", "Blasphemy", null, "Clr7|Evo||||||Mata, paralisa, enfraquece ou pasma criaturas não malignas.|Mal 7"],
+["boa-esperanca-35", "Boa Esperança", "Good Hope", null, "Brd3|Enc|l ação padrão|Médio (30 metros + 3 metros/nível)|V, G|1 minuto/nível|Vontade anula (inofensiva)|Alvos ganham +2 em ataques, dano, resistências e perícias.|"],
+["bordao-de-magia-35", "Bordão de Magia", "Spell Staff", null, "Drd6|Tra|10 minutos|toque|V, G, F|Permanente até ser descarregado (D)|Vontade anula (objeto)|Guarda uma magia num bordão de madeira.|"],
+["brilho-35", "Brilho", "Flare", null, "Brd0 Drd0 FM0|Evo|Padrão|Curto (7,5 metros +1,5 metro/2 níveis)|V|Instantânea|Fortitude anula|Clarão ofusca uma criatura (−1 em ataques) se falhar em Fortitude.|"],
+["cajado-vivo-35", "Cajado Vivo", "Changestaff", null, "Drd7|Tra|1 rodada|Toque|V, G, F|1 hora/nível (D)|Nenhum|Seu cajado vira um treant quando você manda.|"],
+["cancao-da-discordia-35", "Canção da Discórdia", "Song of Discord", null, "Brd5|Enc|Padrão|Médio (30 metros + 3 metros/nível)|V, G|1 rodada/nível|Vontade anula|Faz os alvos atacarem uns aos outros.|"],
+["cancao-de-ninar-35", "Canção de Ninar", "Lullaby", null, "Brd0|Enc|Padrão|Médio (30 metros + 3 metros/nível)|V, G|Concentração + 1 rodada/nível (D)|Vontade anula|Criaturas na área ficam sonolentas: −5 em Observar e Ouvir, −2 contra sono.|"],
+["cancelar-encantamento-35", "Cancelar Encantamento", "Break Enchantment", null, "Brd4 Clr5 Pal5 FM5|Abj|1 minuto|Curto (7,5 m + 1,5 m/2 níveis) Alvo ou Alvos: Até uma criatura por nível, todas a menos de 9 m entre si|V, G|Instantânea|Veja texto|Liberta criaturas de encantamentos, transmutações e maldições.|Sorte 5"],
+["carvalho-vivo-35", "Carvalho Vivo", "Liveoak", null, "Drd6|Tra|10 minutos|Toque|V, G|Um dia/nível (D)|Nenhum|Carvalho vira treant guardião.|"],
+["causar-medo-35", "Causar Medo", "Cause Fear", null, "Brd1 Clr1 FM1|Nec|l ação padrão|Curto (7,5 m + 1,5 m/2 níveis)|V, G|1d4 rodadas ou 1 rodada (veja texto)|Vontade parcial|Uma criatura de até 5 DV foge por 1d4 rodadas (Von: abalada 1 rodada).|Morte 1"],
+["cerrar-portas-35", "Cerrar Portas", "Hold Portal", null, "FM1|Abj|Padrão|Médio (30 metros -1 3 metros/nível)|V|1 minuto/nível (D)|Nenhum|Mantém uma porta trancada por magia.|"],
+["ciclone-35", "Ciclone", "Whirlwind", null, "Drd8|Evo|Padrão|Longo (120 m + 12 m/nível)|V, G, FD|1 rodada/nível (D)|Reflexos anula; veja texto|Ciclone causa dano e pode erguer criaturas.|Ar 8"],
+["circulo-magico-contra-o-bem-35", "Círculo Mágico contra o Bem", "Magic Circle against Good", null, "Clr3 Pal3 FM3|Abj|Padrão|Toque|V, G, M/FD|10 minutos/nível|Vontade anula (inofensiva)|Como proteção contra o bem, num raio de 3 m.|Mal 3"],
+["circulo-magico-contra-o-caos-35", "Círculo Mágico contra o Caos", "Magic Circle against Chaos", null, "Clr3 Pal3 FM3|Abj|Padrão|Toque|V, G, M/FD|10 minutos/nível|Vontade anula (inofensiva)|Como proteção contra o caos, num raio de 3 m.|Ordem 3"],
+["circulo-magico-contra-a-ordem-35", "Círculo Mágico Contra a Ordem", "Magic Circle against Law", null, "Clr3 Pal3 FM3|Abj|Padrão|Toque|V, G, M/FD|10 minutos/nível|Vontade anula (inofensiva)|Como proteção contra a ordem, num raio de 3 m.|Caos 3"],
+["colera-da-ordem-35", "Cólera da Ordem", "Order's Wrath", null, "Dom4|Evo|Padrão|Médio (50 metros + 3 metros/nível)|V, G|Instantânea|Vontade parcial; veja texto|Causa dano a criaturas caóticas e as atordoa.|Ordem 4"],
+["comandar-mortos-vivos-35", "Comandar Mortos-Vivos", "Command Undead", null, "FM2|Nec|Padrão|Curto (7,5 m + 1,5 m/2 níveis)|V, G, M|1 dia/nível|Vontade anula (veja texto)|Morto-vivo obedece suas ordens.|"],
+["comandar-plantas-35", "Comandar Plantas", "Command Plants", null, "Drd4 Rgr3|Tra|Padrão|Curto (7,5 m + 1,5 m/2 níveis)|V|1 dia/nível|Vontade anula|Criaturas vegetais obedecem você.|Planta 4"],
+["condicao-35", "Condição", "Status", null, "Clr2|Adv|Padrão|Toque|V, G|1 hora/nível|Vontade anula (inofensiva)|Monitora a posição e o estado de aliados.|"],
+["confundir-deteccao-35", "Confundir Detecção", "Misdirection", null, "Brd2 FM2|Ilu|Padrão|Curto (7,5 m + 1,5 m/2 níveis)|V, G|1 hora/nível|Nenhum ou Vontade anula; veja texto|Engana magias de adivinhação sobre uma criatura ou objeto.|"],
+["confusao-menor-35", "Confusão Menor", "Lesser Confusion", null, "Brd1|Enc||Curto (7,5 m + 1,5 m/2 níveis)|V, G, FD|1 rodada||Uma criatura fica confusa por 1 rodada.|"],
+["conjuracao-de-sombras-35", "Conjuração de Sombras", "Shadow Conjuration", null, "Brd4 FM4|Ilu|Padrão|Veja texto|V G|Veja texto|Vontade desacredita (se interagir); varia; veja texto|Imita conjurações de até 3º nível, 20% reais.|"],
+["conjuracao-de-sombras-maior-35", "Conjuração de Sombras Maior", "Greater Shadow Conjuration", null, "FM7|Ilu||||||Como conjuração de sombras, mas até 6º nível e 60% real.|"],
+["consagrar-35", "Consagrar", "Consecrate", null, "Clr2|Evo|Padrão|Curto (7,5 m + 1,5 m/2 níveis)|V, G, M, FD|2 horas/nível|Nenhum|Fortalece a área contra o mal e mortos-vivos.|"],
+["conspurcar-35", "Conspurcar", "Unhallow", null, "Clr5 Drd5|Evo|24 horas|Toque|V, G, M|Instantânea|Veja texto|Área amaldiçoada com uma magia fixa.|"],
+["conto-das-rochas-35", "Conto das Rochas", "Stone Tell", null, "Drd6|Adv|10 minutos|Pessoal|V, G, FD|1 minuto/nível O personagem adquire a habilidade de conversar com as rochas, que lhe revelam quem ou o que as tocou, assim como qualquer coisa escondida ou oculta por elas. As rochas fornecem descrições completas quando indagadas. A perspectiva, percepção e conhecimento de uma rocha pode impedir o fornecimento dos detalhes desejados (de acordo com o Mestre). É possível dialogar com pedras naturais ou trabalhadas. Controlar Água Transmutação [Água] Nível: Clr 4, Drd 4, Fet/Mag 6, Água 4||Conversa com pedras naturais ou trabalhadas.|"],
+["controlar-mortos-vivos-35", "Controlar Mortos-Vivos", "Control Undead", null, "FM7|Nec|Padrão|Curto (7,5 m +13 m/2 níveis)|V, G, M|1 min/nível|Vontade anula|Mortos-vivos não atacam você enquanto estão sob seu comando.|"],
+["controlar-plantas-35", "Controlar Plantas", "Control Plants", null, "Drd8|Tra|Padrão|Curto (7,5 m + 1,5 m/2 níveis)|V, G, FD|1 min/nível|Vontade anula|Controla as ações de criaturas vegetais.|Planta 8"],
+["controlar-os-ventos-35", "Controlar os Ventos", "Control Winds", null, "Drd5|Tra|Padrão|12 m/nível|V, G|10 minutos/nível|Fortitude anula|Muda a direção e a força do vento.|Ar 5"],
+["convocar-tempestade-de-relampagos-35", "Convocar Tempestade de Relâmpagos", "Call Lightning Storm", null, "Drd5|Evo|Padrão|Pessoal|V, G, M/FD|1 minuto/nível (D)||Como convocar relâmpagos, mas com 5d6 por raio.|"],
+["corpo-de-ferro-35", "Corpo de Ferro", "Iron Body", null, "FM8|Tra|Padrão|Pessoal|V, G, M/FD|1 minuto/nível (D)||Seu corpo vira ferro vivo.|Terra 8"],
+["criar-itens-efemeros-35", "Criar Itens Efêmeros", "Minor Creation", null, "FM4|Con|1 minuto|0 metro|V, G, M|1 hora/nível|Nenhum|Cria um objeto de tecido ou madeira.|"],
+["criar-itens-temporarios-35", "Criar Itens Temporários", "Major Creation", null, "FM5|Con|10 minutos|Curto (7,5 m +1,5 m/2 níveis)|V, G, M|Veja texto|Nenhum|Como criar itens efêmeros, mas também de pedra e metal.|"],
+["criar-mortos-vivos-maior-35", "Criar Mortos-Vivos Maior", "Create Greater Undead", null, "Clr8 FM8|Nec||||||Cria sombras, aparições, espectros ou devoradores.|Morte 8"],
+["curar-ferimentos-criticos-em-massa-35", "Curar Ferimentos Críticos em Massa", "Mass Cure Critical Wounds", null, "Clr8 Drd9|Con||||||Cura 4d8 +1/nível em uma criatura por nível.|Cura 8"],
+["curar-ferimentos-graves-em-massa-35", "Curar Ferimentos Graves em Massa", "Mass Cure Serious Wounds", null, "Clr7 Drd8|Con||||||Cura 3d8 +1/nível em uma criatura por nível.|"],
+["curar-ferimentos-moderados-em-massa-35", "Curar Ferimentos Moderados em Massa", "Mass Cure Moderate Wounds", null, "Brd6 Clr6 Drd7|Con||||||Cura 2d8 +1/nível em uma criatura por nível.|"],
+["curar-montaria-35", "Curar Montaria", "Heal Mount", null, "Pal3|Con|Padrão|Toque|V, G|Instantânea|Vontade anula (inofensiva)|Como cura completa, mas só na montaria especial do paladino.|"],
+["desejo-restrito-35", "Desejo Restrito", "Limited Wish", null, "FM7|Uni|Padrão|Veja texto|V, G, XP|Veja texto|Nenhum; veja texto|Altera a realidade dentro de limites.|"],
+["desespero-35", "Desespero", "Doom", null, "Clr1|Nec|Padrão|Médio (30 m + 3 m/nível)|V, G, FD|1 min./nível CAPÍTULO 11: MAGIAS 193|Vontade anula|Uma criatura fica abalada: −2 em ataques, testes e resistências.|"],
+["desespero-esmagador-35", "Desespero Esmagador", "Crushing Despair", null, "Brd3 FM4|Enc|Padrão|9 m|V, G, M||Vontade anula|Alvos sofrem −2 em ataques, dano, resistências e testes.|"],
+["deslocamento-35", "Deslocamento", "Displacement", null, "Brd3 FM3|Ilu|Padrão|Toque|V, M|1 rodada/nível (D)|Vontade anula (inofensiva)|Ataques contra o alvo têm 50% de chance de errar.|"],
+["destruicao-35", "Destruição", "Destruction", null, "Clr7|Nec|l ação padrão|Curto (7,5 m 4 1,5 m/2 níveis)|V, G, F|Instantânea|Fortitude parcial|Mata o alvo e destrói o corpo.|Morte 7"],
+["destruicao-rastejante-35", "Destruição Rastejante", "Creeping Doom", null, "Drd7|Con|1 rodada 194 CAPÍTULO 11: MAGIAS|Curto (7,5 m + 1,5 m/2 níveis)/30 m (veja texto)|V, G|1 minuto/nível|Nenhum|Enxames de centopeias atacam sob seu comando.|"],
+["destruicao-sagrada-35", "Destruição Sagrada", "Holy Smite", null, "Dom4|Evo|Padrão|Médio (30 metros + 3 metros/nível)|V, G|Instantânea (1 rodada); veja texto|Vontade parcial; veja texto|Causa dano a criaturas malignas e as cega.|Bem 4"],
+["destruir-mortos-vivos-35", "Destruir Mortos-Vivos", "Undeath to Death", null, "Clr6 FM6|Nec|Padrão|Médio (30 m + 3 m/nível)|V, G, M/FD|Instantânea|Vontade anula|Destrói 1d4/nível DV de mortos-vivos (máx. 20d4).|"],
+["detectar-animais-ou-plantas-35", "Detectar Animais ou Plantas", "Detect Animals or Plants", null, "Drd1 Rgr1|Adv|Padrão|Longo (120 m + 12 m/nível)|V, G|Concentração, até 10 min/nível (D)|Nenhum|Detecta tipos de animais ou plantas.|"],
+["detectar-armadilhas-35", "Detectar Armadilhas", "Detect Snares and Pits", null, "Drd1 Rgr1|Adv|Padrão|18 m|V, G|Concentração, até 10 min/nível (D)|Nenhum|Revela armadilhas naturais ou simples.|"],
+["detectar-o-bem-35", "Detectar o Bem", "Detect Good", null, "Clr1|Adv||||||Revela criaturas, magias e objetos bondosos.|"],
+["detectar-o-caos-35", "Detectar o Caos", "Detect Chaos", null, "Clr1|Adv||||||Revela criaturas, magias e objetos caóticos.|"],
+["detectar-o-mal-35", "Detectar o Mal", "Detect Evil", null, "Clr1|Adv|Padrão|18 m|V, G, FD|Concentração, até 10 min./nível (D)|Nenhum|Revela criaturas, magias e objetos malignos.|"],
+["detectar-mortos-vivos-35", "Detectar Mortos-Vivos", "Detect Undead", null, "Clr1 Pal1 FM1|Adv|Padrão|18 m|V, G, M/FD|Concentração, até 1 min./nível (D)|Nenhum|Revela mortos-vivos a até 18 m.|"],
+["detectar-a-ordem-35", "Detectar a Ordem", "Detect Law", null, "Clr1|Adv||||||Revela criaturas, magias e objetos leais.|"],
+["detectar-portas-secretas-35", "Detectar Portas Secretas", "Detect Secret Doors", null, "Brd1 FM1|Adv|Padrão|18 m|V, G|Concentração, até 1 min./nível (D)|Nenhum|Revela portas escondidas a até 18 m.|Conhecimento 1"],
+["detectar-venenos-35", "Detectar Venenos", "Detect Poison", null, "Clr0 Drd0 Pal1 FM0|Adv|Padrão|Curto (7,5 m + 1,5 m/2 níveis) Alvo ou Área: 1 criatura, 1 objeto ou 1 cubo de 1,5 m|V, G|Instantânea|Nenhum|Descobre se criatura ou objeto está envenenado.|"],
+["detectar-videncia-35", "Detectar Vidência", "Detect Scrying", null, "Brd4 FM4|Adv|Padrão|12 m|V, G, M|24 horas|Nenhum Resistência à Magia: Não O conjurador é imediatamente avisado sobre qualquer tentativa de espioná-lo através de efeitos de adivinhação (vidência). Os efeitos da magia emanam do conjurador e o acompanham. Ele descobre a localização de qualquer sensor mágico dentro da área afetada. Se a tentativa de espionagem se originar da área da magia, ele também descobre sua localização. Se a origem da tentativa estiver além da área afetada, o personagem|Avisa sobre espionagem mágica.|"],
+["discernir-localizacao-35", "Discernir Localização", "Discern Location", null, "Clr8 FM8|Adv|10 minutos|Ilimitado|V, G, FD|Instantânea|Nenhum|Mostra a localização exata de uma criatura ou objeto.|Conhecimento 8"],
+["discernir-mentiras-35", "Discernir Mentiras", "Discern Lies", null, "Clr4 Pal3|Adv|Padrão|Curto (7,5 m + 1,5 m/2 níveis)|V, G, FD|Concentração, até 1 rodada/nível|Vontade anula|Revela mentiras deliberadas.|"],
+["disjuncao-de-mordenkainen-35", "Disjunção de Mordenkainen", "Mordenkainen's Disjunction", null, "FM9|Abj|Padrão|Curto (7,5 m + 1,5 m/2 níveis)|V|Instantânea|Vontade anula (objeto)|Anula magias e itens mágicos.|Magia 9"],
+["dissimular-tendencia-35", "Dissimular Tendência", "Undetectable Alignment", null, "Brd1 Clr2 Pal2|Abj|Padrão|Curto (7,5 m + 1,5 m/2 níveis)|V, G|24 horas|Vontade anula (objeto)|Esconde a tendência por 24 horas.|"],
+["dissipar-o-bem-35", "Dissipar o Bem", "Dispel Good", null, "Clr5|Abj||||||+4 contra ataques de criaturas bondosas; pode bani-las.|Mal 5"],
+["dissipar-o-caos-35", "Dissipar o Caos", "Dispel Chaos", null, "Clr5 Pal4|Abj||||||+4 contra ataques de criaturas caóticas; pode bani-las.|Ordem 5"],
+["dissipar-magia-maior-35", "Dissipar Magia Maior", "Greater Dispel Magic", null, "Brd5 Clr6 Drd6 FM6|Abj|Padrão|Médio (30 m + 3 m/nível) Alvo ou Área: 1 conjurador, 1 criatura ou 1 objeto; ou explosão de 6 m de raio|V, G|Instantânea|Nenhum|Como dissipar magia, mas até +20 no teste.|"],
+["dissipar-a-ordem-35", "Dissipar a Ordem", "Dispel Law", null, "Clr5|Abj||||||+4 contra ataques de criaturas leais; pode bani-las.|Caos 5"],
+["ditado-35", "Ditado", "Dictum", null, "Clr7|Evo|Padrão|12 m|V|Instantânea|Nenhum ou Vontade anula (veja texto)|Mata, paralisa, retarda ou ensurdece criaturas não leais.|Ordem 7"],
+["dominar-animal-35", "Dominar Animal", "Dominate Animal", null, "Drd3|Enc|1 rodada|Curto (7,5 m +1,5 m/2 níveis)|V, G|1 rodada/nível|Vontade anula|Controla um animal por telepatia.|Animal 3"],
+["drenar-energia-35", "Drenar Energia", "Energy Drain", null, "Clr9 FM9|Nec|Padrão|Curto (7,5 m + 1,5 m/2 níveis)|V, G|Instantânea|Fortitude parcial (veja texto de drenar temporário)|Raio dá 2d4 níveis negativos.|"],
+["drenar-forca-vital-35", "Drenar Força Vital", "Death Knell", null, "Clr2|Nec|Padrão|Toque|V, G|Instantânea/10 minutos por DV alvo (veja texto)|Vontade anula|Mata uma criatura moribunda; você ganha 1d8 PV temporários, +2 FOR e +1 nível de conjurador.|Morte 2"],
+["drenar-temporario-35", "Drenar Temporário", "Enervation", null, "FM4|Nec|Padrão|Curto (7,5 m + 1,5 m/2 níveis)|V, G|Instantânea|Nenhum|Raio dá 1d4 níveis negativos.|"],
+["elucubracao-de-mordenkainen-35", "Elucubração de Mordenkainen", "Mordenkainen's Lucubration", null, "FM6|Tra|Padrão|Pessoal|V, G|Instantânea O personagem recupera instantaneamente uma magia de 5° nível ou inferior que já tenha conjurado nas últimas 24 horas. Ela deve ter sido conjurada du- rante esse período. A magia recuperada é armazenada em sua mente como se tivesse sido preparada usando o método normal. Se essa magia exigir componentes materiais, o conjurador deve fornecê-los – e somente conseguirá conjurá-la depois que os componentes estiverem disponíveis. Encarnação Fantasmagórica Ilusão (Fantasma) [Medo, de Ação Mental]||Recupera uma magia de até 5º nível já conjurada.|Mag 6"],
+["encolher-item-35", "Encolher Item", "Shrink Item", null, "FM3|Tra|Padrão|Toque|V, G|Um dia/nível; veja texto|Vontade anula (objeto)|Objeto encolhe para 1/16 do tamanho.|"],
+["enfeiticar-animal-35", "Enfeitiçar Animal", "Charm Animal", null, "Drd1 Rgr1|Enc|Padrão|Curto (7,5 m + 1,5 m/2 níveis)|V, G|1 hora/nível|Vontade anula|Um animal te trata como amigo.|"],
+["enfeiticar-monstro-35", "Enfeitiçar Monstro", "Charm Monster", null, "Brd3 FM4|Enc|Padrão|Curto (7,5 m + 1,5 m/2 níveis)|V, G|1 dia/nível|Vontade anula|Uma criatura te trata como aliada.|"],
+["enfeiticar-monstro-em-massa-35", "Enfeitiçar Monstro em Massa", "Mass Charm Monster", null, "Brd6 FM8|Enc|Padrão|Curto (7,5 m + 1,5 m/2 níveis)|V|1 dia/nível|Vontade anula|Como enfeitiçar monstro, em todos a menos de 9 m.|"],
+["enfraquecer-plantas-35", "Enfraquecer Plantas", "Diminish Plants", null, "Drd3 Rgr3|Tra|Padrão|Veja texto Alvo ou Área: Veja texto|V, G, FD|Instantânea|Nenhum|Reduz plantas ou impede que cresçam.|"],
+["envenenamento-35", "Envenenamento", "Poison", null, "Clr4 Drd3|Nec|Padrão|Toque|V, G, FD|Instantânea; veja texto|Fortitude anula; veja texto|Toque causa 1d10 de CON, repete em 1 minuto.|"],
+["escudo-entropico-35", "Escudo Entrópico", "Entropic Shield", null, "Clr1|Abj|Padrão|Pessoal|V, G|1 minuto/nível Um campo mágico multicolorido de energia caótica envolve o conjurador. Este campo desvia fle- chas, raios e outros ataques à distância. Cada ataque à distância direcionado contra o personagem que exija uma jogada de ataque (incluindo a flecha ácida de Melf, raio do enfraquecimento, etc.) sofre 20% de chance de falha (similar ao efeito de camuflagem). O escudo não afeta os demais ataques que simplesmente afetem longas distâncias, como o sopro dos dragões. Escudo da Fé Abjuração||Ataques à distância contra você têm 20% de chance de errar.|Sorte 1"],
+["escudo-da-ordem-35", "Escudo da Ordem", "Shield of Law", null, "Clr8|Abj|Padrão|6 metros|V, G, F|1 rodada/nível (D)|Veja texto|+4 na CA, +4 em resistências, RM 25 contra o caos.|Ordem 8"],
+["esculpir-o-som-35", "Esculpir o Som", "Sculpt Sound", null, "Brd3|Tra|Padrão|Curto (7,5 metros + 1,5 metro/2 níveis)|V, G|1 hora/nível (D)|Vontade anula (objeto)|Cria sons novos ou muda os existentes.|"],
+["escuridao-profunda-35", "Escuridão Profunda", "Deeper Darkness", null, "Clr3|Evo||||1 dia/nível (D)||Objeto irradia escuridão sobrenatural num raio de 18 m.|"],
+["esfera-de-invisibilidade-35", "Esfera de Invisibilidade", "Invisibility Sphere", null, "Brd3 FM3|Ilu|Padrão|Pessoal ou toque|V G, M|1 minuto/nível (D)|Vontade anula (inofensiva) ou Vontade anula (inofensiva, objeto)|Deixa todos a até 3 m de você invisíveis.|"],
+["esfera-prismatica-35", "Esfera Prismática", "Prismatic Sphere", null, "FM9|Abj|Padrão|3 metros|V|10 minutos/nível (D)|Veja texto|Como muralha prismática, mas em volta de você.|Proteção 9, Sol 9"],
+["esfera-telecinetica-de-otiluke-35", "Esfera Telecinética de Otiluke", "Telekinetic Sphere", null, "FM8|Evo|Padrão|Curto (7,5 m + 1,5 m/2 níveis)|V, G, M|1 minuto/nível (D)|Reflexos anula (objeto)|Como esfera resiliente, mas você move a esfera.|"],
+["esfriar-metal-35", "Esfriar Metal", "Chill Metal", null, "Drd2|Tra|Padrão|Curto (7,5 m + 1,5 m/2 níveis)|V, G, FD|7 rodadas|Vontade anula (objeto)|Metal fica gelado e causa dano a quem tocar.|"],
+["espada-sagrada-35", "Espada Sagrada", "Holy Sword", null, "Pal4|Evo|Padrão|Toque|V, G|1 rodada/nível|Nenhum|Arma vira +5 sagrada.|"],
+["esplendor-da-aguia-35", "Esplendor da Águia", "Eagle's Splendor", null, "Brd2 Clr2 Pal2 FM2|Tra|Padrão|Toque|V, G, M/FD|1 minuto/nível|Vontade anula (inofensiva)|Alvo ganha +4 em CAR por 1 min/nível.|Pal 2 Fet/Mag 2"],
+["esplendor-da-aguia-em-massa-35", "Esplendor da Águia em Massa", "Mass Eagle's Splendor", null, "Brd6 Clr6|Tra||||||Como esplendor da águia, em uma criatura por nível.|"],
+["estase-temporal-35", "Estase Temporal", "Temporal Stasis", null, "FM8|Tra|Padrão|Toque|V, G, M|Permanente|Fortitude anula|Coloca o alvo em animação suspensa.|"],
+["estatua-35", "Estátua", "Statue", null, "FM7|Tra|1 rodada|Toque|V, G, M|1 hora/nível (D)|Vontade anula (inofensiva)|Alvo pode virar estátua à vontade.|"],
+["evaporacao-35", "Evaporação", "Horrid Wilting", null, "FM8|Nec|Padrão|Longo (120 m + 12 m/nível)|V, G, M/FD|Instantânea|Fortitude para reduzir à metade|Causa 1d6/nível a criaturas a menos de 9 m.|Água 8"],
+["evocacao-de-sombras-35", "Evocação de Sombras", "Shadow Evocation", null, "Brd5 FM5|Ilu|Padrão|Veja texto|V, G|Veja texto|Vontade desacredita (se interagir)|Imita evocações de até 4º nível, 20% reais.|"],
+["evocacao-de-sombras-maior-35", "Evocação de Sombras Maior", "Greater Shadow Evocation", null, "FM8|Ilu|Padrão|Veja texto|V, G|Veja texto|Vontade desacredita (se interagir)|Como evocação de sombras, mas até 7º nível e 60% real.|"],
+["explosao-sonora-35", "Explosão Sonora", "Sound Burst", null, "Brd2 Clr2|Evo|Padrão|Curto (7,5 metros + 1,5 metro/2 níveis)|V, G, F/F D|Instantânea|Fortitude parcial|1d8 de dano sônico e pode atordoar.|"],
+["expulsao-35", "Expulsão", "Dismissal", null, "Clr4 FM5|Abj|Padrão|Curto (7,5 m + 1,5 m/2 níveis)|V, G, FD|Instantânea|Vontade anula (veja texto)|Força uma criatura a voltar ao seu plano.|"],
+["extinguir-fogo-35", "Extinguir Fogo", "Quench", null, "Drd3|Tra|Padrão|Médio (30 metros + 3 metros/nível) Área ou Efeito: Um cubo de 6 metros/nível (M) ou um item mágico baseado em fogo|V, G, FD|Instantânea|Nenhum ou Vontade anula (objeto)|Apaga incêndios grandes.|"],
+["flecha-de-chamas-35", "Flecha de Chamas", "Flame Arrow", null, "FM3|Tra|Padrão|Curto (7,5 m + 1,5 m/2 níveis)|V, G, M|10 minutos/nível|Nenhum|Flechas causam +1d6 de fogo.|"],
+["forca-dos-justos-35", "Força dos Justos", "Righteous Might", null, "Clr5|Tra|Padrão|Pessoal|V G, FD|1 rodada/nível (D) A altura do personagem imediatamente dobra e o peso aumenta em oito vezes. Esse aumento muda sua categoria de tamanho em um nível (Médio para Grande, por exemplo). Ele recebe +8 de bônus de tamanho de Força e +4 de bônus de tamanho de Cons- tituição. Recebe também +4 de bônus de melhoria em sua armadura natural, Redução de Dano 5/mal (se o conjurador normalmente canaliza energia positiva) ou Redução de Dano 5/bem (se ele normalmente canaliza energia negativa). No 12° nível, essa Redução de Dano se torna 1 O/||Você cresce e ganha bônus de combate.|Força 5"],
+["forca-do-touro-em-massa-35", "Força do Touro em Massa", "Mass Bull's Strength", null, "Clr6 Drd6 FM6|Tra|Padrão|Curto (7,5 m + 1,5 m/2 níveis)|V, G, M/F D|1 min/nível|Vontade anula (inofensiva)|Como força do touro, em uma criatura por nível.|"],
+["forma-de-arvore-35", "Forma de Árvore", "Tree Shape", null, "Drd2 Rgr3|Tra|Padrão|Pessoal|V, G, FD|1 hora/nível (D) Através dessa magia, o personagem é capaz de assu- mir a forma de uma árvore ou arbusto vivo Grande ou um tronco morto com alguns galhos Grande. Mesmo uma inspeção mais apurada será incapaz de revelar que a árvore em questão é na verdade uma criatura camuflada. Para todos os testes normais, o personagem será uma árvore ou arbusto, porém detectar magia revelará uma pequena aura de transmutação na árvore. Enquanto se mantiver nessa forma, o conjurador poderá observar tudo que acontece ao seu redor como se estivesse em sua forma normal e seus pontos de vida e testes de re-||Você parece uma árvore por 1 h/nível.|"],
+["furia-35", "Fúria", "Rage", null, "Brd2 FM3|Enc|Padrão|Médio (30 metros + 3 metros/nível)|V, G|Concentração +1 rodada/nível (D)|Nenhum|Aliados ganham +2 FOR e CON, +1 Von, −2 CA.|"],
+["globo-de-invulnerabilidade-menor-35", "Globo de Invulnerabilidade Menor", "Lesser Globe of Invulnerability", null, "FM4|Abj|Padrão|3 metros de raio|V, G, M|1 rodada/nível (D)|Nenhum|Barra magias de 3º nível ou menor.|"],
+["grito-35", "Grito", "Shout", null, "Brd4 FM4|Evo||||||Ensurdece todos num cone e causa 5d6 de dano sônico.|"],
+["grito-da-banshee-35", "Grito da Banshee", "Wail of the Banshee", null, "FM9|Nec|Padrão|Curto (7,5 metros + 1,5 metro/2 níveis)|V|Instantânea|Fortitude anula|Mata uma criatura por nível.|Morte 9"],
+["grito-maior-35", "Grito Maior", "Greater Shout", null, "Brd6 FM8|Evo||18 metros|V, G, F||Fortitude parcial ou Refle- xos anula (objeto); veja texto|Devastador grito: 10d6 sônico, atordoa e ensurdece.|"],
+["grupo-de-elementais-35", "Grupo de Elementais", "Elemental Swarm", null, "Drd9|Con|10 minutos|Médio (30 m + 3 m/nível)|V, G|10 minutos/nível (D)|Nenhum|Invoca vários elementais.|Ar 9, Terra 9, Fogo 9, Água 9"],
+["heroismo-maior-35", "Heroísmo Maior", "Greater Heroism", null, "Brd5 FM6|Enc|Padrão|Toque|V, G|1 minuto/nível|Vontade anula (objeto)|+4 em ataques, resistências e perícias; imune a medo.|"],
+["hipnotismo-35", "Hipnotismo", "Hypnotism", null, "Brd1 FM1|Enc|1 rodada|Curto (7,5 m + 1,5 m/2 níveis)|V, G|2d4 rodadas (O)|Vontade anula|Fascina 2d4 DV de criaturas.|"],
+["homens-vegetais-35", "Homens Vegetais", "Shambler", null, "Drd9|Con|Padrão|Médio (30 metros + 3 metros/nível)|V, G|Sete dias ou sete meses (D); veja texto|Nenhum|Invoca 1d4+2 monstros de musgo.|Planta 9"],
+["imagem-menor-35", "Imagem Menor", "Minor Image", null, "Brd2 FM2|Ilu||||Concentração + 2 rodadas||Como imagem silenciosa, mas com um pouco de som.|"],
+["imagem-permanente-35", "Imagem Permanente", "Permanent Image", null, "Brd6 FM6|Ilu||||Permanente (D)||Inclui som, cheiro e calor; permanente.|"],
+["imagem-persistente-35", "Imagem Persistente", "Persistent Image", null, "Brd5 FM5|Ilu||||1 minuto/nível (D)||Como imagem maior, mas sem concentração.|"],
+["imagem-programada-35", "Imagem Programada", "Programmed Image", null, "Brd6 FM6|Ilu||||Permanente até engatilhada, então 1 rodada/nível||Como imagem maior, ativada por uma condição.|"],
+["imobilizar-animal-35", "Imobilizar Animal", "Hold Animal", null, "Drd2 Rgr2|Enc|Padrão|Médio (30 metros 4 3 metros/nível)|V, G|1 rodada/nível (D), veja texto|Vontade anula, veja texto|Paralisa um animal por 1 rodada/nível.|Animal 2"],
+["imobilizar-monstro-em-massa-35", "Imobilizar Monstro em Massa", "Mass Hold Monster", null, "FM9|Enc|Padrão|Médio (30 metros 4 3 metros/nível)|V, G F/FD|1 rodada/nível (D), veja texto|Vontade anula, veja texto|Como imobilizar monstro, em todos a menos de 9 m.|"],
+["imobilizar-mortos-vivos-35", "Imobilizar Mortos-Vivos", "Halt Undead", null, "FM3|Nec|Padrão|Médio (30 metros + 3 metros/nível)|V, G, M|1 rodada/nível|Vontade anula (veja texto)|Imobiliza mortos-vivos por 1 rodada/nível.|"],
+["imobilizar-pessoa-em-massa-35", "Imobilizar Pessoa em Massa", "Mass Hold Person", null, "FM7|Enc|Padrão|Médio (30 metros 4 3 metros/nível)|V, G F/FD|1 rodada/nível (D), veja texto|Vontade anula, veja texto|Como imobilizar pessoa, em todos a menos de 9 m.|"],
+["implosao-35", "Implosão", "Implosion", null, "Clr9|Evo|Padrão|Curto (7,5 m + 1,5 m/2 níveis)|V, G|Concentração (até 4 rodadas)|Fortitude anula|Mata uma criatura por rodada.|Destruição 9"],
+["imunidade-a-magia-35", "Imunidade à Magia", "Spell Immunity", null, "Clr4|Abj|Padrão|Toque|V, G FD 208 CAPÍTULO 11: MAGIAS|10 minutos/nível|Vontade anula (inofensiva)|Alvo fica imune a uma magia a cada 4 níveis.|Proteção 4, Força 4"],
+["imunidade-a-magia-maior-35", "Imunidade à Magia Maior", "Greater Spell Immunity", null, "Clr8|Abj|Padrão|Toque|V, G FD 208 CAPÍTULO 11: MAGIAS|10 minutos/nível|Vontade anula (inofensiva)|Como imunidade à magia, mas até magias de 8º nível.|"],
+["infligir-ferimentos-criticos-35", "Infligir Ferimentos Críticos", "Inflict Critical Wounds", null, "Clr4|Nec||||||Toque causa 4d8 +1/nível (máx. +20).|Destruição 4"],
+["infligir-ferimentos-criticos-em-massa-35", "Infligir Ferimentos Críticos em Massa", "Mass Inflict Critical Wounds", null, "Clr8|Nec||||||Causa 4d8 +1/nível em uma criatura por nível.|"],
+["infligir-ferimentos-graves-35", "Infligir Ferimentos Graves", "Inflict Serious Wounds", null, "Clr2|Nec|Padrão|Toque|V, G|Instantânea|Vontade metade|Toque causa 3d8 +1/nível (máx. +15).|"],
+["infligir-ferimentos-graves-em-massa-35", "Infligir Ferimentos Graves em Massa", "Mass Inflict Serious Wounds", null, "Clr6|Nec||||||Causa 3d8 +1/nível em uma criatura por nível.|"],
+["infligir-ferimentos-minimos-35", "Infligir Ferimentos Mínimos", "Inflict Minor Wounds", null, "Clr0|Nec|Padrão|Toque|V, G|Instantânea|Vontade metade|Toque causa 1 de dano.|"],
+["infligir-ferimentos-moderados-35", "Infligir Ferimentos Moderados", "Inflict Moderate Wounds", null, "Clr2|Nec|Padrão|Toque|V, G|Instantânea|Vontade metade|Toque causa 2d8 +1/nível (máx. +10).|"],
+["infligir-ferimentos-moderados-em-massa-35", "Infligir Ferimentos Moderados em Massa", "Mass Inflict Moderate Wounds", null, "Clr6|Nec||||||Causa 2d8 +1/nível em uma criatura por nível.|"],
+["insanidade-35", "Insanidade", "Insanity", null, "FM7|Enc|I ação padrão|Médio (30 metros + 3 metros/nível)|V, G|Instantânea|Vontade anula|Alvo fica permanentemente confuso.|"],
+["instante-de-presciencia-35", "Instante de Presciência", "Moment of Prescience", null, "FM8|Adv|Padrão|Pessoal|V, G|1 hora nível ou até ser dissipada||Bônus de intuição de +1/nível numa jogada.|Sorte 8"],
+["intuir-direcao-35", "Intuir Direção", "Know Direction", null, "Brd0 Drd0|Adv|Padrão CAPÍTULO 11: MAGIAS 209|Pessoal|V, G|Instantânea O personagem instantaneamente sabe a direção norte de sua posição atual. A magia é efetiva em locais onde o “norte” existe, porém não funcionam em cená- rios extra-planares. O conhecimento do norte é correto no momento da conjuração, mas o personagem pode se perder novamente em pouco tempo se não achar algum ponto de referência externo para ajudá-lo a manter a direção de seu caminho. Inverter a Gravidade||Você sabe para onde fica o norte.|"],
+["invisibilidade-contra-animais-35", "Invisibilidade Contra Animais", "Hide from Animals", null, "Drd1 Rgr1|Abj|Padrão|Toque|G, FD|10 minutos/nível (D)|Vontade anula (objeto)|Animais não percebem uma criatura por nível.|"],
+["invisibilidade-contra-mortos-vivos-35", "Invisibilidade contra Mortos-Vivos", "Hide from Undead", null, "Clr1|Abj|Padrão|Toque|V, G, FD|10 minutos/nível (D)|Vontade anula (objeto); veja texto|Mortos-vivos não percebem uma criatura por nível.|"],
+["invisibilidade-em-massa-35", "Invisibilidade em Massa", "Mass Invisibility", null, "FM7|Ilu|Padrão|Longo (120 m + 12 m/nível)|V, G, M|1 minuto/nível (D)|Vontade anula (inofensiva) ou Vontade anula (inofensiva, objeto)|Como invisibilidade, mas afeta todos no alcance.|"],
+["invocar-aliado-da-natureza-i-35", "Invocar Aliado da Natureza I", "Summon Nature's Ally I", null, "Drd1 Rgr1|Con|1 rodada|Curto (7,5 m + 1,5 m/2 níveis)|V, G, FD|1 rodada/nível (D)|Nenhum|Invoca uma criatura natural para lutar por você.|"],
+["invocar-aliado-da-natureza-ii-35", "Invocar Aliado da Natureza II", "Summon Nature's Ally II", null, "Drd2 Rgr2|Con||||||Invoca uma criatura natural para lutar por você.|"],
+["invocar-aliado-da-natureza-iii-35", "Invocar Aliado da Natureza III", "Summon Nature's Ally III", null, "Drd3 Rgr3|Con|1 rodada|Curto (7,5 m + 1,5 m/2 níveis)|V, G, FD|1 rodada/nível (D)|Nenhum|Invoca uma criatura natural para lutar por você.|"],
+["invocar-aliado-da-natureza-iv-35", "Invocar Aliado da Natureza IV", "Summon Nature's Ally IV", null, "Drd4 Rgr4|Con|1 rodada|Curto (7,5 m + 1,5 m/2 níveis)|V, G, FD|1 rodada/nível (D)|Nenhum|Invoca uma criatura natural para lutar por você.|Animal 4"],
+["invocar-aliado-da-natureza-v-35", "Invocar Aliado da Natureza V", "Summon Nature's Ally V", null, "Drd5|Con|1 rodada|Curto (7,5 m + 1,5 m/2 níveis)|V, G, FD|1 rodada/nível (D)|Nenhum|Invoca uma criatura natural para lutar por você.|"],
+["invocar-aliado-da-natureza-vi-35", "Invocar Aliado da Natureza VI", "Summon Nature's Ally VI", null, "Drd6|Con|1 rodada|Curto (7,5 m + 1,5 m/2 níveis)|V, G, FD|1 rodada/nível (D)|Nenhum|Invoca uma criatura natural para lutar por você.|"],
+["invocar-aliado-da-natureza-vii-35", "Invocar Aliado da Natureza VII", "Summon Nature's Ally VII", null, "Drd7|Con|1 rodada|Curto (7,5 m + 1,5 m/2 níveis)|V, G, FD|1 rodada/nível (D)|Nenhum|Invoca uma criatura natural para lutar por você.|"],
+["invocar-aliado-da-natureza-viii-35", "Invocar Aliado da Natureza VIII", "Summon Nature's Ally VIII", null, "Drd8|Con|1 rodada|Curto (7,5 m + 1,5 m/2 níveis)|V, G, FD|1 rodada/nível (D)|Nenhum|Invoca uma criatura natural para lutar por você.|Animal 8"],
+["invocar-aliado-da-natureza-ix-35", "Invocar Aliado da Natureza IX", "Summon Nature's Ally IX", null, "Drd9|Con|1 rodada|Curto (7,5 m + 1,5 m/2 níveis)|V, G, FD|1 rodada/nível (D)|Nenhum|Invoca uma criatura natural para lutar por você.|"],
+["invocar-criaturas-i-35", "Invocar Criaturas I", "Summon Monster I", null, "Brd1 Clr1 FM1|Con|1 rodada|Curto (7,5 m 4 1,5 m/2 níveis)|V, G, F/FD|1 rodada/nível (D)|Nenhum|Invoca uma criatura extraplanar para lutar por você.|"],
+["invocar-enxames-35", "Invocar Enxames", "Summon Swarm", null, "Brd2 Drd2 FM2|Con|1 rodada|Curto (7,5 m + 1,5 m/2 níveis)|V, G, M/FD|Concentração + 2 rodadas|Nenhum|Invoca um enxame de morcegos, ratos ou aranhas.|"],
+["lama-em-pedra-35", "Lama em Pedra", "Transmute Mud to Rock", null, "Drd5 FM5|Tra|Padrão|Médio (30 metros + 3 metros/nível)|V, G, M/FD|Permanente|Veja texto|Transforma lama ou areia em pedra.|"],
+["lamina-afiada-35", "Lâmina Afiada", "Keen Edge", null, "FM3|Tra|Padrão|Curto (7,5 m + 1,5 m/2 níveis)|V, G|10 minutos/nível|Vontade anula (inofensiva, objeto)|Dobra a margem de ameaça de uma arma.|"],
+["libertacao-35", "Libertação", "Freedom", null, "FM9|Abj|Padrão|Curto (7,5 metros +1,5 metro/2 níveis)|V, G|Instantânea|Vontade anula (inofensiva)|Liberta uma criatura presa por aprisionamento.|"],
+["luz-cegante-35", "Luz Cegante", "Searing Light", null, "Clr3|Evo|Padrão|Médio (30 metros + 3 metros/nível)|V, G|Instantânea|Nenhum|Raio causa 1d8/2 níveis (mais contra mortos-vivos).|Sol 3"],
+["madeira-ferro-35", "Madeira-Ferro", "Ironwood", null, "Drd6|Tra|1 minuto/0,5 kg criado|0 metro|V, G, M|Um dia/nível (D)|Nenhum|Madeira mágica tão forte quanto aço.|"],
+["manto-do-caos-35", "Manto do Caos", "Cloak of Chaos", null, "Clr8|Abj|Padrão|6 m|V, G, F|1 rodada/nível (D)|Veja texto|+4 na CA, +4 em resistências, RM 25 contra a ordem.|Caos 8"],
+["mao-esmagadora-de-bigby-a-35", "Mão Esmagadora de Bigby, A", "Crushing Hand", null, "FM9|Evo|||V, G, M, F/FD|||Mão grande dá cobertura, empurra ou esmaga.|Força 9"],
+["mao-espectral-35", "Mão Espectral", "Spectral Hand", null, "FM2|Nec|Padrão|Médio (30 metros + 3 metros/nível)|V, G|1 minuto/nível (D)|Nenhum|Mão fantasmagórica entrega magias de toque por você.|"],
+["mao-interposta-de-bigby-a-35", "Mão Interposta de Bigby, A", "Interposing Hand", null, "FM5|Evo|Padrão|Médio (30 m 4 3 m/nível)|V, G, F|1 rodada/nível (D)|Nenhum|Mão dá cobertura contra um oponente.|"],
+["mao-opifera-35", "Mão Opífera", "Helping Hand", null, "Clr3|Evo|l ação padrão|7,5 km|V, G, FD|1 hora/nível|Nenhum|Mão fantasmagórica guia um aliado até você.|"],
+["mao-poderosa-de-bigby-a-35", "Mão Poderosa de Bigby, A", "Grasping Hand", null, "FM7|Evo|||V, G, F/FD|||Mão grande dá cobertura, empurra ou agarra.|Força 7"],
+["mao-vigorosa-de-bigby-a-35", "Mão Vigorosa de Bigby, A", "Forceful Hand", null, "FM6|Evo|||V, G, F|||Mão empurra criaturas para longe.|"],
+["marca-arcana-35", "Marca Arcana", "Arcane Mark", null, "FM0|Uni|Padrão|0 m|V, G|Permanente|Nenhum|Inscreve sua runa pessoal, visível ou invisível.|"],
+["marca-da-justica-35", "Marca da Justiça", "Mark of Justice", null, "Clr5 Pal4|Nec|10 minutos|Toque|V G, FD|Permanente; veja texto|Nenhum|Marca o alvo e ativa uma maldição se ele agir errado.|"],
+["martelo-do-caos-35", "Martelo do Caos", "Chaos Hammer", null, "Dom4|Evo|Padrão|Médio (30 m + 3 m/nível)|V, G|Instantânea (1d6 rodadas, veja texto)|Vontade parcial (veja texto)|Causa dano a criaturas leais e as retarda.|Caos 4"],
+["matar-35", "Matar", "Slay Living", null, "Clr5|Nec|Padrão|Toque|V, G|Instantânea|Fortitude parcial|Toque mata o alvo; se passar, 3d6 +1/nível.|Morte 5"],
+["melhoria-mnemonica-de-rary-35", "Melhoria Mnemônica de Rary", "Rary's Mnemonic Enhancer", null, "FM4|Tra|10 minutos|Pessoal|V, G, M, F|Instantânea Conjurar essa magia permite que o personagem prepare magias adicionais ou conserve magias recen- temente conjuradas. Escolha uma dentre as seguintes versões: Preparar: O personagem prepara até três níveis de magia adicionais (como três magias de 1° nível, uma de 2° e uma de 1° nível ou uma de 3° nível). Um truque conta como meio nível para esse propósito. Ele prepara e conjura essas magias normalmente. Conservar: O personagem conserva qualquer magia de até 3° nível que tenha conjurado na rodada anterior||Mago prepara magias extras ou recupera uma.|Mag 4"],
+["metal-em-madeira-35", "Metal em Madeira", "Transmute Metal to Wood", null, "Drd7|Tra|Padrão|Longo (120 m + 12 m/nível)|V, G, FD|Instantânea|Nenhum|Transforma metal em madeira.|"],
+["metamorfose-torrida-35", "Metamorfose Tórrida", "Baleful Polymorph", null, "Drd5 FM5|Tra|l ação padrão|Curto (7,5 m + 1,5 m/2 níveis)|V, G|Permanente|Fortitude anula, Vontade parcial (veja texto)|Transforma o alvo num animal pequeno e inofensivo.|"],
+["metamorfosear-objetos-35", "Metamorfosear Objetos", "Polymorph Any Object", null, "FM8|Tra|Padrão|Curto (7,5 m + 1,5 m/2 níveis)|V, G, M/F D|Veja texto|Fortitude anula (objeto); veja texto|Transforma qualquer coisa em quase outra coisa.|Enganação 8"],
+["milagre-35", "Milagre", "Miracle", null, "Clr9|Evo|Padrão|Veja texto Alvos, Efeito ou Área: Veja texto|V, G, XP; veja texto|Veja texto|Veja texto|Pede a intervenção da divindade.|Sorte 9"],
+["miragem-arcana-35", "Miragem Arcana", "Mirage Arcana", null, "Brd5 FM5|Ilu|l ação padrão|Longo (120 m + 12 m/nível)|V, G|Concentração + 1 hora/nível (D)|Vontade desacredita (se interagir)|Como terreno ilusório, mas com construções.|"],
+["moldar-madeira-35", "Moldar Madeira", "Wood Shape", null, "Drd2|Tra|Padrão|Toque|V, G, FD|Instantânea|Vontade anula (objeto)|Molda madeira como quiser.|"],
+["montaria-arcana-35", "Montaria Arcana", "Mount", null, "FM1|Con|1 rodada|Curto (7,5 m + 1,5 m/2 níveis)|V, G, M|2 horas/nível (D)|Nenhum|Invoca um cavalo de montaria por 2 h/nível.|"],
+["muralha-de-ferro-35", "Muralha de Ferro", "Wall of Iron", null, "FM6|Con|Padrão|Médio (30 metros + 3 metros/nível)|V, G, M|Instantânea|Veja texto|30 PV a cada 4 níveis; pode tombar sobre inimigos.|"],
+["neutralizar-venenos-35", "Neutralizar Venenos", "Neutralize Poison", null, "Brd4 Clr4 Drd3 Pal4 Rgr3|Con|Padrão|Toque|V, G, M/FD|10 minutos/nível|Vontade anula (benéfica, objeto)|Imuniza contra veneno e anula veneno no alvo.|"],
+["nevoa-35", "Névoa", "Fog Cloud", null, "Drd2 FM2|Con|Padrão|Médio (30 m + 3 m/nível)|V, G|10 minutos/nível|Nenhum|Névoa obscurece a visão.|Água 2"],
+["nevoa-acida-35", "Névoa Ácida", "Acid Fog", null, "FM6|Con|Padrão|Médio (30 m + 3 m/nível)|V, G, M/FD|1 rodada/nível|Nenhum|Névoa causa dano de ácido.|Água 7"],
+["nevoa-mental-35", "Névoa Mental", "Mind Fog", null, "Brd5 FM5|Enc|Padrão|Médio (30 m + 3 m/nível)|V, G|30 minutos e 2d6 rodadas; veja texto|Vontade anula|Alvos na névoa sofrem −10 em SAB e Vontade.|"],
+["nevoa-solida-35", "Névoa Sólida", "Solid Fog", null, "FM4|Con|Padrão|Médio (30 m + 3 m/nível)|V, G, M|1 minuto/nível|Nenhum|Bloqueia a visão e retarda o movimento.|"],
+["nuvem-profana-35", "Nuvem Profana", "Unholy Blight", null, "Dom4|Evo|Padrão|Médio (30 m + 3 m/nível)|V, G|Instantânea (1d4 rodadas); veja texto|Vontade parcial|Causa dano a criaturas bondosas e as deixa enjoadas.|Mal 4"],
+["obscurecer-objeto-35", "Obscurecer Objeto", "Obscure Object", null, "Brd1 Clr3 FM2|Abj|Padrão|Toque|V, G, M/F D|8 horas (D)|Vontade anula (objeto)|Protege um objeto de adivinhação.|"],
+["olhos-observadores-35", "Olhos Observadores", "Prying Eyes", null, "FM5|Adv|1 minuto|1.5 km|V, G, M|1 hora/nível; veja texto (D)|Nenhum|Olhos flutuantes espionam por você.|"],
+["olhos-observadores-maior-35", "Olhos Observadores Maior", "Greater Prying Eyes", null, "FM8|Adv|1 minuto|1.5 km|V, G, M|1 hora/nível; veja texto (D)|Nenhum|Como olhos observadores, mas com visão da verdade.|"],
+["ondas-da-exaustao-35", "Ondas da Exaustão", "Waves of Exhaustion", null, "FM7|Nec|Padrão|18 m|V, G|Instantânea|Nenhum|Vários alvos ficam exaustos.|"],
+["onda-da-fadiga-35", "Onda da Fadiga", "Waves of Fatigue", null, "FM5|Nec|Padrão|9 m|V, G|Instantânea|Nenhum|Criaturas no cone ficam fatigadas.|"],
+["oracao-35", "Oração", "Prayer", null, "Clr3 Pal3|Enc|Padrão|12 m|V, G, FD|1 rodada/nível|Nenhum|Aliados +1, inimigos −1 em quase tudo.|"],
+["ordem-35", "Ordem", "Demand", null, "FM8|Enc|10 minutos|Veja texto|V, G, M/FD|1 rodada; veja texto|Vontade parcial|Como enviar mensagem, mais sugestão.|"],
+["padrao-cintilante-35", "Padrão Cintilante", "Scintillating Pattern", null, "FM8|Ilu|l ação padrão|Curto (7,5 m + 1 ,5 m/2 níveis) Eleito: Dispersão de luzes coloridas em um raio de 6 m|V, G, M|Concentração + 2 rodadas|Nenhum|Luzes giratórias confundem, atordoam ou deixam inconsciente.|"],
+["padrao-prismatico-35", "Padrão Prismático", "Rainbow Pattern", null, "Brd4 FM4|Ilu|Padrão|Médio (30 m + 3 m/nível)|V (somente Brd), S, M, F; veja texto 226 CAPÍTULO 11: MAGIAS|Concentração + 1 rodada/nível (D)|Vontade anula|Luzes fascinam 24 DV de criaturas.|"],
+["pagina-secreta-35", "Página Secreta", "Secret Page", null, "Brd3 FM3|Tra|10 minutos|Toque|V, G, M|Permanente|Nenhum|Disfarça o conteúdo de uma página.|"],
+["palavra-do-caos-35", "Palavra do Caos", "Word of Chaos", null, "Clr7|Evo|Padrão|12 m|V|Instantânea|Nenhum ou Vontade anula; veja texto|Mata, confunde, atordoa ou ensurdece criaturas não caóticas.|Caos 7"],
+["palavra-de-poder-cegar-35", "Palavra de Poder, Cegar", "Power Word Blind", null, "FM7|Enc|Padrão|Curto (7,5 m + 1,5 m/2 níveis)|V|Veja texto|Nenhum|Cega uma criatura com até 200 PV.|Guerra 7"],
+["palavra-sagrada-35", "Palavra Sagrada", "Holy Word", null, "Clr7|Evo|Padrão|12 m CAPÍTULO 11: MAGIAS 227|V|Instantânea|Nenhum ou Vontade anula; veja texto|Mata, paralisa, cega ou ensurdece criaturas não bondosas.|Bem 7"],
+["pasmar-monstro-35", "Pasmar Monstro", "Daze Monster", null, "Brd2 FM2|Enc|Padrão|Médio 30 m + 3 m/nível)|V, G, M|1 rodada|Vontade anula|Criatura viva de até 6 DV perde a próxima ação.|"],
+["passagem-invisivel-35", "Passagem Invisível", "Phase Door", null, "FM7|Con|Padrão|0 m|V|Uma utilização/dois níveis|Nenhum|Cria uma passagem invisível através de madeira ou pedra.|Viagem 8"],
+["passeio-etereo-35", "Passeio Etéreo", "Ethereal Jaunt", null, "Clr7 FM7|Tra|Padrão|Pessoal|V, G|1 rodada/nível (D) Você se torna etéreo, assim como seu equipamento. Você entra num local chamado Plano Etéreo, que existe paralelamente ao plano normal, físico, conhecido como Plano Material. Quando a magia termina, você retorna a sua existência material. Uma criatura etérea é invisível, incorpórea e capaz de se mover em qualquer direção, inclusive para cima ou para baixo (com metade de seu deslocamento normal).||Você fica etéreo por 1 rodada/nível.|"],
+["pedra-em-carne-35", "Pedra em Carne", "Stone to Flesh", null, "FM6|Tra|Padrão|Médio (30 m + 3 m/nível)|V, G, M|Instantânea|Fortitude anula (objeto); veja texto|Restaura uma criatura petrificada.|"],
+["pedra-em-lama-35", "Pedra em Lama", "Transmute Rock to Mud", null, "Drd5 FM5|Tra|Padrão|Médio (30 m + 3 m/nível)|V, G, M/FD|Permanente; veja texto|Veja texto|Transforma pedra em lama.|"],
+["pedra-encantada-35", "Pedra Encantada", "Magic Stone", null, "Clr1 Drd1|Tra|Padrão|Toque|V, G, FD|30 minutos ou até ser dissipada|Vontade anula (inofensiva, objeto)|Três pedras ganham +1 no ataque e causam 1d6+1.|Terra 1"],
+["pedras-afiadas-35", "Pedras Afiadas", "Spike Stones", null, "Drd4|Tra|Padrão|Médio (30 m + 3 m/nível)|V, G, FD|1 hora/nível (D)|Reflexos parcial|Pedras causam dano e reduzem o deslocamento.|Terra 4"],
+["penitencia-35", "Penitência", "Atonement", null, "Clr5 Drd5|Abj|1 hora|Toque|V, G, M, E FD, XP|Instantânea|Nenhum|Remove o peso de atos errados.|"],
+["permanencia-35", "Permanência", "Permanency", null, "FM5|Uni|2 rodadas|Veja texto Alvos, Efeito, Área: Veja texto|V, G, XP|Permanente; veja texto|Nenhum|Torna certas magias permanentes.|"],
+["pesadelo-35", "Pesadelo", "Nightmare", null, "Brd5 FM5|Ilu|10 minutos|Ilimitado|V, G|Instantânea|Vontade anula; veja texto|Pesadelo causa 1d10 de dano e fadiga.|"],
+["pirotecnia-35", "Pirotecnia", "Pyrotechnics", null, "Brd2 FM2|Tra|Padrão|Longo (120 m + 12 m/nível)|V, G, M|1d4+1 rodadas ou 1d4+1 rodadas após as criatura deixar a nuvem de fumaça; veja texto|Vontade anula ou Fortitu- de anula; veja texto|Transforma fogo em luz ofuscante ou fumaça sufocante.|"],
+["poder-divino-35", "Poder Divino", "Divine Power", null, "Clr4|Evo|Padrão|Pessoal|V, G, M|1 rodada/nível Invocando o poder divino de seu patrono, você fica imbuído de força e habilidade de combate. Seu bônus de ataque fica igual ao seu nível de personagem (o que pode vir a conceder mais ataques por rodada), recebe +6 de bônus de melhoria na Força e 1 ponto de vida temporário por nível de conjurador. Poeira Ofuscante Conjuração (Criação) Nível: Brd 2, Fet/Mag 2||Ganha bônus de ataque, +6 FOR e 1 PV/nível.|Guerra 4"],
+["poeira-ofuscante-35", "Poeira Ofuscante", "Glitterdust", null, "Brd2 FM2|Con|Padrão|Médio (50 m + 3 m/nível)|V, G, M|1 rodada/nível|Vontade anula (somente a cegueira)|Cega criaturas e revela invisíveis.|"],
+["prender-a-alma-35", "Prender a Alma", "Soul Bind", null, "Clr9 FM9|Nec|Padrão|Curto (7,5 m + 1,5 m/2 níveis)|V, G, F|Permanente|Vontade anula|Prende uma alma recém-falecida e impede a ressurreição.|"],
+["presa-magica-35", "Presa Mágica", "Magic Fang", null, "Drd1 Rgr1|Tra|Padrão|Toque|V, G, FD|1 minuto/nível|Vontade anula (inofensiva)|Uma arma natural ganha +1 em ataque e dano.|"],
+["presa-magica-maior-35", "Presa Mágica Maior", "Greater Magic Fang", null, "Drd3 Rgr3|Tra|Padrão|Curto (7,5 m + 1,5 m/2 níveis)|V, G, FD|1 hora/nível|Vontade anula (inofensiva)|+1 a cada 4 níveis em armas naturais (máx. +5).|"],
+["prisao-35", "Prisão", "Binding", null, "FM8|Enc|1 minuto|Curto (7,5 m + 1,5 m/2 níveis)|V, G, M|Veja texto (D)|Vontade anula (veja texto)|Prende uma criatura de várias formas.|"],
+["profanar-35", "Profanar", "Desecrate", null, "Clr2|Evo|Padrão|Curto (7,5 m + 1,5 m/2 níveis)|V, G, M, FD|2 horas/nível|Nenhum|Fortalece mortos-vivos na área.|Mal 2"],
+["protecao-contra-o-bem-35", "Proteção contra o Bem", "Protection from Good", null, "Clr1 FM1|Abj||||||+2 na CA e resistências; afasta criaturas bondosas invocadas.|Mal 1"],
+["protecao-contra-o-caos-35", "Proteção contra o Caos", "Protection from Chaos", null, "Clr1 Pal1 FM1|Abj||||||+2 na CA e resistências; afasta criaturas caóticas invocadas.|Leal 1"],
+["protecao-contra-flechas-35", "Proteção contra Flechas", "Protection from Arrows", null, "FM2|Abj|Padrão|Toque|V, G, F|1 hora/nível ou até ser descarregada|Vontade anula (inofensiva)|Alvo ganha RD 10/mágica contra ataques à distância.|"],
+["protecao-contra-magias-35", "Proteção contra Magias", "Protection from Spells", null, "FM8|Abj|Padrão|Toque|V, G, M, F|10 minutos/nível|Vontade anula (inofensiva)|+8 de resistência contra magias.|Magia 8"],
+["protecao-contra-a-ordem-35", "Proteção contra a Ordem", "Protection from Law", null, "Clr1 FM1|Abj||||||+2 na CA e resistências; afasta criaturas leais invocadas.|Caos 1"],
+["proteger-outro-35", "Proteger Outro", "Shield Other", null, "Clr2 Pal2|Abj|Padrão|Curto (7,5 m + 1,5 m/2 níveis)|V, G, F|1 hora/nível (D)|Vontade anula (inofensiva)|Você sofre metade do dano do alvo; ele ganha +1 na CA e resistências.|Proteção 2"],
+["punho-cerrado-de-bigby-o-35", "Punho Cerrado de Bigby, O", "Clenched Fist", null, "FM8|Evo|||V, G, F/FD|||Mão grande dá cobertura, empurra ou soca.|Força 8"],
+["purgar-invisibilidade-35", "Purgar Invisibilidade", "Invisibility Purge", null, "Clr3|Evo|Padrão CAPÍTULO 11: MAGIAS 235|Pessoal|V, G|1 minuto/nível (D) O personagem se envolve com uma esfera de poder de 1,5 m de raio por nível do conjurador que anula to- das as formas de invisibilidade. Qualquer coisa invisível torna-se visível enquanto estiver nessa área. Purificar Alimentos Transmutação Nível: Clr 0, Drd 0||Anula a invisibilidade a até 1,5 m/nível.|"],
+["raio-da-exaustao-35", "Raio da Exaustão", "Ray of Exhaustion", null, "FM3|Nec|Padrão|Curto (7,5 m + 1,5 m/2 níveis)|V, G, M|1 minuto/nível|Fortitude parcial; veja texto|Raio deixa o alvo exausto.|"],
+["raio-polar-35", "Raio Polar", "Polar Ray", null, "FM8|Evo|Padrão|Curto (7,5 m + 1,5 m/2 níveis)|V, G, F|Instantânea|Nenhum|Raio de toque causa 1d6/nível de frio (máx. 25d6).|"],
+["reduzir-animal-35", "Reduzir Animal", "Reduce Animal", null, "Drd2 Rgr3|Tra|Padrão|Toque|V, G|1 hora/nível (D)|Nenhum|Encolhe um animal voluntário.|"],
+["reduzir-pessoa-35", "Reduzir Pessoa", "Reduce Person", null, "FM1|Tra|1 rodada|Curto (7,5 m +1,5 m/2 níveis)|V, G, M|1 minuto/nível (D)|Fortitude anula|Humanoide encolhe pela metade: −2 FOR, +2 DES, +1 ataque e CA.|"],
+["reduzir-pessoa-em-massa-35", "Reduzir Pessoa em Massa", "Mass Reduce Person", null, "FM4|Tra|1 rodada|Curto (7,5 m +1,5 m/2 níveis)|V, G, M|1 minuto/nível (D)|Fortitude anula|Como reduzir pessoa, em uma criatura por nível.|"],
+["refugio-35", "Refúgio", "Refuge", null, "Clr7 FM9|Con|Padrão|Toque|V, G, M|Permanente até ser descarregado|Nenhum|Altera um item para transportar você até sua casa.|"],
+["refugio-seguro-de-leomund-o-35", "Refúgio Seguro de Leomund, O", "Leomund's Secure Shelter", null, "Brd4 FM4|Con|10 minutos|Curto (7,5 m + 1,5 m/2 níveis)|V, G, M, F; veja texto|2 horas/nível (D)|Nenhum|Cria um chalé resistente.|"],
+["remover-cegueira-surdez-35", "Remover Cegueira/Surdez", "Remove Blindness/Deafness", null, "Pal3|Con|Padrão|Toque|V, G|Instantânea|Fortitude anula (inofen- siva)|Cura cegueira ou surdez normal ou mágica.|"],
+["remover-medo-35", "Remover Medo", "Remove Fear", null, "Brd1 Clr1|Abj|Padrão|Curto (7,5 m + 1,5 m/2 níveis)|V, G|10 minutos; veja texto|Vontade anula (inofensiva)|Suprime o medo ou dá +4 contra medo a uma criatura +1/4 níveis.|"],
+["remover-paralisia-35", "Remover Paralisia", "Remove Paralysis", null, "Clr2 Pal2|Con|Padrão|Curto (7,5 m + 1,5 m/2 níveis)|V, G|Instantânea|Vontade anula (inofensiva)|Liberta criaturas de paralisia ou lentidão.|"],
+["repelir-insetos-35", "Repelir Insetos", "Repel Vermin", null, "Brd4 Clr4 Drd4 Rgr3|Abj|Padrão|3 m|V G, FD|10 minutos/nível (D)|Nenhum ou Vontade anula; veja texto|Insetos e vermes ficam a 3 m de distância.|"],
+["repelir-madeira-35", "Repelir Madeira", "Repel Wood", null, "Drd6|Tra|Padrão|18 m|V, G|1 minuto/nível (D)|Nenhum|Empurra objetos de madeira para longe.|Planta 6"],
+["repelir-metal-ou-pedra-35", "Repelir Metal ou Pedra", "Repel Metal or Stone", null, "Drd8|Abj|Padrão|18 m|V, G|1 rodada/nível (D)|Nenhum|Empurra metal ou pedra para longe.|"],
+["repulsao-35", "Repulsão", "Repulsion", null, "Clr7 FM6|Abj|Padrão|Até 3 m/nível|V, G, F/FD|1 rodada/nível (D)|Vontade anula|Criaturas não conseguem se aproximar de você.|Proteção 7"],
+["resistencia-a-elementos-35", "Resistência à Elementos", "Resist Energy", null, "Clr2 Drd2 Pal2 Rgr1|Abj||||||Ignora 10 (ou mais) de dano por ataque de um tipo de energia.|Fogo 3"],
+["resistencia-a-magia-35", "Resistência à Magia", "Spell Resistance", null, "Clr5|Abj|Padrão|Toque|V, G, FD|1 minuto/nível|Vontade anula (inofensiva)|Alvo ganha RM 12 + nível.|Magia 5, Proteção 5"],
+["restauracao-35", "Restauração", "Restoration", null, "Clr4 Pal4|Con|3 rodadas|Toque|V, G, M|Instantânea|Vontade anula (inofensiva)|Restaura dano de atributo e níveis negativos.|"],
+["retardar-envenenamento-35", "Retardar Envenenamento", "Delay Poison", null, "Brd2 Clr2 Drd2 Pal2 Rgr1|Con|Padrão|Toque|V, G, FD|1 hora/nível|Fortitude anula (inofensiva)|Interrompe o efeito do veneno por 1 h/nível.|"],
+["reverter-magia-35", "Reverter Magia", "Spell Turning", null, "FM7|Abj|Padrão|Pessoal|V, G, M, FD|Até ser gasta ou 10 minutos/nível As magias e efeitos similares à magia miradas no personagem são refletidas contra seu conjurador original. Essa abjuração só funciona contra magias que tenham o personagem como alvo. As magias de efeito ou de área não são afetadas. Reverter magia também não afeta magias de toque. Portanto, uma magia enfeitiçar pessoa conjurada sobre o personagem pode ser refletida, possivelmente permitindo que ele utilize o efeito de enfeitiçar contra o indivíduo, mas uma bola de fogo, ou infligir ferimentos críticos não poderiam ser revertidos. Entre sete e dez (1d4+6) níveis de magia são afe-||Rebate 1d4+6 níveis de magias de volta.|Sorte 7, Magia 7"],
+["romper-morto-vivo-35", "Romper Morto-Vivo", "Disrupt Undead", null, "FM0|Nec|Padrão|Curto (7,5 m + 1,5 m/2 níveis)|V, G|Instantânea|Nenhum|Raio causa 1d6 de dano a um morto-vivo.|"],
+["roupa-encantada-35", "Roupa Encantada", "Magic Vestment", null, "Clr3|Tra|Padrão|Toque|V, G, FD|1 hora/nível|Vontade anula (inofensiva, objeto)|Armadura ou escudo ganha +1 de melhoria a cada 4 níveis.|Força 3, Guerra 3"],
+["runas-explosivas-35", "Runas Explosivas", "Explosive Runes", null, "FM3|Abj|Padrão|Toque|V, G|Permanente até descarregar (D)|Veja texto|Runas explodem com 6d6 quando lidas.|"],
+["sabedoria-da-coruja-35", "Sabedoria da Coruja", "Owl's Wisdom", null, "Clr2 Drd2 Pal2 Rgr2 FM2|Tra|Padrão|Toque|V, G, M/FD|1 minuto/nível|Vontade anula (inofensiva)|Alvo ganha +4 em SAB por 1 min/nível.|"],
+["sabedoria-da-coruja-em-massa-35", "Sabedoria da Coruja em Massa", "Mass Owl's Wisdom", null, "Clr6 Drd6 FM6|Tra|Padrão|Curto (7,5 m + 1,5 m/2 níveis)|V, G, M/FD|1 minuto/nível|Vontade anula (inofensiva)|Como sabedoria da coruja, em uma criatura por nível.|"],
+["selo-da-serpente-sepia-35", "Selo da Serpente Sépia", "Sepia Snake Sigil", null, "Brd3 FM3|Con|10 minutos|Toque|V, G, M|Permanente ou até ser descarregada; até ser liberada ou 1d4 dias + um dia/nível; veja texto|Reflexos anula|Símbolo prende quem o lê em âmbar.|"],
+["sementes-de-fogo-35", "Sementes de Fogo", "Fire Seeds", null, "Drd6|Con|Padrão|toque|V, G, M|10 minutos/nível|Nenhum ou Reflexos reduz à metade; veja texto|Bolotas e bagas viram granadas e bombas.|Fogo 6, Sol 6"],
+["simbolo-do-atordoamento-35", "Símbolo do Atordoamento", "Symbol of Stunning", null, "Clr7 FM7|Enc|||||Vontade anula Funciona como símbolo da morte, exceto que todas as criaturas a menos de 18 m do símbolo ficam atordoadas durante 1d6 rodadas. Observação: As armadilhas mágicas como símbolo são difíceis de detectar e desarmar. Somente um ladino pode usar as perícias Procurar para localizá-las e Operar Mecanismo para desarmá-las. A CD em cada caso é 25 + nível da magia (32 para símbolo do atordoamento). Componente Material: Mercúrio e fósforo, além de pó de uma opala negra e de um diamante, num valor de 5.000 PO. Símbolo da Dor Necromancia [Mal] Nível: Clr 5, Fet/Mag 5 Funciona como símbolo da morte, exceto que|Runa atordoa criaturas próximas.|"],
+["simbolo-da-dor-35", "Símbolo da Dor", "Symbol of Pain", null, "Clr5 FM5|Nec||||||Runa causa dores fortes.|"],
+["simbolo-da-fraqueza-35", "Símbolo da Fraqueza", "Symbol of Weakness", null, "Clr7 FM7|Nec||||||Runa deixa criaturas próximas fracas.|"],
+["simbolo-da-insanidade-35", "Símbolo da Insanidade", "Symbol of Insanity", null, "Clr8 FM8|Enc|||||Vontade anula Funciona como símbolo da morte, exceto que todas as criaturas no raio do símbolo ficam permanentemente insanas (como pela magia insanidade). Diferente do símbolo da morte, essa magia não tem um limite de pontos de vida; depois de ativado, este símbolo permanece ativo durante 10 minutos por nível de conjurador. Observação: As armadilhas mágicas como símbolo são difíceis de detectar e desarmar. Somente um ladino pode usar as perícias Procurar para localizá-las e Operar Mecanismo para desarmá-las. A CD em cada caso é 25 + nível da magia (33 para símbolo da insanidade). Componente Material: Mercúrio e fósforo, além de pó de uma opala negra e de um diamante, num valor total de 5.000 PO.|Runa deixa criaturas próximas insanas.|"],
+["simbolo-do-medo-35", "Símbolo do Medo", "Symbol of Fear", null, "Clr6 FM6|Nec|||V, G, M||Vontade anula Funciona como símbolo da morte, exceto que todas as criaturas a menos de 18 m deste símbolo ficam apavo- radas durante 1 rodada por nível de conjurador. Observação: As armadilhas mágicas como símbolo são difíceis de detectar e desarmar. Somente um ladino pode usar as perícias Procurar para localizá-las e Operar Mecanismo para desarmá-las. A CD em cada caso é 25 + nível da magia (31 para símbolo do medo). Componente Material: Mercúrio e fósforo, além de pó de uma opala negra e de um diamante, num valor total de 1.000 PO. Símbolo da Morte Necromancia [Morte] Nível: Clr 8, Fet/Mag 6|Runa apavora criaturas próximas.|"],
+["simbolo-da-morte-35", "Símbolo da Morte", "Symbol of Death", null, "Clr8 FM6|Nec|10 minutos|0 m (Veja texto)|V, G, M|Veja texto|Fortitude anula|Runa mata criaturas próximas.|"],
+["simbolo-da-persuasao-35", "Símbolo da Persuasão", "Symbol of Persuasion", null, "Clr6 FM6|Enc|||||Vontade anula Funciona como símbolo da morte, exceto que to- das as criaturas no raio do símbolo ficam enfeitiçadas pelo conjurador (como pela magia enfeitiçar monstro) durante 1 hora por nível de conjurador Diferente do símbolo da morte, essa magia não tem um limite de pontos de vida; depois de ativado, este símbolo permanece ativo durante 10 minutos por nível de conjurador. Observação: As armadilhas mágicas como símbolo são difíceis de detectar e desarmai:; Somente um ladino pode usar as Procurar para localizá-las e Mecanismo para desarmá-las. A CD em caso é 25 + nível da magia (31 para símbolo persuasão). Componente Material: Mercúrio e fósforo, além de pó de uma opala negra e de um diamante, num valor|Runa enfeitiça criaturas próximas.|"],
+["simbolo-de-protecao-maior-35", "Símbolo de Proteção Maior", "Greater Glyph of Warding", null, "Clr6|Abj|10 minutos|Toque Alvos ou Área: Objetos tocados ou até 1,5 m /nível|V, G, M|Permanente até ser descarregada (D)|Veja texto|Como símbolo de proteção, mas até 10d8 ou magia de 6º.|"],
+["simbolo-do-sono-35", "Símbolo do Sono", "Symbol of Sleep", null, "Clr5 FM5|Enc|||||Vontade anula Funciona como símbolo da morte, exceto que todas as criaturas com 10 DV ou menos, a menos de 18 m símbolo caem num sono catatônico durante 3d6 x 10 minutos. Diferente da magia sono, estas criaturas ador- mecidas não podem ser acordadas por meios mundanos antes que esse período expire. Diferente do símbolo da morte, essa magia não tem um limite de pontos de vida; depois de ativado, este símbolo permanece ativo durante 10 minutos por nível de conjurador. Observação: As armadilhas mágicas como símbolo são difíceis de detectar e desarmar. Somente um ladino pode usar as perícias Procurar para localizá-las e Operar Mecanismo para desarmá-las. A CD em cada caso é 25 + nível da magia (30 para símbolo do sono).|Runa faz criaturas dormirem.|"],
+["simpatia-35", "Simpatia", "Sympathy", null, "Drd9 FM8|Enc|1 hora|Curto (7,5 m + 1,5 m/2 níveis)|V, G M|2 horas/nível (D)|Vontade anula (veja texto)|Objeto ou lugar atrai certas criaturas.|"],
+["sombras-35", "Sombras", "Shades", null, "FM9|Ilu||||||Como conjuração de sombras, mas até 8º nível e 80% real.|"],
+["sono-profundo-35", "Sono Profundo", "Deep Slumber", null, "Brd3 FM3|Enc|1 rodada|Curto (7,5 m + 1,5 m/2 uiveis)|V, G, M|1 minuto/nível|Vontade anula|Põe para dormir 10 DV de criaturas.|"],
+["suportar-elementos-35", "Suportar Elementos", "Endure Elements", null, "Clr1 Drd1 Pal1 Rgr1 FM1|Abj|Padrão|Toque|V, G|24 horas|Vontade anula (inofensiva)|Fica confortável em calor e frio extremos.|"],
+["teletransporte-maior-35", "Teletransporte Maior", "Greater Teleport", null, "FM7|Con|Padrão|Pessoal e toque|V|Instantânea|Nenhum e Vontade anula (objeto)|Como teletransporte, mas sem limite de distância e sem erro.|Viagem 7"],
+["tendencia-em-arma-35", "Tendência em Arma", "Align Weapon", null, "Clr2|Tra|Padrão|Toque|V, G, FD|1 minuto/nível|Vontade anula (benéfica, objeto)|Arma vira bondosa, maligna, leal ou caótica.|"],
+["toque-do-carnical-35", "Toque do Carniçal", "Ghoul Touch", null, "FM2|Nec|Padrão|Toque|V, G, M|1d6+2 rodadas|Fortitude anula|Paralisa uma criatura e deixa as próximas enjoadas.|"],
+["toque-enferrujante-35", "Toque Enferrujante", "Rusting Grasp", null, "Drd4|Tra|Padrão|Toque|V, G, FD|Veja texto|Nenhum|Toque enferruja metal ferroso.|"],
+["toque-da-fadiga-35", "Toque da Fadiga", "Touch of Fatigue", null, "FM0|Nec|Padrão|Toque|V, G, M|1 rodada/nível|Fortitude anula|Toque deixa o alvo fatigado (Fort anula).|"],
+["toque-da-idiotice-35", "Toque da Idiotice", "Touch of Idiocy", null, "FM2|Enc|Padrão|Toque|V, G|10 minutos/nível|Nenhum|Alvo sofre 1d6 de penalidade em INT, SAB e CAR.|"],
+["torcer-madeira-35", "Torcer Madeira", "Warp Wood", null, "Drd2|Tra|Padrão|Curto (7,5 m + 1,5 m/2 níveis)|V, G|Instantânea|Vontade anula (objeto)|Entorta madeira (arcos, flechas, portas).|"],
+["tornar-inteiro-35", "Tornar Inteiro", "Make Whole", null, "Clr2|Tra|Padrão|Curto (7,5 m + 1,5 m/2 níveis)|V, G|Instantânea|Vontade anula (inofensiva, objeto)|Repara um objeto.|"],
+["trava-dimensional-35", "Trava Dimensional", "Dimensional Lock", null, "Clr8 FM8|Abj|Padrão|Médio (30 m + 3 m/nível)|V, G|1 dia/nível|Nenhum|Barreira bloqueia teletransporte e viagem planar.|"],
+["transferencia-de-poder-divino-35", "Transferência de Poder Divino", "Imbue with Spell Ability", null, "Clr4|Evo|10 minutos|Toque|V, G, FD|Permanente até descarregada (D)|Fortitude anula (inofensiva)|Transfere magias para um aliado.|Magia 4"],
+["transformacao-de-tenser-35", "Transformação de Tenser", "Tenser's Transformation", null, "FM6|Tra|Padrão|Pessoal|V, G, M|1 rodada/nível O personagem se torna uma formidável maquina de combate – mais forte, mais resistente, mais rápido e mais habilidoso para o combate. Sua mente se modifica para que ele paste a apreciar o combate e não pode conjurar magias, nem mesmo de itens mágicos. Ele recebe +4 de bônus de aprimoramento na Força, Destreza e Constituição, +4 de bônus de arma- dura natural na CA, +5 de bônus de competência em testes de resistência de Fortitude e perícia com todas as armas simples e comuns. Seu bônus de ataque é igual ao seu nível de personagem (o que lhe pode conceder||Você ganha bônus de combate.|"],
+["vento-sussurrante-35", "Vento Sussurrante", "Whispering Wind", null, "Brd2 FM2|Tra|Padrão|1,5 km/nível|V, G|não mais que 1 hora/nível ou até ser descarregada (destino é alcançado)|Nenhum O personagem envia uma mensagem ou um som juntamente com o vento até um local escolhido. O vento sussurrante viaja até o local escolhido, dentro do alcance que seja familiar ao conjurador, desde que consiga encontrar um caminho até esse local. (Ele não pode atravessar paredes, por exemplo.) O vento sussurrante é delicado e tão imperceptível quanto uma brisa até chegar no local determinado. Ao chegar, ele profere sua mensagem ou emite o som determinado.|Envia uma mensagem curta a 1,5 km/nível.|"],
+["ventriloquismo-35", "Ventriloquismo", "Ventriloquism", null, "Brd1 FM1|Ilu|Padrão|Curto (7,5 m + 1,5 m/2 níveis)|V, F|1 minuto/nível (D)|Vontade desacredita (se interagir)|Projeta sua voz em outro lugar por 1 min/nível.|"],
+["veu-35", "Véu", "Veil", null, "Brd6 FM6|Ilu|Padrão|Longo (120 m + 12 m/nível)|V, G|Concentração + 1 hora/nível (D)|Vontade anula; veja texto|Muda a aparência de um grupo de criaturas.|"],
+["vibracao-sonica-35", "Vibração Sônica", "Sympathetic Vibration", null, "Brd6|Evo|10 minutos|Toque|V, G, F|Até 1 rodada/nível|Nenhum (veja texto)|Causa 2d10/rodada a uma estrutura.|"],
+["videncia-maior-35", "Vidência Maior", "Greater Scrying", null, "Brd6 Clr7 FM7|Adv|Padrão|Veja texto|V, G|1 hora/nível|Vontade anula|Como vidência, mas mais rápida e longa.|"],
+["vigor-do-urso-35", "Vigor do Urso", "Bear's Endurance", null, "Clr2 Drd2 Rgr2 FM2|Tra|Padrão|Toque|V, G, FD|1 min/nível|Vontade anula (inofensiva)|Alvo ganha +4 em CON por 1 min/nível.|"],
+["vigor-do-urso-em-massa-35", "Vigor do Urso em Massa", "Mass Bear's Endurance", null, "Clr6 Drd6 FM6|Tra|Padrão|(7,5 m + 1,5 m/2 níveis)|V, G, FD|1 min/nível|Vontade anula (inofensiva)|Como vigor do urso, em uma criatura por nível.|"],
+["virtude-35", "Virtude", "Virtue", null, "Clr0 Drd0 Pal1|Tra|Padrão|Toque|V, G, FD|1 minuto|Fortitude anula (inofen- siva)|Alvo ganha 1 PV temporário.|"],
+["visao-35", "Visão", "Vision", null, "FM7|Adv||||||Como lendas e histórias, mas mais rápida e exaustiva.|"],
+["visao-arcana-35", "Visão Arcana", "Arcane Sight", null, "FM3|Adv|Padrão|Pessoal|V, G|1 min/nível (D)||Revela auras mágicas e quem conjura.|"],
+["visao-arcana-maior-35", "Visão Arcana Maior", "Greater Arcane Sight", null, "FM7|Adv||||||Como visão arcana, mas revela também as magias.|"],
+["visao-falsa-35", "Visão Falsa", "False Vision", null, "Brd5 FM5|Ilu|Padrão|Toque|V, G, M|1 hora/nível (D)|Nenhum|Engana a vidência com uma ilusão.|Enganação 5"],
+["visao-da-morte-35", "Visão da Morte", "Deathwatch", null, "Clr1|Nec|Padrão|9 m|V, G|10 min./nível|Nenhum|Revela quão perto da morte estão os alvos próximos.|"],
+["voo-prolongado-35", "Vôo Prolongado", "Overland Flight", null, "FM5|Tra|Padrão|Pessoal|V, G|1 hora/nível|Vontade anula (inofensiva)|Você voa a 12 m por horas.|"],
+["zona-de-silencio-35", "Zona de Silêncio", "Zone of Silence", null, "Brd4|Ilu|1 rodada|Pessoal|V, G|1 hora/nível (D) Conjurando zona de silêncio o personagem mani- pula as ondas sonoras em sua volta. Dessa forma ele e quem estiver dentro da área da magia podem conversar normalmente, entretanto ninguém de fora poderá ouvir suas vozes e nem outros barulhos, incluindo efeitos de magia dependente de idioma ou sônicos (como comando e grito). Esse efeito é centrado no conjurador e se move com ele. Qualquer um que entre na área imediatamente se torna alvo desse efeito, mas os que||Impede que alguém escute você.|"]
+];
+
 // Regras das duas edições: classes, raças, perícias, tabelas de magia e o conversor.
 const ATR = ["FOR", "DES", "CON", "INT", "SAB", "CAR"];
 const ATR_NOME = { FOR: "Força", DES: "Destreza", CON: "Constituição", INT: "Inteligência", SAB: "Sabedoria", CAR: "Carisma" };
@@ -1226,20 +2591,26 @@ const CHAVE = "grimorio.v1";
 const CONDICOES = ["Agarrado", "Amedrontado", "Atordoado", "Caído", "Cego", "Enfeitiçado", "Envenenado", "Exausto", "Impedido", "Incapacitado", "Inconsciente", "Invisível", "Paralisado", "Petrificado", "Surdo"];
 const PREPARA_5E = ["Clérigo", "Druida", "Mago", "Paladino"];
 const PREPARA_35 = ["Clérigo", "Druida", "Mago", "Paladino", "Ranger"];
-const COD_35 = { Brd: "Bardo", Clr: "Clérigo", Drd: "Druida", FM: "Feiticeiro/Mago", Pal: "Paladino", Rgr: "Ranger" };
+const COD_35 = { Brd: "Bardo", Clr: "Clérigo", Drd: "Druida", FM: "Feiticeiro/Mago", Pal: "Paladino", Rgr: "Ranger", Dom: "Só domínio" };
 const COD_5E = { Ba: "Bardo", Bx: "Bruxo", Cl: "Clérigo", Dr: "Druida", Fe: "Feiticeiro", Ma: "Mago", Pa: "Paladino", Pt: "Patrulheiro" };
 
 // ---------- banco de magias ----------
-const MAGIAS = MAGIAS_RAW.concat(typeof MAGIAS_PHB_RAW !== "undefined" ? MAGIAS_PHB_RAW : []).map(([id, pt, en, a, b, marca]) => {
-  const s = { id, pt, en, e5: null, e3: null, so5e: marca === "so5e" };
+const lerE3 = b => {
+  const [nv, esc_, t, al, c, d, sv, r, dom] = b.split("|"); const niveis = {};
+  nv.split(" ").forEach(tk => { const m = tk.match(/^([A-Za-zé]+)(\d)$/); if (m) niveis[m[1]] = +m[2]; });
+  return { niveis, classes: Object.keys(niveis), esc: esc_, t, al, c, d, sv, r, dom: dom || "", conc: /concentra/i.test(d || ""), nv: Math.min(...Object.values(niveis)) };
+};
+const PATCH_35 = typeof MAGIAS_35_PATCH !== "undefined" ? MAGIAS_35_PATCH : {};
+const MAGIAS = MAGIAS_RAW.concat(typeof MAGIAS_PHB_RAW !== "undefined" ? MAGIAS_PHB_RAW : [], typeof MAGIAS_35_RAW !== "undefined" ? MAGIAS_35_RAW : []).map(([id, pt, en, a, b, marca]) => {
+  const s = { id, pt, en, e5: null, e3: null, so5e: marca === "so5e", pt35: "" };
   if (a) { const [n, esc_, t, al, c, d, fl, cl, r] = a.split("|"); s.e5 = { nv: +n, esc: esc_, t, al, c, d, conc: fl.includes("C"), rit: fl.includes("R"), classes: cl.split(","), r }; }
-  if (b) {
-    const [nv, esc_, t, al, c, d, sv, r] = b.split("|"); const niveis = {};
-    nv.split(" ").forEach(tk => { const m = tk.match(/^([A-Za-zé]+)(\d)$/); if (m) niveis[m[1]] = +m[2]; });
-    s.e3 = { niveis, classes: Object.keys(niveis), esc: esc_, t, al, c, d, sv, r, nv: Math.min(...Object.values(niveis)) };
-  }
+  const pc = PATCH_35[id];
+  if (pc) { b = pc.e3; s.pt35 = pc.pt35 || ""; s.so5e = false; }
+  if (b) s.e3 = lerE3(b);
   return s;
 });
+// nome como aparece no livro de cada edição (Galápagos no 5e, Devir no 3.5)
+const nomeEd = (s, ed) => ed === "3.5" && s.pt35 ? s.pt35 : s.pt;
 const IDX = Object.fromEntries(MAGIAS.map(s => [s.id, s]));
 const dadoMagia = (s, ed) => ed === "5e" ? s.e5 : s.e3;
 function nivelNaClasse(s, p) {
@@ -1252,7 +2623,7 @@ function infoMagia(m, p) { // m = entrada do grimório
   if (m.custom) return { nome: m.custom.nome, nv: +m.custom.nv, conc: !!m.custom.conc, rit: !!m.custom.rit, esc: m.custom.esc || "", r: m.custom.r || "", t: m.custom.t || "", al: m.custom.al || "", d: m.custom.d || "" };
   const s = IDX[m.id]; if (!s) return null;
   const d = dadoMagia(s, p.ed); if (!d) return null;
-  return { nome: s.pt, nv: nivelNaClasse(s, p), conc: !!d.conc, rit: !!d.rit, esc: d.esc, r: d.r, t: d.t, al: d.al, d: d.d, s };
+  return { nome: nomeEd(s, p.ed), nv: nivelNaClasse(s, p), conc: !!d.conc, rit: !!d.rit, esc: d.esc, r: d.r, t: d.t, al: d.al, d: d.d, s };
 }
 
 // ---------- estado ----------
@@ -1722,7 +3093,7 @@ function telaMagias(p) {
   } else {
     cab = `<section class="bloco"><p style="margin:0"><b>${esc(p.classe)}</b> não conjura magias pela tabela da classe.</p><p class="muted" style="margin:0">Arquétipos como Cavaleiro Místico ou Trapaceiro Arcano, ou multiclasse: ajuste os espaços à mão em “Editar ficha”.</p></section>`;
   }
-  const conc = p.conc ? (() => { const m = p.magias.find(x => (x.id || (x.custom && x.custom.nome)) === p.conc); const inf = m ? infoMagia(m, p) : IDX[p.conc] ? { nome: IDX[p.conc].pt } : { nome: p.conc };
+  const conc = p.conc ? (() => { const m = p.magias.find(x => (x.id || (x.custom && x.custom.nome)) === p.conc); const inf = m ? infoMagia(m, p) : IDX[p.conc] ? { nome: nomeEd(IDX[p.conc], p.ed) } : { nome: p.conc };
     return `<section class="conc" role="status"><span>Concentrando em <b>${esc(inf.nome)}</b></span><span class="linha" style="margin-left:auto"><button class="btn peq" id="tConc">Teste</button><button class="btn peq" id="fimConc">Encerrar</button></span></section>`; })() : "";
   const slotsHtml = (esp.length || pacto) ? `<section class="bloco"><div class="tit">Espaços de magia <span class="dir">toque nas gemas para gastar</span></div><div class="espacos">
     ${esp.map(s => { const usados = Math.min(s.total, p.slotsUsados[s.nv] || 0);
@@ -1739,7 +3110,7 @@ function telaMagias(p) {
   const corpo = lista.length ? niveis.map(nv => `<h3 class="nivel-cab">${nv === 0 ? (p.ed === "5e" ? "Truques" : "Nível 0") : nv + "º nível"} <small class="muted num">${grupos[nv].length}</small></h3>
     <div class="lista-magias">${grupos[nv].sort((a, b) => a.info.nome.localeCompare(b.info.nome)).map(({ m, i, info }) => `<div class="magia ${prepara && nv > 0 && !m.prep ? "desprep" : ""}">
       <button class="estrela ${m.prep ? "on" : ""}" data-prep="${i}" ${prepara && nv > 0 ? "" : "disabled"} aria-label="Preparada" aria-pressed="${!!m.prep}">★</button>
-      <button class="ab" data-ver="${i}"><b>${esc(info.nome)}</b><span class="meta">${esc(ESCOLAS[info.esc] || info.esc)} · ${esc(info.t)} · ${esc(info.al)} ${info.conc ? '<span class="tag c">C</span>' : ""}${info.rit ? '<span class="tag r">R</span>' : ""}${m.custom ? '<span class="tag">própria</span>' : ""}</span></button>
+      <button class="ab" data-ver="${i}"><b>${esc(info.nome)}</b><span class="meta">${esc(ESCOLAS[info.esc] || info.esc)} · ${esc(info.t)} · ${esc(String(info.al).split(" (")[0])} ${info.conc ? '<span class="tag c">C</span>' : ""}${info.rit ? '<span class="tag r">R</span>' : ""}${m.custom ? '<span class="tag">própria</span>' : ""}</span></button>
       <button class="btn peq pri" data-conj="${i}">Conjurar</button></div>`).join("")}</div>`).join("")
     : `<div class="vazio"><b>Grimório vazio</b><span>Adicione magias pelo Compêndio, filtradas pela sua classe.</span><button class="btn pri" id="irComp">Abrir o Compêndio</button></div>`;
   return `${cab}${conc}${slotsHtml}
@@ -1832,8 +3203,8 @@ function cartaoMagia(s, ed) {
     <div class="meta" style="display:flex;gap:6px;flex-wrap:wrap"><span class="tag">${ed === "5e" ? "5E" : "3.5"}</span><span class="tag">${esc(ESCOLAS[dd.esc])}</span>${dd.conc ? '<span class="tag c">Concentração</span>' : ""}${dd.rit ? '<span class="tag r">Ritual</span>' : ""}</div>
     <p style="margin:0;font-size:1.05rem">${esc(dd.r)}</p>
     <dl><dt>Nível</dt><dd>${esc(nivel)}</dd><dt>Tempo</dt><dd>${esc(dd.t)}</dd><dt>Alcance</dt><dd>${esc(dd.al)}</dd><dt>Componentes</dt><dd>${esc(dd.c)}</dd><dt>Duração</dt><dd>${esc(dd.d)}</dd>
-    ${ed === "3.5" ? `<dt>Resistência</dt><dd>${esc(dd.sv || "—")}</dd>` : `<dt>Classes</dt><dd>${esc(classes)}</dd>`}</dl>
-    <div class="outra-ed">${outra ? `No ${ed === "5e" ? "3.5" : "5e"}: ${esc(outra.r)}` : s.so5e ? "Versão 3.5 ainda não cadastrada no app." : `Não existe no ${ed === "5e" ? "3.5" : "5e"}.`}</div>
+    ${ed === "3.5" ? `<dt>Resistência</dt><dd>${esc(dd.sv || "—")}</dd>${dd.dom ? `<dt>Domínios</dt><dd>${esc(dd.dom)}</dd>` : ""}` : `<dt>Classes</dt><dd>${esc(classes)}</dd>`}</dl>
+    <div class="outra-ed">${outra ? `No ${ed === "5e" ? "3.5" : "5e"}${nomeEd(s, ed === "5e" ? "3.5" : "5e") !== nomeEd(s, ed) ? ` (${esc(nomeEd(s, ed === "5e" ? "3.5" : "5e"))})` : ""}: ${esc(outra.r)}` : s.so5e ? "Versão 3.5 ainda não cadastrada no app." : `Não existe no ${ed === "5e" ? "3.5" : "5e"}.`}</div>
     <p class="muted" style="margin:0;font-size:.8rem">${esc(s.en)} · resumo próprio; confira o texto completo no livro.</p></div>`;
 }
 function verMagiaGrimorio(p, i) {
@@ -1845,7 +3216,7 @@ function verMagiaGrimorio(p, i) {
     return;
   }
   const s = IDX[m.id];
-  folha(`<h3>${esc(s.pt)}</h3>${cartaoMagia(s, p.ed)}<button class="btn perigo" id="rem">Tirar do grimório</button>`, f => { $("#rem", f).onclick = () => { p.magias.splice(i, 1); if (p.conc === m.id) p.conc = null; salvar(); fechar(); render(); }; });
+  folha(`<h3>${esc(nomeEd(s, p.ed))}</h3>${cartaoMagia(s, p.ed)}<button class="btn perigo" id="rem">Tirar do grimório</button>`, f => { $("#rem", f).onclick = () => { p.magias.splice(i, 1); if (p.conc === m.id) p.conc = null; salvar(); fechar(); render(); }; });
 }
 function magiaPropria(p) {
   folha(`<h3>Magia própria</h3><p class="muted" style="margin:0">Para magias de suplementos, homebrew ou que não estão no compêndio.</p>
@@ -1879,9 +3250,9 @@ function telaCompendio(p) {
     const nv = ed === "5e" ? dd.nv : (F.cls ? dd.niveis[F.cls] : dd.nv);
     if (F.nv !== "todos" && nv !== +F.nv) return false;
     if (F.esc && dd.esc !== F.esc) return false;
-    if (q) { const alvo = (s.pt + " " + s.en + " " + dd.r).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); if (!alvo.includes(q)) return false; }
+    if (q) { const alvo = (s.pt + " " + s.pt35 + " " + s.en + " " + dd.r).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); if (!alvo.includes(q)) return false; }
     return true;
-  }).sort((a, b) => { const na = ed === "5e" ? a.e5.nv : (F.cls ? a.e3.niveis[F.cls] : a.e3.nv), nb = ed === "5e" ? b.e5.nv : (F.cls ? b.e3.niveis[F.cls] : b.e3.nv); return na - nb || a.pt.localeCompare(b.pt); });
+  }).sort((a, b) => { const na = ed === "5e" ? a.e5.nv : (F.cls ? a.e3.niveis[F.cls] : a.e3.nv), nb = ed === "5e" ? b.e5.nv : (F.cls ? b.e3.niveis[F.cls] : b.e3.nv); return na - nb || nomeEd(a, ed).localeCompare(nomeEd(b, ed)); });
   const tem = new Set(p ? p.magias.map(m => m.id) : []);
   const podeAdd = p && p.ed === ed;
   return `<section class="bloco filtros">
@@ -1896,8 +3267,8 @@ function telaCompendio(p) {
   <div class="lista-magias">${res.map(s => { const dd = dadoMagia(s, ed); const nv = ed === "5e" ? dd.nv : (F.cls ? dd.niveis[F.cls] : null);
     const nvTxt = ed === "5e" ? (nv === 0 ? "Truque" : nv + "º") : Object.entries(dd.niveis).map(([c, n]) => `${c} ${n}`).join(" · ");
     return `<div class="magia"><span class="tag num" style="min-width:2.4em;text-align:center">${ed === "5e" ? (nv === 0 ? "T" : nv) : (nv != null ? nv : dd.nv)}</span>
-      <button class="ab" data-vers="${s.id}"><b>${esc(s.pt)}</b><span class="meta">${esc(ESCOLAS[dd.esc])} · ${esc(nvTxt)} ${dd.conc ? '<span class="tag c">C</span>' : ""}${dd.rit ? '<span class="tag r">R</span>' : ""}</span></button>
-      ${podeAdd ? (tem.has(s.id) ? `<span class="muted" style="font-size:.85rem">✓ no grimório</span>` : `<button class="btn peq" data-add="${s.id}" aria-label="Adicionar ${esc(s.pt)}">+ Adicionar</button>`) : "<span></span>"}</div>`; }).join("")
+      <button class="ab" data-vers="${s.id}"><b>${esc(nomeEd(s, ed))}</b><span class="meta">${esc(ESCOLAS[dd.esc])} · ${esc(nvTxt)} ${dd.conc ? '<span class="tag c">C</span>' : ""}${dd.rit ? '<span class="tag r">R</span>' : ""}</span></button>
+      ${podeAdd ? (tem.has(s.id) ? `<span class="muted" style="font-size:.85rem">✓ no grimório</span>` : `<button class="btn peq" data-add="${s.id}" aria-label="Adicionar ${esc(nomeEd(s, ed))}">+ Adicionar</button>`) : "<span></span>"}</div>`; }).join("")
     || `<div class="vazio"><b>Nada encontrado</b><span>Limpe a busca ou troque os filtros.</span></div>`}</div>`;
 }
 ligar.compendio = p => {
@@ -1908,10 +3279,10 @@ ligar.compendio = p => {
   $("#fEsc").onchange = e => { F.esc = e.target.value; salvar(); render(); };
   const bu = $("#busca"); bu.oninput = () => { F.q = bu.value; clearTimeout(bu._t); bu._t = setTimeout(() => { render(); const n = $("#busca"); n.focus(); n.setSelectionRange(n.value.length, n.value.length); }, 220); };
   const mc = $("#minhaClasse"); if (mc) mc.onclick = () => { F.cls = (p.ed === "5e" ? CLASSES_5E : CLASSES_35)[p.classe]?.cod || ""; if (!F.cls) aviso(`${p.classe} não tem lista de magias.`); salvar(); render(); };
-  t.querySelectorAll("[data-add]").forEach(b => b.onclick = () => { p.magias.push({ id: b.dataset.add, prep: true }); salvar(); render(); aviso(`${IDX[b.dataset.add].pt} no grimório de ${p.nome.split(" ")[0]}.`); });
+  t.querySelectorAll("[data-add]").forEach(b => b.onclick = () => { p.magias.push({ id: b.dataset.add, prep: true }); salvar(); render(); aviso(`${nomeEd(IDX[b.dataset.add], F.ed)} no grimório de ${p.nome.split(" ")[0]}.`); });
   t.querySelectorAll("[data-vers]").forEach(b => b.onclick = () => { const s = IDX[b.dataset.vers];
     const ja = p && p.magias.some(m => m.id === s.id), pode = p && p.ed === F.ed;
-    folha(`<h3>${esc(s.pt)}</h3>${cartaoMagia(s, F.ed)}${pode && !ja ? `<button class="btn pri" id="fAdd">Adicionar ao grimório</button>` : ""}`, f => {
+    folha(`<h3>${esc(nomeEd(s, F.ed))}</h3>${cartaoMagia(s, F.ed)}${pode && !ja ? `<button class="btn pri" id="fAdd">Adicionar ao grimório</button>` : ""}`, f => {
       const a = $("#fAdd", f); if (a) a.onclick = () => { p.magias.push({ id: s.id, prep: true }); salvar(); fechar(); render(); };
     }); });
 };
@@ -2142,7 +3513,7 @@ ligar.mesa = p => {
   const qc = $("#qConj"); if (qc) qc.onclick = () => {
     const prepara = (p.ed === "5e" ? PREPARA_5E : PREPARA_35).includes(p.classe);
     const lst = p.magias.map((m, i) => ({ m, i, info: infoMagia(m, p) })).filter(x => x.info && (!prepara || x.info.nv === 0 || x.m.prep)).sort((a, b) => a.info.nv - b.info.nv || a.info.nome.localeCompare(b.info.nome));
-    folha(`<h3>Conjurar</h3><div class="lista-magias">${lst.map(({ i, info }) => `<button class="magia" data-qc="${i}" style="text-align:left"><span class="tag num">${info.nv === 0 ? "T" : info.nv}</span><span class="ab"><b>${esc(info.nome)}</b><span class="meta">${esc(info.t)} · ${esc(info.al)} ${info.conc ? '<span class="tag c">C</span>' : ""}</span></span><span></span></button>`).join("")}</div>`, f => {
+    folha(`<h3>Conjurar</h3><div class="lista-magias">${lst.map(({ i, info }) => `<button class="magia" data-qc="${i}" style="text-align:left"><span class="tag num">${info.nv === 0 ? "T" : info.nv}</span><span class="ab"><b>${esc(info.nome)}</b><span class="meta">${esc(info.t)} · ${esc(String(info.al).split(" (")[0])} ${info.conc ? '<span class="tag c">C</span>' : ""}</span></span><span></span></button>`).join("")}</div>`, f => {
       f.querySelectorAll("[data-qc]").forEach(b => b.onclick = () => conjurar(p, +b.dataset.qc));
     });
   };
