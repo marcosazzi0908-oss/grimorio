@@ -240,6 +240,9 @@ button.stat { font: inherit; }
 .pool .btn.peq { padding: 4px 8px; min-width: 38px; }
 .prev-rec { display: grid; gap: 6px; background: var(--surface-2); border: 1px dashed var(--line); border-radius: 10px; padding: 8px 10px; }
 .chip-rec { border: 1px solid var(--accent); color: var(--ink); border-radius: 99px; padding: 3px 10px; font-size: .85rem; }
+.qs-img { width: 100%; max-width: 320px; aspect-ratio: 9 / 16; justify-self: center; border-radius: 12px; border: 1px solid var(--line); }
+a.btn { text-decoration: none; display: inline-flex; align-items: center; color: inherit; }
+a.btn.pri { color: var(--accent-ink); }
 /* mesa */
 .rodada { font: 600 1.5rem/1.1 var(--f-display); }
 .vez-de { font-size: 1.1rem; }
@@ -1072,6 +1075,148 @@ function converter(orig, magiasIdx) {
   return { p, rel };
 }
 
+// Quicksheet: uma imagem 1080×1920 (9:16) com os status principais do personagem, para consulta rápida.
+// Depende de regras.js (derivados, espacosDe, pactoDe, conjuracaoDe) e recebe do app as funções de magia.
+function desenharQuicksheet(p, ctx2) {
+  const W = 1080, H = 1920, M = 64;
+  const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+  const g = cv.getContext("2d");
+  const e5 = p.ed === "5e";
+  const C = { bg: "#0F1413", card: "#19201E", card2: "#141A19", line: "#2A3532", ink: "#E6ECE8", muted: "#93A29B",
+    acc: e5 ? "#4FC9B5" : "#E5B44F", gem: "#B39BFF", blood: "#FF6F80", gold: "#E5B44F" };
+  const F = { d: "'Grenze', Georgia, serif", b: "'Alegreya Sans', 'Segoe UI', sans-serif", n: "'JetBrains Mono', Consolas, monospace" };
+  const fonte = (peso, tam, fam) => { g.font = `${peso} ${tam}px ${fam}`; };
+  const txt = (s, x, y, cor, alinh) => { g.fillStyle = cor; g.textAlign = alinh || "left"; g.fillText(s, x, y); };
+  const caixa = (x, y, w, h, r, cor, borda) => { g.beginPath(); g.roundRect(x, y, w, h, r); g.fillStyle = cor; g.fill(); if (borda) { g.strokeStyle = borda; g.lineWidth = 2; g.stroke(); } };
+  const cortar = (s, max) => { if (g.measureText(s).width <= max) return s; while (s.length && g.measureText(s + "…").width > max) s = s.slice(0, -1); return s + "…"; };
+  const quebrar = (s, max) => { const pal = String(s).split(" "), out = []; let l = ""; pal.forEach(w => { const t = l ? l + " " + w : w; if (g.measureText(t).width > max && l) { out.push(l); l = w; } else l = t; }); if (l) out.push(l); return out; };
+  const gema = (x, y, s, cheia) => { g.beginPath(); g.moveTo(x, y - s); g.lineTo(x + s * .72, y - s * .1); g.lineTo(x, y + s); g.lineTo(x - s * .72, y - s * .1); g.closePath(); g.fillStyle = cheia ? C.gem : "transparent"; g.fill(); g.strokeStyle = C.gem; g.lineWidth = 2; g.stroke(); };
+  const sec = (titulo, y) => { fonte(600, 40, F.d); txt(titulo, M, y, C.ink); g.fillStyle = C.line; g.fillRect(M, y + 16, W - 2 * M, 2); return y + 58; };
+
+  const dv = derivados(p), cj = conjuracaoDe(p), esp = espacosDe(p).filter(s => s.nv > 0), pacto = pactoDe(p);
+  g.fillStyle = C.bg; g.fillRect(0, 0, W, H);
+  // faixa do topo
+  g.fillStyle = C.card; g.fillRect(0, 0, W, 300); g.fillStyle = C.acc; g.fillRect(0, 0, W, 10);
+  fonte(700, 26, F.n); const tag = e5 ? "D&D 5E" : "D&D 3.5"; const tw = g.measureText(tag).width + 28;
+  caixa(W - M - tw, 48, tw, 46, 10, "transparent", C.acc); txt(tag, W - M - tw / 2, 81, C.acc, "center");
+  fonte(700, 84, F.d); txt(cortar(p.nome, W - 2 * M - tw - 20), M, 118, C.ink);
+  fonte(500, 40, F.b); txt(cortar(`${p.raca} · ${p.classe} ${p.nivel}${p.subclasse ? " · " + p.subclasse : ""}`, W - 2 * M), M, 180, C.muted);
+  fonte(400, 32, F.b); txt(cortar([e5 && p.antecedente, p.alinhamento].filter(Boolean).join(" · "), W - 2 * M), M, 230, C.muted);
+  if (p.xp) { fonte(500, 26, F.n); txt(`XP ${Number(p.xp).toLocaleString("pt-BR")}`, M, 272, C.muted); }
+
+  // combate: 2 linhas de 3
+  let y = 336;
+  const cmb = e5
+    ? [["PV MÁX.", String(p.pv.max), C.blood], ["CA", String(p.ca), C.ink], ["INICIATIVA", sinal(dv.inic), C.ink], ["DESLOC.", String(p.desloc || "9 m"), C.ink], ["PROFICIÊNCIA", sinal(dv.prof), C.acc], ["PERC. PASSIVA", String(dv.percPassiva), C.ink]]
+    : [["PV MÁX.", String(p.pv.max), C.blood], ["CA", String(p.ca), C.ink], ["INICIATIVA", sinal(dv.inic), C.ink], ["DESLOC.", String(p.desloc || "9 m"), C.ink], ["BBA", dv.ataques.map(sinal).join("/"), C.acc], ["AGARRAR", sinal(dv.agarrar), C.ink]];
+  const bw = (W - 2 * M - 2 * 20) / 3, bh = 124;
+  cmb.forEach(([r, v, cor], i) => {
+    const x = M + (i % 3) * (bw + 20), yy = y + Math.floor(i / 3) * (bh + 20);
+    caixa(x, yy, bw, bh, 18, C.card, C.line);
+    fonte(700, v.length > 8 ? 38 : 56, F.n); txt(v, x + bw / 2, yy + 72, cor, "center");
+    fonte(700, 22, F.b); txt(r, x + bw / 2, yy + 106, C.muted, "center");
+  });
+  y += 2 * bh + 20 + 36;
+
+  // atributos
+  const aw = (W - 2 * M - 5 * 14) / 6;
+  ATR.forEach((a, i) => {
+    const x = M + i * (aw + 14);
+    caixa(x, y, aw, 150, 16, C.card2, C.line);
+    fonte(700, 24, F.b); txt(a, x + aw / 2, y + 38, C.muted, "center");
+    fonte(700, 52, F.n); txt(sinal(dv.mods[a]), x + aw / 2, y + 92, C.ink, "center");
+    fonte(500, 26, F.n); txt(String(p.atr[a]), x + aw / 2, y + 132, C.muted, "center");
+  });
+  y += 150 + 40;
+
+  // resistências
+  fonte(700, 24, F.b); txt("RESISTÊNCIAS", M, y, C.muted); y += 44;
+  fonte(500, 32, F.n);
+  let x = M;
+  dv.saves.forEach(s => {
+    const prof = e5 ? s.prof : false;
+    const t = `${s.nome} ${sinal(s.total)}`; const w = g.measureText(t).width + 30;
+    if (x + w > W - M) { x = M; y += 52; }
+    caixa(x, y - 34, w, 46, 23, prof ? C.acc : C.card, prof ? null : C.line);
+    txt(t, x + 15, y - 1, prof ? C.bg : C.ink); x += w + 12;
+  });
+  y += 62;
+
+  // perícias relevantes
+  const per = dv.pericias.filter(s => e5 ? s.r > 0 : s.r > 0).sort((a, b) => b.total - a.total);
+  if (per.length) {
+    fonte(700, 24, F.b); txt(e5 ? "PERÍCIAS PROFICIENTES" : "PERÍCIAS COM GRADUAÇÃO", M, y, C.muted); y += 46;
+    const colw = (W - 2 * M - 40) / 2;
+    per.slice(0, 10).forEach((s, i) => {
+      const cx = M + (i % 2) * (colw + 40), cy = y + Math.floor(i / 2) * 50;
+      fonte(500, 32, F.b); txt(cortar(s.nome + (e5 && s.r === 2 ? " ★" : ""), colw - 110), cx, cy, C.ink);
+      fonte(700, 32, F.n); txt(sinal(s.total), cx + colw, cy, C.acc, "right");
+    });
+    y += Math.ceil(Math.min(10, per.length) / 2) * 50 + 20;
+  }
+
+  // ataques
+  if (p.ataques.length) {
+    y = sec("Ataques", y + 10);
+    p.ataques.slice(0, 4).forEach(a => {
+      fonte(600, 34, F.b); txt(cortar(a.nome, 420), M, y, C.ink);
+      fonte(700, 34, F.n); txt(String(a.bonus), M + 470, y, C.acc);
+      fonte(500, 30, F.b); txt(cortar(String(a.dano), W - 2 * M - 600), W - M, y, C.muted, "right");
+      y += 52;
+    });
+    y += 6;
+  }
+
+  // magia
+  if (cj || esp.length || pacto) {
+    y = sec("Magia", y + 10);
+    if (cj) { fonte(600, 34, F.n); txt(e5 ? `CD ${cj.cd}   ATAQUE ${sinal(cj.ataque)}   ${cj.atr}` : `CD ${cj.cdBase} + nível   ${cj.atr}   NC ${p.nivel}`, M, y, C.gem); y += 56; }
+    const porLinha = [];
+    esp.forEach(s => porLinha.push([`${s.nv}º`, s.total]));
+    if (pacto) porLinha.push([`Pacto ${pacto.nv}º`, pacto.total]);
+    // duas colunas de espaços
+    const half = Math.ceil(porLinha.length / 2);
+    porLinha.forEach(([rot, n], i) => {
+      const cx = i < half ? M : M + (W - 2 * M) / 2, cy = y + (i % half) * 50;
+      fonte(600, 30, F.d); txt(rot, cx, cy, C.muted);
+      for (let k = 0; k < Math.min(n, 7); k++) gema(cx + (rot.length > 3 ? 150 : 80) + k * 44, cy - 10, 16, true);
+      if (n > 7) { fonte(500, 24, F.n); txt("+" + (n - 7), cx + 80 + 7 * 44, cy, C.muted); }
+    });
+    y += half * 50 + 14;
+    const lista = (ctx2.magiasPreparadas || []);
+    if (lista.length) {
+      const nRec = p.recursos.filter(r => r.max || r.info).length;
+      const limite = H - 100 - (nRec ? 70 + 46 * Math.min(nRec, 5) : 0);
+      const grupos = {}; lista.forEach(m => (grupos[m.nv] = grupos[m.nv] || []).push(m.nome));
+      fonte(400, 29, F.b);
+      Object.keys(grupos).map(Number).sort((a, b) => a - b).forEach(nv => {
+        if (y > limite) return;
+        const rot = nv === 0 ? (e5 ? "Truques: " : "Nível 0: ") : `${nv}º: `;
+        const linhas = quebrar(rot + grupos[nv].join(", "), W - 2 * M);
+        linhas.slice(0, 2).forEach((l, i) => { if (i === 0) { txt(rot, M, y, C.gem); txt(l.slice(rot.length), M + g.measureText(rot).width, y, C.ink); } else txt(linhas.length > 2 ? cortar(l + " …", W - 2 * M) : l, M, y, C.ink); y += 40; });
+      });
+      y += 6;
+    }
+  }
+
+  // recursos de classe
+  const recs = p.recursos.filter(r => r.max || r.info);
+  if (recs.length && y < H - 160) {
+    y = sec("Recursos", y + 10);
+    recs.forEach(r => {
+      if (y > H - 90) return;
+      fonte(500, 31, F.b); txt(cortar(r.nome, W - 2 * M - 300), M, y, C.ink);
+      fonte(600, 28, F.n); txt(r.max ? `${r.max} · ${r.recarga === "curto" ? "desc. curto" : e5 ? "desc. longo" : "por dia"}` : "", W - M, y, C.gold, "right");
+      y += 46;
+    });
+  }
+
+  // rodapé
+  fonte(500, 24, F.b);
+  txt(`Grimório de Bolso · ${new Date().toLocaleDateString("pt-BR")}`, W / 2, H - 44, C.muted, "center");
+  return cv;
+}
+
 // Grimório de Bolso — interface. Depende de magias.js e regras.js.
 (function () {
 "use strict";
@@ -1369,7 +1514,7 @@ function telaFicha(p) {
     <div class="grade3">${["po", "pp", "pc"].map(m => `<label class="campo">${{ po: "Peças de ouro", pp: "Peças de prata", pc: "Peças de cobre" }[m]}<input type="number" class="num" id="din-${m}" value="${p.dinheiro[m] || 0}"></label>`).join("")}</div>
     <textarea id="notas" aria-label="Notas e inventário">${esc(p.notas || "")}</textarea>
   </section>
-  <div class="linha"><button class="btn" id="editar">Editar ficha</button>${p.ed === "5e" ? `<button class="btn" id="dCurto">Descanso curto</button><button class="btn" id="dLongo">Descanso longo</button>` : `<button class="btn" id="dLongo">Descansar 8 h</button>`}</div>`;
+  <div class="linha"><button class="btn pri" id="quick">Quicksheet JPEG</button><button class="btn" id="editar">Editar ficha</button>${p.ed === "5e" ? `<button class="btn" id="dCurto">Descanso curto</button><button class="btn" id="dLongo">Descanso longo</button>` : `<button class="btn" id="dLongo">Descansar 8 h</button>`}</div>`;
 }
 function htmlRecursos(p, completo) {
   const recTxt = r => r.recarga === "curto" ? "descanso curto" : p.ed === "5e" ? "descanso longo" : "por dia";
@@ -1466,6 +1611,7 @@ function ligarFichaResto(p, dv, t) {
   ["po", "pp", "pc"].forEach(m => $("#din-" + m).onchange = e => { p.dinheiro[m] = +e.target.value || 0; salvar(); });
   $("#notas").oninput = e => { p.notas = e.target.value; salvar(); };
   $("#editar").onclick = () => editarPersonagem(p);
+  $("#quick").onclick = () => exportarQuicksheet(p);
   t.querySelectorAll("[data-ired]").forEach(b => b.onclick = () => irParaEdicao(b.dataset.ired));
   $("#xp").onchange = e => { p.xp = Math.max(0, +e.target.value || 0); salvar(); render(); };
   const ins = $("#insp"); if (ins) ins.onclick = () => { p.inspiracao = !p.inspiracao; salvar(); render(); };
@@ -1475,6 +1621,24 @@ function ligarFichaResto(p, dv, t) {
   $("#dLongo").onclick = () => descansoLongo(p);
 };
 
+async function exportarQuicksheet(p) {
+  try { await document.fonts.ready; } catch (e) {}
+  const prepara = (p.ed === "5e" ? PREPARA_5E : PREPARA_35).includes(p.classe);
+  const magiasPreparadas = p.magias.map(m => ({ m, info: infoMagia(m, p) })).filter(x => x.info && (!prepara || x.info.nv === 0 || x.m.prep))
+    .map(x => ({ nome: x.info.nome, nv: x.info.nv })).sort((a, b) => a.nv - b.nv || a.nome.localeCompare(b.nome));
+  const cv = desenharQuicksheet(p, { magiasPreparadas });
+  const nomeArq = `quicksheet-${semAcento(p.nome).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}.jpg`;
+  const blob = await new Promise(r => cv.toBlob(r, "image/jpeg", 0.92));
+  const url = URL.createObjectURL(blob);
+  const arquivo = (() => { try { return new File([blob], nomeArq, { type: "image/jpeg" }); } catch (e) { return null; } })();
+  const podeCompartilhar = !!(arquivo && navigator.canShare && navigator.canShare({ files: [arquivo] }));
+  folha(`<h3>Quicksheet de ${esc(p.nome.split(" ")[0])}</h3>
+    <img src="${url}" alt="Quicksheet de ${esc(p.nome)}: status principais em 1080 por 1920" class="qs-img">
+    <div class="linha"><a class="btn pri" id="qsBaixar" href="${url}" download="${nomeArq}">Baixar JPEG</a>${podeCompartilhar ? `<button class="btn" id="qsShare">Compartilhar</button>` : ""}</div>
+    <p class="muted" style="margin:0;font-size:.88rem">1080×1920 (9:16). Se o botão não baixar, toque e segure na imagem e escolha “Baixar imagem”.</p>`, f => {
+    const sh = $("#qsShare", f); if (sh) sh.onclick = async () => { try { await navigator.share({ files: [arquivo], title: p.nome }); } catch (e) {} };
+  });
+}
 function irParaEdicao(ed) {
   const p = P(); if (p && p.ed === ed) return;
   const outro = E.pers.find(x => x.ed === ed);
