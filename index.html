@@ -243,6 +243,25 @@ button.stat { font: inherit; }
 .qs-img { width: 100%; max-width: 320px; aspect-ratio: 9 / 16; justify-self: center; border-radius: 12px; border: 1px solid var(--line); }
 a.btn { text-decoration: none; display: inline-flex; align-items: center; color: inherit; }
 a.btn.pri { color: var(--accent-ink); }
+/* habilidades */
+.hab { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); }
+.hab:first-child { border-top: 0; }
+.hab-txt { display: grid; gap: 2px; min-width: 0; }
+.hab-txt small { font-size: .82rem; line-height: 1.3; }
+.hab-rec { color: var(--accent); font-weight: 600; }
+.hab-nome { background: none; border: 0; padding: 0; text-align: left; color: inherit; }
+/* itens */
+.ics { display: flex; flex-wrap: wrap; gap: 8px; }
+.ic { display: inline-flex; align-items: stretch; border: 1.5px solid var(--line); border-radius: 99px; background: var(--surface-2); overflow: hidden; }
+.ic-usar { background: none; border: 0; padding: 6px 4px 6px 12px; display: inline-flex; gap: 6px; align-items: center; min-height: 36px; font-weight: 600; }
+.ic-n { font-size: .78rem; background: var(--surface); border: 1px solid var(--line); border-radius: 99px; padding: 1px 7px; }
+.ic-ed { background: none; border: 0; border-left: 1px solid var(--line); padding: 0 10px; color: var(--muted); }
+.ic.t-consumivel { border-color: color-mix(in srgb, var(--blood) 55%, var(--line)); }
+.ic.t-municao { border-color: color-mix(in srgb, var(--gold) 60%, var(--line)); }
+.ic.t-cargas, .ic.t-dia { border-color: color-mix(in srgb, var(--gem) 60%, var(--line)); }
+.ic.zerado { opacity: .45; }
+.ic-usar:active { background: var(--gem-soft); }
+.toast-acao { margin-top: 6px; background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 8px; padding: 6px 14px; font-weight: 700; justify-self: center; }
 /* mesa */
 .rodada { font: 600 1.5rem/1.1 var(--f-display); }
 .vez-de { font-size: 1.1rem; }
@@ -2440,6 +2459,239 @@ function converter(orig, magiasIdx) {
   return { p, rel };
 }
 
+// Habilidades de classe por nível (núcleo do Livro do Jogador; subclasses ficam como escolha manual).
+// Cada linha: [nível, nome, resumo próprio, chave do recurso com usos (opcional)]
+const HAB_5E = {
+  "Bárbaro": [
+    [1, "Fúria", "Ação bônus: vantagem em FOR, dano extra e resistência a concussão, corte e perfuração.", "furia"],
+    [1, "Defesa sem Armadura", "Sem armadura, CA = 10 + DES + CON."],
+    [2, "Ataque Descuidado", "Vantagem nos ataques de FOR no turno; ataques contra você também têm vantagem."],
+    [2, "Sentido de Perigo", "Vantagem em resistências de DES contra efeitos que você vê."],
+    [3, "Caminho Primitivo", "Escolha da subclasse (Berserker, Guerreiro Totêmico…)."],
+    [5, "Ataque Extra", "Ataca duas vezes na ação Atacar."],
+    [5, "Movimento Rápido", "+3 m de deslocamento sem armadura pesada."],
+    [7, "Instinto Selvagem", "Vantagem na iniciativa; age na surpresa se entrar em fúria."],
+    [9, "Crítico Brutal", "Rola dados extras de dano da arma no crítico (1 no 9º, 2 no 13º, 3 no 17º)."],
+    [11, "Fúria Implacável", "Em fúria, ao cair a 0 PV, CON CD 10 para ficar com 1 PV (CD sobe +5)."],
+    [15, "Fúria Persistente", "A fúria só acaba antes se você ficar inconsciente ou quiser."],
+    [18, "Força Indomável", "Testes de FOR menores que seu valor de FOR usam o valor."],
+    [20, "Campeão Primitivo", "+4 em FOR e CON (máx. 24)."]],
+  "Bardo": [
+    [1, "Inspiração de Bardo", "Ação bônus: aliado ganha um dado para somar a um teste, ataque ou resistência.", "inspiracao-bardo"],
+    [2, "Versatilidade", "Metade da proficiência em testes de atributo sem proficiência."],
+    [2, "Canção de Descanso", "Aliados curam um dado extra no descanso curto."],
+    [3, "Colégio de Bardo", "Escolha da subclasse (Conhecimento, Bravura…)."],
+    [3, "Aptidão", "Dobra a proficiência em duas perícias (mais duas no 10º)."],
+    [5, "Fonte de Inspiração", "A Inspiração de Bardo volta no descanso curto."],
+    [6, "Contramelodia", "Aliados a 9 m têm vantagem contra medo e encantamento."],
+    [10, "Segredos Mágicos", "Aprende duas magias de qualquer classe (mais no 14º e 18º)."],
+    [20, "Inspiração Superior", "Recupera 1 uso de Inspiração ao rolar iniciativa sem nenhum."]],
+  "Bruxo": [
+    [1, "Patrono Transcendental", "Escolha do patrono (Arquifada, Corruptor, Grande Antigo)."],
+    [1, "Magia de Pacto", "Espaços de pacto voltam no descanso curto."],
+    [2, "Invocações Místicas", "Poderes à escolha; mais invocações conforme sobe de nível."],
+    [3, "Dádiva do Pacto", "Pacto da Corrente, da Lâmina ou do Tomo."],
+    [11, "Arcana Mística", "Uma magia de 6º nível 1x/dia (7º no 13º, 8º no 15º, 9º no 17º)."],
+    [20, "Mestre Místico", "1x por descanso longo, recupera os espaços de pacto em 1 minuto."]],
+  "Clérigo": [
+    [1, "Domínio Divino", "Escolha do domínio, que dá magias e poderes extras."],
+    [2, "Canalizar Divindade", "Expulsar Mortos-Vivos ou o efeito do domínio.", "canalizar"],
+    [5, "Destruir Mortos-Vivos", "Expulsar destrói mortos-vivos de ND baixo (sobe com o nível)."],
+    [10, "Intervenção Divina", "Pede ajuda ao deus: funciona se d100 ≤ nível.", "intervencao"]],
+  "Druida": [
+    [1, "Druídico", "Idioma secreto dos druidas."],
+    [2, "Forma Selvagem", "Assume a forma de uma fera já vista.", "forma-selvagem"],
+    [2, "Círculo Druídico", "Escolha do círculo (Terra, Lua)."],
+    [18, "Corpo Atemporal", "Envelhece 1 ano a cada 10."],
+    [18, "Magias da Besta", "Conjura magias em Forma Selvagem."],
+    [20, "Arquidruida", "Forma Selvagem ilimitada e ignora componentes simples."]],
+  "Feiticeiro": [
+    [1, "Origem de Feitiçaria", "Escolha da origem (Linhagem Dracônica, Magia Selvagem)."],
+    [2, "Fonte de Magia", "Pontos de Feitiçaria viram espaços e vice-versa.", "pontos-feiticaria"],
+    [3, "Metamagia", "Molda magias com Pontos de Feitiçaria (mais opções no 10º e 17º)."],
+    [20, "Restauração Mística", "Recupera 4 Pontos de Feitiçaria no descanso curto."]],
+  "Guerreiro": [
+    [1, "Estilo de Luta", "Arquearia, Defesa, Duelo, Arma Grande, Proteção ou Duas Armas."],
+    [1, "Retomar o Fôlego", "Ação bônus: cura 1d10 + nível.", "retomar-folego"],
+    [2, "Surto de Ação", "Uma ação extra no turno.", "surto-acao"],
+    [3, "Arquétipo Marcial", "Escolha da subclasse (Campeão, Mestre de Batalha, Cavaleiro Arcano)."],
+    [5, "Ataque Extra", "Ataca duas vezes (três no 11º, quatro no 20º)."],
+    [9, "Indomável", "Rerrola uma resistência que falhou.", "indomavel"]],
+  "Ladino": [
+    [1, "Especialização", "Dobra a proficiência em duas perícias (mais duas no 6º)."],
+    [1, "Ataque Furtivo", "Dano extra 1x por turno com vantagem ou aliado perto do alvo.", "ataque-furtivo"],
+    [1, "Gíria de Ladrão", "Linguagem secreta de sinais e jargões."],
+    [2, "Ação Ardilosa", "Ação bônus: Disparar, Desengajar ou Esconder."],
+    [3, "Arquétipo de Ladino", "Escolha da subclasse (Ladrão, Assassino, Trapaceiro Arcano)."],
+    [5, "Esquiva Sobrenatural", "Reação: metade do dano de um ataque que você vê."],
+    [7, "Evasão", "Sucesso em DES contra área: nenhum dano; falha: metade."],
+    [11, "Talento Confiável", "Em perícias proficientes, d20 menor que 10 conta como 10."],
+    [14, "Sentido Cego", "Percebe criaturas escondidas ou invisíveis a 3 m."],
+    [15, "Mente Escorregadia", "Proficiência em resistências de SAB."],
+    [18, "Elusivo", "Ninguém tem vantagem contra você se não estiver incapacitado."],
+    [20, "Golpe de Sorte", "Transforma um erro em acerto ou um teste em 20.", "golpe-sorte"]],
+  "Mago": [
+    [1, "Recuperação Arcana", "Num descanso curto, recupera espaços (até metade do nível).", "recuperacao-arcana"],
+    [2, "Tradição Arcana", "Escolha da escola (Evocação, Adivinhação…)."],
+    [18, "Maestria em Magia", "Uma magia de 1º e uma de 2º nível sem gastar espaço."],
+    [20, "Assinatura Mágica", "Duas magias de 3º nível de graça 1x por descanso."]],
+  "Monge": [
+    [1, "Defesa sem Armadura", "Sem armadura e escudo, CA = 10 + DES + SAB."],
+    [1, "Artes Marciais", "Golpe desarmado com dado do monge e ataque extra com ação bônus.", "artes-marciais"],
+    [2, "Chi", "Rajada de Golpes, Defesa Paciente e Passo do Vento.", "ki"],
+    [2, "Movimento sem Armadura", "+3 m de deslocamento (sobe com o nível)."],
+    [3, "Tradição Monástica", "Escolha da subclasse (Mão Aberta, Sombra, Quatro Elementos)."],
+    [3, "Defletir Projéteis", "Reação: reduz dano de projétil e pode devolvê-lo."],
+    [4, "Queda Lenta", "Reação: reduz dano de queda em 5 × nível."],
+    [5, "Ataque Extra", "Ataca duas vezes na ação Atacar."],
+    [5, "Ataque Atordoante", "Gasta 1 chi: CON ou o alvo fica atordoado."],
+    [6, "Golpes de Chi", "Golpes desarmados contam como mágicos."],
+    [7, "Evasão", "Sucesso em DES contra área: nenhum dano; falha: metade."],
+    [7, "Mente Tranquila", "Ação: encerra enfeitiçado ou amedrontado em você."],
+    [10, "Pureza Corporal", "Imune a doenças e venenos."],
+    [13, "Idiomas do Sol e da Lua", "Entende todos os idiomas falados."],
+    [14, "Alma de Diamante", "Proficiência em todas as resistências; 1 chi para rerrolar."],
+    [15, "Corpo Atemporal", "Não sofre efeitos da velhice nem precisa comer ou beber."],
+    [18, "Corpo Vazio", "4 chi: invisível e resistente; 8 chi: projeção astral."],
+    [20, "Auto-Aperfeiçoamento", "Recupera 4 chi ao rolar iniciativa sem nenhum."]],
+  "Paladino": [
+    [1, "Sentido Divino", "Detecta celestiais, corruptores e mortos-vivos a 18 m.", "sentido-divino"],
+    [1, "Cura pelas Mãos", "Reserva de PV para curar ao toque (5 × nível).", "cura-maos"],
+    [2, "Estilo de Luta", "Defesa, Duelo, Arma Grande ou Proteção."],
+    [2, "Destruição Divina", "Gasta espaço de magia no acerto: +2d8 radiante (+1d8 por nível)."],
+    [3, "Saúde Divina", "Imune a doenças."],
+    [3, "Juramento Sagrado", "Escolha do juramento (Devoção, Anciões, Vingança).", "canalizar"],
+    [5, "Ataque Extra", "Ataca duas vezes na ação Atacar."],
+    [6, "Aura de Proteção", "Aliados a 3 m somam seu CAR nas resistências."],
+    [10, "Aura de Coragem", "Aliados a 3 m não ficam amedrontados."],
+    [11, "Destruição Divina Aprimorada", "Todo acerto corpo a corpo causa +1d8 radiante."],
+    [14, "Toque Purificador", "Encerra uma magia em você ou num aliado (CAR vezes por dia)."]],
+  "Patrulheiro": [
+    [1, "Inimigo Favorito", "Vantagem para rastrear e lembrar fatos sobre um tipo de inimigo."],
+    [1, "Explorador Natural", "Vantagens de viagem e rastreio no terreno favorito."],
+    [2, "Estilo de Luta", "Arquearia, Defesa, Duelo ou Duas Armas."],
+    [3, "Arquétipo de Patrulheiro", "Escolha da subclasse (Caçador, Mestre das Feras)."],
+    [3, "Consciência Primitiva", "Gasta um espaço para sentir certos tipos de criatura por perto."],
+    [5, "Ataque Extra", "Ataca duas vezes na ação Atacar."],
+    [8, "Passo Largo pela Terra", "Terreno difícil não mágico não te atrasa."],
+    [10, "Mimetismo", "Camuflagem natural dá +10 em Furtividade parado."],
+    [14, "Desaparecer", "Esconder como ação bônus; não pode ser rastreado por meios não mágicos."],
+    [18, "Sentidos Selvagens", "Percebe criaturas invisíveis a 9 m."],
+    [20, "Matador de Inimigos", "1x por turno, soma SAB ao ataque ou dano contra o inimigo favorito."]]
+};
+const HAB_35 = {
+  "Bárbaro": [
+    [1, "Movimento Rápido", "+3 m de deslocamento sem armadura pesada."],
+    [1, "Fúria", "+4 FOR e CON, +2 Von, −2 CA por algumas rodadas.", "furia"],
+    [2, "Esquiva Sobrenatural", "Mantém o bônus de DES na CA mesmo surpreendido."],
+    [3, "Sentir Armadilhas", "+1 em Ref e CA contra armadilhas (+1 a cada 3 níveis)."],
+    [5, "Esquiva Sobrenatural Aprimorada", "Não pode ser flanqueado."],
+    [7, "Redução de Dano", "RD 1/— (sobe +1 a cada 3 níveis)."],
+    [11, "Fúria Maior", "A fúria passa a dar +6 FOR e CON e +3 Von."],
+    [14, "Vontade Indomável", "+4 em Vontade contra encantamentos durante a fúria."],
+    [17, "Fúria Incansável", "Não fica fatigado ao fim da fúria."],
+    [20, "Fúria Poderosa", "A fúria passa a dar +8 FOR e CON e +4 Von."]],
+  "Bardo": [
+    [1, "Música de Bardo", "Contramelodia, Fascinar e Inspirar Coragem (+1).", "musica-bardo"],
+    [1, "Conhecimento de Bardo", "Teste de nível + INT para saber lendas e fatos."],
+    [3, "Inspirar Competência", "Aliado ganha +2 numa perícia."],
+    [6, "Sugestão", "Usa a música para dar uma sugestão a quem está fascinado."],
+    [9, "Inspirar Grandeza", "Aliados ganham DV extras, ataque e Fort."],
+    [12, "Canção da Liberdade", "Como cancelar encantamento."],
+    [15, "Inspirar Heroísmo", "Aliado ganha +4 em resistências e CA."],
+    [18, "Sugestão em Massa", "Sugestão para todos os fascinados."]],
+  "Clérigo": [
+    [1, "Aura", "Aura da tendência do seu deus."],
+    [1, "Domínios", "Dois domínios: magias extras e um poder concedido cada."],
+    [1, "Conversão Espontânea", "Troca uma magia preparada por curar (ou infligir) do mesmo nível."],
+    [1, "Expulsar Mortos-Vivos", "Afasta ou destrói mortos-vivos (ou comanda, se maligno).", "expulsar"]],
+  "Druida": [
+    [1, "Companheiro Animal", "Um animal leal que cresce com você."],
+    [1, "Senso da Natureza", "+2 em Conhecimento (natureza) e Sobrevivência."],
+    [1, "Empatia Selvagem", "Melhora a atitude de animais como Diplomacia."],
+    [2, "Caminho da Floresta", "Anda pela vegetação sem atrasar nem deixar rastros."],
+    [3, "Rastro Invisível", "Não deixa rastros na natureza."],
+    [4, "Resistir à Tentação da Natureza", "+4 contra magias de fadas."],
+    [5, "Forma Selvagem", "Vira um animal (tamanhos maiores com o nível).", "forma-selvagem"],
+    [9, "Imunidade a Venenos", "Imune a todos os venenos."],
+    [13, "Mil Faces", "Muda a aparência à vontade, como alterar-se."],
+    [15, "Corpo Atemporal", "Não sofre penalidades da idade."]],
+  "Feiticeiro": [[1, "Familiar", "Um animal ligado a você que dá um bônus e compartilha magias."]],
+  "Guerreiro": [[1, "Talentos Adicionais", "Talento de combate extra no 1º, 2º e a cada nível par."]],
+  "Ladino": [
+    [1, "Ataque Furtivo", "Dano extra contra alvo desprevenido ou flanqueado.", "ataque-furtivo"],
+    [1, "Encontrar Armadilhas", "Pode achar e desarmar armadilhas mágicas."],
+    [2, "Evasão", "Sucesso em Reflexos contra área: nenhum dano."],
+    [3, "Sentir Armadilhas", "+1 em Ref e CA contra armadilhas (+1 a cada 3 níveis)."],
+    [4, "Esquiva Sobrenatural", "Mantém o bônus de DES na CA mesmo surpreendido."],
+    [8, "Esquiva Sobrenatural Aprimorada", "Não pode ser flanqueado."],
+    [10, "Habilidade Especial", "Rolamento Defensivo, Mente Escorregadia, Oportunismo… (de novo no 13º, 16º, 19º)."]],
+  "Mago": [
+    [1, "Familiar", "Um animal ligado a você que dá um bônus e compartilha magias."],
+    [1, "Escrever Pergaminho", "Talento de criação de item mágico."],
+    [5, "Talento Adicional", "Talento de metamagia ou criação (de novo no 10º, 15º, 20º)."]],
+  "Monge": [
+    [1, "Ataque Desarmado", "Golpes desarmados causam dano maior e não provocam."],
+    [1, "Rajada de Golpes", "Ataque extra com penalidade na ação total."],
+    [1, "Ataque Atordoante", "Atordoa o alvo (Fort anula).", "ataque-atordoante"],
+    [1, "Bônus na CA", "Soma SAB na CA (+1 a cada 5 níveis)."],
+    [2, "Evasão", "Sucesso em Reflexos contra área: nenhum dano."],
+    [3, "Mente Tranquila", "+2 contra encantamentos."],
+    [3, "Movimento Rápido", "Deslocamento maior (sobe com o nível)."],
+    [4, "Golpe de Ki", "Golpes contam como mágicos (leais no 10º, adamante no 16º)."],
+    [4, "Queda Lenta", "Reduz dano de queda perto de uma parede."],
+    [5, "Pureza Corporal", "Imune a doenças comuns."],
+    [7, "Integridade Corporal", "Cura 2 PV por nível por dia.", "integridade"],
+    [9, "Evasão Aprimorada", "Falha em Reflexos contra área: metade do dano."],
+    [11, "Corpo de Diamante", "Imune a venenos."],
+    [12, "Passo Abundante", "Como porta dimensional, 1x por dia."],
+    [13, "Alma de Diamante", "Resistência à magia 10 + nível."],
+    [15, "Palma Vibrante", "Golpe que pode matar dias depois, 1x por semana."],
+    [17, "Corpo Atemporal", "Não sofre penalidades da idade."],
+    [17, "Idiomas do Sol e da Lua", "Fala com qualquer criatura viva."],
+    [19, "Corpo Vazio", "Fica etéreo por alguns rodadas."],
+    [20, "Autoperfeição", "Vira um extraplanar; RD 10/mágica."]],
+  "Paladino": [
+    [1, "Aura do Bem", "Aura de bem igual à de um clérigo."],
+    [1, "Detectar o Mal", "Como a magia, à vontade."],
+    [1, "Destruir o Mal", "Soma CAR no ataque e o nível no dano contra o mal.", "destruir-mal"],
+    [2, "Graça Divina", "Soma CAR em todas as resistências."],
+    [2, "Cura pelas Mãos", "Cura PV iguais a nível × CAR por dia.", "cura-maos"],
+    [3, "Aura de Coragem", "Imune a medo; aliados ganham +4 contra medo."],
+    [3, "Saúde Divina", "Imune a doenças."],
+    [4, "Expulsar Mortos-Vivos", "Como um clérigo 3 níveis abaixo.", "expulsar"],
+    [5, "Montaria Especial", "Convoca uma montaria celestial."],
+    [6, "Remover Doença", "Como a magia, algumas vezes por semana.", "remover-doenca"]],
+  "Ranger": [
+    [1, "Inimigo Predileto", "+2 em perícias e dano contra um tipo de criatura (mais a cada 5 níveis)."],
+    [1, "Rastrear", "Segue pegadas com Sobrevivência."],
+    [1, "Empatia Selvagem", "Melhora a atitude de animais como Diplomacia."],
+    [2, "Estilo de Combate", "Arquearia ou Combate com Duas Armas."],
+    [3, "Tolerância", "+4 em testes de resistência física prolongada."],
+    [4, "Companheiro Animal", "Um animal leal que cresce com você."],
+    [7, "Caminho da Floresta", "Anda pela vegetação sem atrasar."],
+    [8, "Rastreador Veloz", "Rastreia em velocidade normal."],
+    [9, "Evasão", "Sucesso em Reflexos contra área: nenhum dano."],
+    [13, "Camuflagem", "Esconde-se na natureza sem cobertura."],
+    [17, "Esconder-se em Plena Vista", "Esconde-se mesmo observado, na natureza."]]
+};
+const IVH_5E = { "Guerreiro": [4, 6, 8, 12, 14, 16, 19], "Ladino": [4, 8, 10, 12, 16, 19] };
+// Habilidades que o personagem tem no nível atual (da tabela), já com as de incremento de habilidade/talento
+function habilidadesDaClasse(p) {
+  const n = Math.min(20, Math.max(1, p.nivel | 0));
+  const tab = (p.ed === "5e" ? HAB_5E : HAB_35)[p.classe] || [];
+  const out = tab.filter(h => h[0] <= n).map(([nv, nome, desc, rec]) => ({ chave: "h:" + nome, nv, nome, desc, rec: rec || null }));
+  if (p.ed === "5e" && HAB_5E[p.classe]) {
+    const niveisIVH = (IVH_5E[p.classe] || [4, 8, 12, 16, 19]).filter(l => l <= n);
+    if (niveisIVH.length) out.push({ chave: "h:ivh", nv: niveisIVH[0], nome: `Incremento no Valor de Habilidade ×${niveisIVH.length}`, desc: `Nos níveis ${niveisIVH.join(", ")}: +2 num atributo, +1 em dois, ou um talento.`, rec: null });
+  }
+  if (p.ed === "3.5") {
+    const t = 1 + Math.floor(n / 3);
+    out.push({ chave: "h:talentos", nv: 1, nome: `Talentos: ${t}${p.raca === "Humano" ? " +1 (humano)" : ""}`, desc: "Um no 1º nível e mais um a cada 3 níveis.", rec: null });
+  }
+  return out.sort((a, b) => a.nv - b.nv);
+}
+
 // Quicksheet: uma imagem 1080×1920 (9:16) com os status principais do personagem, para consulta rápida.
 // Depende de regras.js (derivados, espacosDe, pactoDe, conjuracaoDe) e recebe do app as funções de magia.
 function desenharQuicksheet(p, ctx2) {
@@ -2576,6 +2828,13 @@ function desenharQuicksheet(p, ctx2) {
     });
   }
 
+  // itens
+  if ((p.itens || []).length && y < H - 110) {
+    fonte(700, 24, F.b); txt("ITENS", M, y + 14, C.muted); y += 54;
+    fonte(400, 29, F.b);
+    const lin = quebrar(p.itens.map(it => it.nome + (it.qtd != null && it.tipo !== "equip" ? ` ×${it.qtd}` : "")).join(" · "), W - 2 * M);
+    lin.slice(0, 2).forEach((l, i) => { if (y < H - 90) { txt(i === 1 && lin.length > 2 ? cortar(l + " …", W - 2 * M) : l, M, y, C.ink); y += 40; } });
+  }
   // rodapé
   fonte(500, 24, F.b);
   txt(`Grimório de Bolso · ${new Date().toLocaleDateString("pt-BR")}`, W / 2, H - 44, C.muted, "center");
@@ -2639,6 +2898,10 @@ function exemplos() {
     slotsUsados: { 1: 1, 2: 0, 3: 1 }, pactoUsado: 0, arcanosUsados: [], conc: "teia",
     dinheiro: { po: 87, pp: 14, pc: 5 }, notas: "Grimório de couro azul. Procura o mentor desaparecido em Vauclair.\nPoção de cura ×2, componente: diamante (não tem).",
     antecedente: "Sábio", xp: 7200, inspiracao: true,
+    itens: [{ nome: "Poção de cura", tipo: "consumivel", qtd: 2, max: null, recarga: "", nota: "Cura 2d4+2.", sintonia: false, gastas: 0 },
+      { nome: "Varinha de mísseis mágicos", tipo: "cargas", qtd: 5, max: 7, recarga: "longo", nota: "1 carga por nível da magia; recupera 1d6+1 ao amanhecer.", sintonia: false, gastas: 0 },
+      { nome: "Anel de proteção", tipo: "equip", qtd: null, max: null, recarga: "", nota: "+1 na CA e nas resistências.", sintonia: true, gastas: 0 },
+      { nome: "Dardos", tipo: "municao", qtd: 8, max: null, recarga: "", nota: "1d4 perfurante, arremesso 6/18 m.", sintonia: false, gastas: 2 }],
     textos: {
       tracos: "Cita autores antigos em qualquer conversa. Anota tudo, até o cardápio da taverna.",
       ideais: "Conhecimento. Todo saber deve ser guardado e passado adiante.",
@@ -2659,6 +2922,10 @@ function exemplos() {
     slotsUsados: { 1: 2 }, pactoUsado: 0, arcanosUsados: [], conc: null,
     dinheiro: { po: 210, pp: 30, pc: 0 }, notas: "Símbolo sagrado de Moradin. Deve um favor ao templo de Pedra Funda.",
     xp: 17400,
+    itens: [{ nome: "Poção de curar ferimentos leves", tipo: "consumivel", qtd: 3, max: null, recarga: "", nota: "1d8+1 PV.", sintonia: false, gastas: 0 },
+      { nome: "Virotes", tipo: "municao", qtd: 18, max: null, recarga: "", nota: "Besta leve, 1d8, decisivo 19–20.", sintonia: false, gastas: 2 },
+      { nome: "Pergaminho de bênção", tipo: "consumivel", qtd: 1, max: null, recarga: "", nota: "Clérigo 1.", sintonia: false, gastas: 0 },
+      { nome: "Símbolo sagrado de prata", tipo: "equip", qtd: null, max: null, recarga: "", nota: "Foco divino de Moradin.", sintonia: false, gastas: 0 }],
     textos: {
       talentos: "Usar Armadura (pesada) [1º]. Magia em Combate [3º]. Vitalidade [6º].",
       caracteristicas: "Anão: visão no escuro 18 m, estabilidade, +2 contra veneno e magias, conhecimento de pedras.\nClérigo: aura, expulsar mortos-vivos, conversão espontânea em magias de cura. Domínios Guerra (Foco em Arma: martelo) e Cura (+1 nível de conjurador em curas).",
@@ -2671,7 +2938,7 @@ let E;
 function carregar() {
   try { const t = localStorage.getItem(CHAVE); if (t) { E = JSON.parse(t); if (E && Array.isArray(E.pers)) {
     // exemplos salvos antes da v2 ganham os campos novos (antecedente, XP, personalidade…)
-    exemplos().forEach(ex => { const v = E.pers.find(x => x.id === ex.id && x.exemplo); if (v && !v.textos) ["antecedente", "xp", "inspiracao", "textos"].forEach(k => { if (ex[k] !== undefined) v[k] = ex[k]; }); });
+    exemplos().forEach(ex => { const v = E.pers.find(x => x.id === ex.id && x.exemplo); if (v && !v.textos) ["antecedente", "xp", "inspiracao", "textos"].forEach(k => { if (ex[k] !== undefined) v[k] = ex[k]; }); if (v && !v.itens) v.itens = ex.itens; });
     return; } } } catch (e) {}
   const ex = exemplos();
   E = { pers: ex, ativo: ex[0].id, aba: "ficha", hist: [], filtro: { ed: null, nv: "todos", cls: "", esc: "", q: "" } };
@@ -2682,7 +2949,7 @@ function normalizar(p) {
   p.pv = p.pv || { max: 10, atual: 10, temp: 0 }; p.morte = p.morte || { ok: 0, mal: 0 }; p.condicoes = p.condicoes || [];
   p.ataques = p.ataques || []; p.recursos = p.recursos || []; p.magias = p.magias || []; p.slotsUsados = p.slotsUsados || {};
   p.arcanosUsados = p.arcanosUsados || []; p.dinheiro = p.dinheiro || { po: 0, pp: 0, pc: 0 }; p.pericias = p.pericias || {};
-  p.dvUsados = p.dvUsados || 0; p.textos = p.textos || {}; p.xp = +p.xp || 0; p.inspiracao = !!p.inspiracao;
+  p.dvUsados = p.dvUsados || 0; p.itens = p.itens || []; p.habOcultas = p.habOcultas || []; p.textos = p.textos || {}; p.xp = +p.xp || 0; p.inspiracao = !!p.inspiracao;
   if (p.ed === "5e" && p.pericias["Lidar com Animais"] != null) { p.pericias["Adestrar Animais"] = p.pericias["Lidar com Animais"]; delete p.pericias["Lidar com Animais"]; }
   sincronizarRecursos(p); return p;
 }
@@ -2745,6 +3012,13 @@ function toast(rotulo, total, det, tipo) {
   t.onclick = () => t.hidden = true;
 }
 function aviso(msg) { toast(msg, "", "", ""); const b = $("#toast b"); if (b) b.remove(); }
+// aviso com um botão (ex.: Desfazer); some depois de 5 s
+function avisoAcao(msg, rotulo, fn) {
+  aviso(msg); const t = $("#toast"); if (!t) return;
+  const b = document.createElement("button"); b.className = "toast-acao"; b.textContent = rotulo;
+  b.onclick = e => { e.stopPropagation(); t.hidden = true; fn(); }; t.appendChild(b);
+  clearTimeout(tTimer); tTimer = setTimeout(() => t.hidden = true, 5000);
+}
 
 // ---------- folha (bottom sheet) ----------
 function folha(html, montar) {
@@ -2872,8 +3146,12 @@ function telaFicha(p) {
       : `<p class="muted" style="margin:0">Nenhum ataque. Toque em “+ Ataque”.</p>`}</div>
   </section>
   <section class="bloco">
-    <div class="tit">Recursos de classe <span class="dir"><button class="btn peq" id="novoRec">+ Recurso</button></span></div>
-    ${htmlRecursos(p, true)}
+    <div class="tit">Habilidades de classe <span class="dir"><button class="btn peq" id="novaHab">+ Habilidade</button></span></div>
+    ${htmlHabilidades(p)}
+  </section>
+  <section class="bloco">
+    <div class="tit">Itens <span class="dir">toque para usar · ✎ edita</span></div>
+    ${htmlItens(p, true)}
   </section>
   <section class="bloco">
     <div class="tit">Condições</div>
@@ -2893,10 +3171,7 @@ function htmlRecursos(p, completo) {
     const tag = r.auto ? `<span class="tag cls">${esc(p.classe)}</span>` : "";
     const x = completo ? `<button class="x" data-delrec="${i}" aria-label="Remover ${esc(r.nome)}">×</button>` : "";
     if (!r.max) return `<div class="rec info"><div><b>${esc(r.nome)}</b> ${tag}${r.info ? `<br><small class="muted">${esc(r.info)}</small>` : ""}</div>${x}</div>`;
-    const ctl = r.pool || r.max > 10
-      ? `<div class="pool"><button class="btn peq" data-pool="${i}" data-q="${r.max >= 20 ? 5 : 1}" aria-label="Gastar">−${r.max >= 20 ? 5 : 1}</button><button class="btn peq" data-pool="${i}" data-q="1" aria-label="Gastar 1">−1</button>
-         <b class="num">${r.max - r.usado}<small class="muted">/${r.max}</small></b><button class="btn peq" data-pool="${i}" data-q="-1" aria-label="Devolver 1">+1</button></div>`
-      : `<div class="gemas">${Array.from({ length: r.max }, (_, k) => `<button class="gema ${k < r.usado ? "usada" : ""}" data-rec="${i}" data-k="${k}" aria-label="Uso ${k + 1}">${GEMA}</button>`).join("")}</div>`;
+    const ctl = ctlRecurso(r, i);
     return `<div class="rec"><div><b>${esc(r.nome)}</b> ${tag}<br><small class="muted">volta: ${recTxt(r)}${completo && r.info ? " · " + esc(r.info) : ""}</small></div><div class="linha">${ctl}${x}</div></div>`;
   }).join("");
   const ocultos = completo && (p.recursosOcultos || []).length ? `<button class="btn peq" id="recRestaura">Mostrar de novo os recursos da classe que apaguei</button>` : "";
@@ -2907,6 +3182,165 @@ function ligarRecursos(p, t) {
   t.querySelectorAll("[data-pool]").forEach(b => b.onclick = () => { const r = p.recursos[+b.dataset.pool]; r.usado = Math.max(0, Math.min(r.max, r.usado + (+b.dataset.q))); salvar(); render(); });
   t.querySelectorAll("[data-delrec]").forEach(b => b.onclick = () => { const r = p.recursos[+b.dataset.delrec]; if (r.auto) p.recursosOcultos.push(r.auto); p.recursos.splice(+b.dataset.delrec, 1); salvar(); render(); });
   const rr = t.querySelector("#recRestaura"); if (rr) rr.onclick = () => { p.recursosOcultos = []; salvar(); render(); };
+}
+function ctlRecurso(r, i) {
+  return r.pool || r.max > 10
+    ? `<div class="pool"><button class="btn peq" data-pool="${i}" data-q="${r.max >= 20 ? 5 : 1}" aria-label="Gastar">−${r.max >= 20 ? 5 : 1}</button><button class="btn peq" data-pool="${i}" data-q="1" aria-label="Gastar 1">−1</button>
+       <b class="num">${r.max - r.usado}<small class="muted">/${r.max}</small></b><button class="btn peq" data-pool="${i}" data-q="-1" aria-label="Devolver 1">+1</button></div>`
+    : `<div class="gemas">${Array.from({ length: r.max }, (_, k) => `<button class="gema ${k < r.usado ? "usada" : ""}" data-rec="${i}" data-k="${k}" aria-label="Uso ${k + 1}">${GEMA}</button>`).join("")}</div>`;
+}
+
+// ---------- Habilidades de classe ----------
+// Automáticas: tabela da classe até o nível atual (as que têm usos mostram o contador do recurso ligado).
+// Manuais: ficam em p.recursos sem .auto (com usos ou não). Esconder uma automática guarda a chave em p.habOcultas.
+function htmlHabilidades(p) {
+  p.habOcultas = p.habOcultas || [];
+  const recTxt = r => r.recarga === "curto" ? "descanso curto" : p.ed === "5e" ? "descanso longo" : "por dia";
+  const ligados = new Set();
+  const auto = habilidadesDaClasse(p).filter(h => !p.habOcultas.includes(h.chave)).map(h => {
+    const ri = h.rec ? p.recursos.findIndex(r => r.auto === h.rec) : -1;
+    const r = ri >= 0 ? p.recursos[ri] : null;
+    if (r) ligados.add(ri);
+    const extra = r ? (r.max ? `<small class="hab-rec">${esc(r.nome)} · volta: ${recTxt(r)}</small>` : `<small class="hab-rec">${esc(r.nome)}</small>`) : "";
+    return `<div class="hab"><div class="hab-txt"><span><b>${esc(h.nome)}</b> <span class="tag num">${h.nv}º</span></span><small class="muted">${esc(h.desc)}</small>${extra}</div>
+      <div class="linha">${r && r.max ? ctlRecurso(r, ri) : ""}<button class="x" data-ochab="${esc(h.chave)}" aria-label="Esconder ${esc(h.nome)}">×</button></div></div>`;
+  }).join("");
+  const outras = p.recursos.map((r, i) => {
+    if (ligados.has(i)) return "";
+    const tag = r.auto ? `<span class="tag cls">${esc(p.classe)}</span>` : `<span class="tag">manual</span>`;
+    const sub = [r.desc || r.info, r.max ? "volta: " + recTxt(r) : ""].filter(Boolean).join(" · ");
+    return `<div class="hab"><div class="hab-txt"><button class="hab-nome" data-edhab="${i}"><b>${esc(r.nome)}</b> ${tag}</button>${sub ? `<small class="muted">${esc(sub)}</small>` : ""}</div>
+      <div class="linha">${r.max ? ctlRecurso(r, i) : ""}<button class="x" data-delrec="${i}" aria-label="Remover ${esc(r.nome)}">×</button></div></div>`;
+  }).join("");
+  const ocultas = p.habOcultas.length || (p.recursosOcultos || []).length ? `<button class="btn peq" id="habRestaura">Mostrar de novo as habilidades escondidas</button>` : "";
+  return `<div class="lista">${auto + outras || `<p class="muted" style="margin:0">Nenhuma habilidade. Use “+ Habilidade”.</p>`}</div>${ocultas}`;
+}
+function ligarHabilidades(p, t) {
+  t.querySelectorAll("[data-ochab]").forEach(b => b.onclick = () => { p.habOcultas.push(b.dataset.ochab); salvar(); render(); aviso("Habilidade escondida. Dá para mostrar de novo no fim da lista."); });
+  const hr = t.querySelector("#habRestaura"); if (hr) hr.onclick = () => { p.habOcultas = []; p.recursosOcultos = []; salvar(); render(); };
+  t.querySelectorAll("[data-edhab]").forEach(b => b.onclick = () => editarHabilidade(p, +b.dataset.edhab));
+  const nh = t.querySelector("#novaHab"); if (nh) nh.onclick = () => escolherHabilidade(p);
+}
+function escolherHabilidade(p) {
+  const tb = p.ed === "5e" ? HAB_5E : HAB_35;
+  let cls = tb[p.classe] ? p.classe : Object.keys(tb)[0];
+  const tem = new Set(p.recursos.map(r => semAcento(r.nome)).concat(habilidadesDaClasse(p).map(h => semAcento(h.nome))));
+  const lista = () => (tb[cls] || []).map(([nv, nome, desc], k) => `<div class="hab"><div class="hab-txt"><span><b>${esc(nome)}</b> <span class="tag num">${nv}º</span></span><small class="muted">${esc(desc)}</small></div>
+    ${tem.has(semAcento(nome)) ? `<span class="muted" style="font-size:.85rem">✓ na ficha</span>` : `<button class="btn peq" data-addhab="${k}">+ Adicionar</button>`}</div>`).join("");
+  folha(`<h3>Adicionar habilidade</h3>
+    <p class="muted" style="margin:0;font-size:.9rem">As da sua classe até o nível atual já aparecem sozinhas. Aqui você escolhe outras (multiclasse, subclasse, talentos) ou cria uma nova.</p>
+    <label class="campo">Da lista da classe<select id="hCls">${Object.keys(tb).map(c => `<option ${c === cls ? "selected" : ""}>${c}</option>`).join("")}</select></label>
+    <div class="lista" id="hLista">${lista()}</div>
+    <span class="rotulo">Ou crie uma</span>
+    <label class="campo">Nome<input type="text" id="hNome" placeholder="Talento Sentinela, Sopro de Dragão…"></label>
+    <label class="campo">O que faz<input type="text" id="hDesc" placeholder="Resumo curto"></label>
+    <div class="grade2"><label class="campo">Usos (0 = sem contagem)<input type="number" id="hMax" value="0" min="0" max="99"></label>
+    <label class="campo">Recarrega<select id="hRec"><option value="longo">${p.ed === "5e" ? "Descanso longo" : "Por dia (8 h)"}</option><option value="curto">Descanso curto</option></select></label></div>
+    <button class="btn pri" id="hOk">Criar habilidade</button>`, f => {
+    const ligarLista = () => f.querySelectorAll("[data-addhab]").forEach(b => b.onclick = () => {
+      const [, nome, desc] = tb[cls][+b.dataset.addhab];
+      p.recursos.push({ nome: cls === p.classe ? nome : `${nome} (${cls})`, desc, max: 0, usado: 0, recarga: "longo" });
+      salvar(); fechar(); render(); aviso(`${nome} na ficha. Toque no nome para pôr usos.`);
+    });
+    $("#hCls", f).onchange = e => { cls = e.target.value; $("#hLista", f).innerHTML = lista(); ligarLista(); };
+    ligarLista();
+    $("#hOk", f).onclick = () => {
+      const nome = $("#hNome", f).value.trim(); if (!nome) { $("#hNome", f).focus(); return; }
+      p.recursos.push({ nome, desc: $("#hDesc", f).value.trim(), max: Math.max(0, Math.min(99, +$("#hMax", f).value || 0)), usado: 0, recarga: $("#hRec", f).value });
+      salvar(); fechar(); render();
+    };
+  });
+}
+function editarHabilidade(p, i) {
+  const r = p.recursos[i]; if (!r) return;
+  if (r.auto) { aviso("Esta vem da classe: os usos mudam sozinhos com o nível e os atributos."); return; }
+  folha(`<h3>${esc(r.nome)}</h3>
+    <label class="campo">Nome<input type="text" id="eNome" value="${esc(r.nome)}"></label>
+    <label class="campo">O que faz<input type="text" id="eDesc" value="${esc(r.desc || "")}"></label>
+    <div class="grade2"><label class="campo">Usos (0 = sem contagem)<input type="number" id="eMax" value="${r.max || 0}" min="0" max="99"></label>
+    <label class="campo">Recarrega<select id="eRec"><option value="longo" ${r.recarga !== "curto" ? "selected" : ""}>${p.ed === "5e" ? "Descanso longo" : "Por dia (8 h)"}</option><option value="curto" ${r.recarga === "curto" ? "selected" : ""}>Descanso curto</option></select></label></div>
+    <div class="linha"><button class="btn perigo" id="eDel">Remover</button><button class="btn pri" id="eOk">Salvar</button></div>`, f => {
+    $("#eOk", f).onclick = () => { r.nome = $("#eNome", f).value.trim() || r.nome; r.desc = $("#eDesc", f).value.trim(); r.max = Math.max(0, Math.min(99, +$("#eMax", f).value || 0)); r.usado = Math.min(r.usado || 0, r.max); r.recarga = $("#eRec", f).value; salvar(); fechar(); render(); };
+    $("#eDel", f).onclick = () => { p.recursos.splice(i, 1); salvar(); fechar(); render(); };
+  });
+}
+
+// ---------- Itens ----------
+// Cada item vira uma etiqueta. Tipos: equip (sem contagem), consumivel, municao, cargas (varinha, cajado), dia (usos por dia).
+const TIPOS_ITEM = { equip: "Equipamento", consumivel: "Consumível", municao: "Munição", cargas: "Cargas", dia: "Usos por dia" };
+function lerItem(txt) {
+  let s = txt.trim(), qtd = null, max = null;
+  let m = s.match(/^(.*?)\s*[x×*]\s*(\d+)\s*$/i) || s.match(/^(.*?)\s*\((\d+)\)\s*$/);
+  if (m) { s = m[1]; qtd = +m[2]; }
+  else if ((m = s.match(/^(\d+)\s*[x×]?\s+(.+)$/i))) { qtd = +m[1]; s = m[2]; }
+  else if ((m = s.match(/^(.*?)\s+(\d+)\s*\/\s*(\d+)\s*$/))) { s = m[1]; qtd = +m[2]; max = +m[3]; }
+  const n = semAcento(s);
+  let tipo = "equip";
+  if (/flecha|virote|bala|dardo|agulha|pedra de funda|municao/.test(n)) tipo = "municao";
+  else if (/varinha|cajado|bastao/.test(n)) tipo = "cargas";
+  else if (/pocao|pergaminho|elixir|oleo|racao|tocha|antidoto|frasco|fogo alquimico|agua benta|kit/.test(n) || qtd != null) tipo = "consumivel";
+  if (max != null && tipo === "consumivel") tipo = "cargas";
+  if (qtd == null && tipo !== "equip") qtd = tipo === "municao" ? 20 : 1;
+  return { nome: s.charAt(0).toUpperCase() + s.slice(1), tipo, qtd: qtd == null ? null : qtd, max: max != null ? max : (tipo === "cargas" ? qtd : null), recarga: tipo === "cargas" || tipo === "dia" ? "longo" : "", nota: "", sintonia: false, gastas: 0 };
+}
+function htmlItens(p, completo) {
+  p.itens = p.itens || [];
+  const sint = p.itens.filter(x => x.sintonia).length;
+  const chips = p.itens.map((it, i) => {
+    const conta = it.tipo !== "equip" && it.qtd != null;
+    const badge = conta ? `<span class="ic-n num">${it.qtd}${it.max ? "/" + it.max : ""}</span>` : "";
+    return `<span class="ic t-${it.tipo} ${conta && it.qtd <= 0 ? "zerado" : ""}"><button class="ic-usar" data-usaritem="${i}" title="${esc(it.nota || TIPOS_ITEM[it.tipo])}">${it.sintonia ? "◈ " : ""}${esc(it.nome)}${badge}</button>${completo ? `<button class="ic-ed" data-editem="${i}" aria-label="Editar ${esc(it.nome)}">✎</button>` : ""}</span>`;
+  }).join("");
+  const novo = completo ? `<div class="linha"><input type="text" id="novoItem" placeholder="Ex.: Poção de cura x2, Flechas x20, Varinha 7/7" style="flex:1;min-width:180px" aria-label="Novo item"><button class="btn" id="addItem">Adicionar</button></div>` : "";
+  const aviso5e = p.ed === "5e" && sint > 3 ? `<p style="margin:0;color:var(--warn);font-size:.85rem">Sintonia com ${sint} itens: o limite no 5e é 3.</p>` : "";
+  return `<div class="ics">${chips || (completo ? `<span class="muted">Nenhum item. Escreva abaixo e toque em Adicionar.</span>` : "")}</div>${aviso5e}${novo}`;
+}
+function usarItem(p, i) {
+  const it = p.itens[i]; if (!it) return;
+  if (it.tipo === "equip" || it.qtd == null) { editarItem(p, i); return; }
+  if (it.qtd <= 0) { aviso(`${it.nome}: acabou.${it.tipo === "municao" ? " Toque em ✎ para recuperar." : ""}`); return; }
+  it.qtd--; if (it.tipo === "municao") it.gastas = (it.gastas || 0) + 1;
+  salvar(); render();
+  avisoAcao(`${it.nome}: ${it.tipo === "municao" ? "disparou" : "usou"} 1 · ${it.qtd > 0 ? "restam " + it.qtd : "acabou"}`, "Desfazer", () => {
+    it.qtd++; if (it.tipo === "municao") it.gastas = Math.max(0, (it.gastas || 0) - 1); salvar(); render();
+  });
+}
+function editarItem(p, i) {
+  const it = p.itens[i]; if (!it) return;
+  const conta = t => t !== "equip";
+  folha(`<h3>${esc(it.nome)}</h3>
+    <label class="campo">Nome<input type="text" id="iNome" value="${esc(it.nome)}"></label>
+    <div class="grade2"><label class="campo">Tipo<select id="iTipo">${Object.entries(TIPOS_ITEM).map(([k, v]) => `<option value="${k}" ${k === it.tipo ? "selected" : ""}>${v}</option>`).join("")}</select></label>
+    <label class="campo">Quantidade / usos restantes<input type="number" id="iQtd" min="0" value="${it.qtd ?? ""}"></label>
+    <label class="campo">Máximo (cargas, por dia)<input type="number" id="iMax" min="0" value="${it.max ?? ""}"></label>
+    <label class="campo">Recarrega<select id="iRec"><option value="">Não recarrega</option><option value="curto" ${it.recarga === "curto" ? "selected" : ""}>Descanso curto</option><option value="longo" ${it.recarga === "longo" ? "selected" : ""}>${p.ed === "5e" ? "Descanso longo / amanhecer" : "Por dia (8 h)"}</option></select></label></div>
+    ${p.ed === "5e" ? `<label class="linha"><input type="checkbox" id="iSint" ${it.sintonia ? "checked" : ""}> Em sintonia (máx. 3 itens)</label>` : ""}
+    <label class="campo">Características<textarea id="iNota" style="min-height:70px" placeholder="+1, 1d8 cortante, brilha perto de orcs; cura 2d4+2; CD 15…">${esc(it.nota || "")}</textarea></label>
+    ${it.tipo === "municao" && it.gastas ? `<button class="btn" id="iRecup">Recuperar metade das ${it.gastas} gastas (+${Math.floor(it.gastas / 2)})</button>` : ""}
+    <div class="linha"><button class="btn perigo" id="iDel">Remover</button><button class="btn" id="iMenos" aria-label="Menos um">−1</button><button class="btn" id="iMais" aria-label="Mais um">+1</button><button class="btn pri" id="iOk">Salvar</button></div>`, f => {
+    const ler = () => {
+      it.nome = $("#iNome", f).value.trim() || it.nome; it.tipo = $("#iTipo", f).value;
+      const q = $("#iQtd", f).value, mx = $("#iMax", f).value;
+      it.qtd = conta(it.tipo) ? (q === "" ? 1 : Math.max(0, +q)) : null; it.max = mx === "" ? null : Math.max(0, +mx) || null;
+      it.recarga = $("#iRec", f).value; it.nota = $("#iNota", f).value.trim(); const s = $("#iSint", f); it.sintonia = s ? s.checked : false;
+    };
+    $("#iOk", f).onclick = () => { ler(); salvar(); fechar(); render(); };
+    $("#iMenos", f).onclick = () => { ler(); if (it.qtd != null) it.qtd = Math.max(0, it.qtd - 1); $("#iQtd", f).value = it.qtd ?? ""; };
+    $("#iMais", f).onclick = () => { ler(); if (it.qtd != null) it.qtd = it.max ? Math.min(it.max, it.qtd + 1) : it.qtd + 1; $("#iQtd", f).value = it.qtd ?? ""; };
+    $("#iDel", f).onclick = () => { p.itens.splice(i, 1); salvar(); fechar(); render(); };
+    const rc = $("#iRecup", f); if (rc) rc.onclick = () => { ler(); const v = Math.floor(it.gastas / 2); it.qtd += v; it.gastas = 0; salvar(); fechar(); render(); aviso(`${it.nome}: recuperou ${v}.`); };
+  });
+}
+function ligarItens(p, t) {
+  t.querySelectorAll("[data-usaritem]").forEach(b => b.onclick = () => usarItem(p, +b.dataset.usaritem));
+  t.querySelectorAll("[data-editem]").forEach(b => b.onclick = () => editarItem(p, +b.dataset.editem));
+  const add = () => { const inp = t.querySelector("#novoItem"); if (!inp || !inp.value.trim()) return;
+    inp.value.split(/[;,](?![^(]*\))/).map(x => x.trim()).filter(Boolean).forEach(x => p.itens.push(lerItem(x))); salvar(); render(); const n = $("#novoItem"); if (n) n.focus(); };
+  const ab = t.querySelector("#addItem"); if (ab) ab.onclick = add;
+  const ni = t.querySelector("#novoItem"); if (ni) ni.onkeydown = e => { if (e.key === "Enter") add(); };
+}
+function recarregarItens(p, tipoDescanso) {
+  (p.itens || []).forEach(it => { if (it.max && (it.recarga === tipoDescanso || (tipoDescanso === "longo" && it.recarga === "curto"))) it.qtd = it.max; });
 }
 const GEMA = `<svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M12 2.5l7.5 7-7.5 12-7.5-12z"/></svg>`;
 
@@ -2971,13 +3405,8 @@ function ligarFichaResto(p, dv, t) {
     $("#aOk", f).onclick = () => { const nome = $("#aNome", f).value.trim(); if (!nome) return; p.ataques.push({ nome, bonus: $("#aBonus", f).value || "+0", dano: $("#aDano", f).value || "1d4" }); salvar(); fechar(); render(); };
   });
   ligarRecursos(p, t);
-  $("#novoRec").onclick = () => folha(`<h3>Novo recurso</h3>
-    <label class="campo">Nome<input type="text" id="rNome" placeholder="Fúria, Canalizar Divindade…"></label>
-    <div class="grade2"><label class="campo">Usos<input type="number" id="rMax" value="2" min="1" max="20"></label>
-    <label class="campo">Recarrega<select id="rRec"><option value="longo">${p.ed === "5e" ? "Descanso longo" : "Por dia (8 h)"}</option><option value="curto">Descanso curto</option></select></label></div>
-    <button class="btn pri" id="rOk">Adicionar</button>`, f => {
-    $("#rOk", f).onclick = () => { const nome = $("#rNome", f).value.trim(); if (!nome) return; p.recursos.push({ nome, max: Math.max(1, Math.min(20, +$("#rMax", f).value || 1)), usado: 0, recarga: $("#rRec", f).value }); salvar(); fechar(); render(); };
-  });
+  ligarHabilidades(p, t);
+  ligarItens(p, t);
   t.querySelectorAll("[data-cond]").forEach(b => b.onclick = () => { const c = b.dataset.cond; p.condicoes = p.condicoes.includes(c) ? p.condicoes.filter(x => x !== c) : [...p.condicoes, c]; salvar(); render(); });
   ["po", "pp", "pc"].forEach(m => $("#din-" + m).onchange = e => { p.dinheiro[m] = +e.target.value || 0; salvar(); });
   $("#notas").oninput = e => { p.notas = e.target.value; salvar(); };
@@ -3066,7 +3495,7 @@ function descansoCurto(p) {
       $("#dvRes", f).textContent = `+${v} PV (total ${curado}) → ${p.pv.atual}/${p.pv.max}`;
       if (p.dvUsados >= p.nivel) $("#gDV", f).disabled = true; salvar();
     };
-    $("#cOk", f).onclick = () => { p.recursos.forEach(r => { if (r.recarga === "curto") r.usado = 0; }); p.pactoUsado = 0; salvar(); fechar(); render(); aviso("Descanso curto concluído."); };
+    $("#cOk", f).onclick = () => { p.recursos.forEach(r => { if (r.recarga === "curto") r.usado = 0; }); recarregarItens(p, "curto"); p.pactoUsado = 0; salvar(); fechar(); render(); aviso("Descanso curto concluído."); };
   });
 }
 function descansoLongo(p) {
@@ -3074,7 +3503,7 @@ function descansoLongo(p) {
   confirmar(p.ed === "5e" ? "Descanso longo" : "Descansar 8 horas", msg, "Descansar", () => {
     if (p.ed === "5e") { p.pv.atual = p.pv.max; p.pv.temp = 0; p.dvUsados = Math.max(0, p.dvUsados - Math.max(1, Math.floor(p.nivel / 2))); p.morte = { ok: 0, mal: 0 }; }
     else p.pv.atual = Math.min(p.pv.max, p.pv.atual + p.nivel);
-    p.slotsUsados = {}; p.pactoUsado = 0; p.arcanosUsados = []; p.conc = null; p.recursos.forEach(r => r.usado = 0);
+    p.slotsUsados = {}; p.pactoUsado = 0; p.arcanosUsados = []; p.conc = null; p.recursos.forEach(r => r.usado = 0); recarregarItens(p, "longo");
     salvar(); render(); aviso("Descansado. Tudo recarregado.");
   });
 }
@@ -3444,6 +3873,7 @@ function painelRapido(p) {
     <div class="linha">${p.ataques.map((a, i) => `<button class="btn" data-qatq="${i}">${esc(a.nome)} <span class="num muted">${esc(a.bonus)}</span></button>`).join("")}
       ${p.magias.length ? `<button class="btn pri" id="qConj">Conjurar…</button>` : ""}</div>
     ${p.recursos.length ? htmlRecursos(p, false) : ""}
+    ${(p.itens || []).length ? htmlItens(p, false) : ""}
     <div class="cond">${CONDICOES.map(c => `<button class="${p.condicoes.includes(c) ? "on" : ""}" data-cond="${c}" aria-pressed="${p.condicoes.includes(c)}">${c}</button>`).join("")}</div>
   </section>`;
 }
@@ -3505,6 +3935,7 @@ ligar.mesa = p => {
     p.pactoUsado = b.classList.contains("usada") ? Math.max(0, p.pactoUsado - 1) : Math.min(tot, p.pactoUsado + 1); salvar(); render();
   });
   ligarRecursos(p, t);
+  ligarItens(p, t);
   t.querySelectorAll("[data-cond]").forEach(b => b.onclick = () => { const c = b.dataset.cond; p.condicoes = p.condicoes.includes(c) ? p.condicoes.filter(x => x !== c) : [...p.condicoes, c]; salvar(); render(); });
   t.querySelectorAll("[data-qatq]").forEach(b => b.onclick = () => {
     const a = p.ataques[+b.dataset.qatq]; rolarD20(a.nome + " (ataque)", parseInt(String(a.bonus).replace("−", "-"), 10) || 0);
