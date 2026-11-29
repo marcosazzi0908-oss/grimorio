@@ -270,6 +270,21 @@ a.btn.pri { color: var(--accent-ink); }
 .esc-add.leve { border-style: solid; border-color: var(--line); color: var(--muted); padding: 3px 10px; }
 .esc-aviso { color: var(--warn); font-size: .82rem; }
 .cond button.on-acc { background: var(--gem); border-color: var(--gem); color: var(--surface); }
+/* leitor do texto integral */
+.leitor { position: fixed; inset: 0; z-index: 60; background: var(--bg); display: flex; flex-direction: column; }
+.leitor-topo { display: flex; gap: 8px; align-items: center; background: var(--surface); border-bottom: 1px solid var(--line);
+  padding-top: calc(10px + env(safe-area-inset-top, 0px)); padding-bottom: 10px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.leitor-tit { flex: 1; min-width: 0; display: grid; }
+.leitor-tit b { font: 600 1.4rem/1.1 var(--f-display); }
+.leitor-tit small { color: var(--muted); font-size: .8rem; }
+.x.grande { font-size: 1.6rem; width: 40px; height: 40px; }
+.leitor-corpo { flex: 1; overflow-y: auto; max-width: 68ch; width: 100%; margin: 0 auto; line-height: 1.6;
+  padding-top: 18px; padding-bottom: calc(40px + env(safe-area-inset-bottom, 0px)); padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+.leitor-corpo p { margin: 0 0 .9em; }
+.leitor-corpo .campo-l { margin: 0 0 .25em; font-size: .9em; color: var(--muted); }
+.leitor-corpo .campo-l b { color: var(--ink); }
+.leitor-corpo .campo-l + p:not(.campo-l) { margin-top: .9em; }
+.btn.integral { justify-self: start; }
 /* mesa */
 .rodada { font: 600 1.5rem/1.1 var(--f-display); }
 .vez-de { font-size: 1.1rem; }
@@ -2796,6 +2811,142 @@ function escolhaDe(ed, classe, nome, nivel) {
   return Object.assign({}, def, { total: qtd, base });
 }
 
+// Texto integral das magias a partir do PDF do próprio usuário.
+// O PDF é lido no aparelho (pdf.js), o texto de cada magia é separado e guardado só ali (IndexedDB).
+// Nada do livro vai junto com o app: quem não carregar o PDF não vê texto integral.
+const PDFJS_VER = "3.11.174";
+const PDFJS_URL = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/${PDFJS_VER}/pdf.min.js`;
+const PDFJS_WORKER = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/${PDFJS_VER}/pdf.worker.min.js`;
+
+const chaveNome = s => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toUpperCase().replace(/[^A-Z0-9]+/g, " ").trim();
+
+function carregarScript(src) {
+  return new Promise((ok, erro) => {
+    if (document.querySelector(`script[src="${src}"]`)) return ok();
+    const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = () => erro(new Error("Não carregou " + src));
+    document.head.appendChild(s);
+  });
+}
+async function prepararPdfJs() {
+  if (!window.pdfjsLib) await carregarScript(PDFJS_URL);
+  // o worker carregado como script roda na própria página: funciona no artifact e no app instalado
+  if (!window.pdfjsWorker) await carregarScript(PDFJS_WORKER);
+  window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_WORKER;
+  return window.pdfjsLib;
+}
+
+// Lê o PDF e devolve as linhas de texto na ordem do livro
+async function linhasDoPdf(buffer, progresso) {
+  const pdfjsLib = await prepararPdfJs();
+  const doc = await pdfjsLib.getDocument({ data: buffer, isEvalSupported: false }).promise;
+  const linhas = [];
+  for (let n = 1; n <= doc.numPages; n++) {
+    const pg = await doc.getPage(n);
+    const tc = await pg.getTextContent();
+    let s = "";
+    tc.items.forEach(it => { s += it.str; if (it.hasEOL) s += "\n"; });
+    s.split("\n").forEach(l => linhas.push(l.replace(/\s+/g, " ").trim()));
+    linhas.push("");
+    pg.cleanup();
+    if (progresso && (n % 3 === 0 || n === doc.numPages)) progresso(n, doc.numPages);
+  }
+  return linhas;
+}
+
+const LIXO = /^(\d{1,3}|CAP[IÍ]TULO \d+.*|PARTE \d+.*|[|•■\s]*)$/i;
+const ROTULOS = /^(Tempo de Conjuração|Tempo de Execução|Alcance|Componentes|Duração|Nível|Alvos?|Efeito|Área|Teste de Resistência|Resistência [àa] Magia|Em Níveis Superiores|Componente Material|Foco|Foco Divino|Custo em XP)\s*:/;
+const ESC_35 = /^(abjura|adivinha|conjura|encanta|evoca|ilus|necro|transmuta|universal)/i;
+const semAc = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "");
+
+// Encontra o início de cada magia. Devolve { edicao, inicios: [{i, nome}] }
+function acharMagias(L) {
+  const e5 = L.filter(l => l.startsWith("Tempo de Conjuração:")).length;
+  const e3 = L.filter(l => l.startsWith("Tempo de Execução:")).length;
+  const inicios = [];
+  if (e5 >= e3) {
+    for (let i = 2; i < L.length; i++) {
+      if (!L[i].startsWith("Tempo de Conjuração:")) continue;
+      if (!/^(\d\s*[°º]\s*nível de|Truque de)/i.test(L[i - 1])) continue;
+      let j = i - 2; while (j > 0 && !L[j]) j--;
+      inicios.push({ i: j, nome: L[j] });
+    }
+    return { edicao: "5e", inicios };
+  }
+  for (let i = 2; i < L.length; i++) {
+    if (!L[i].startsWith("Nível:")) continue;
+    let iEsc = i - 1; while (iEsc > 0 && !L[iEsc]) iEsc--;
+    if (!ESC_35.test(semAc(L[iEsc]))) { // escola quebrada em duas linhas
+      let k = iEsc - 1; while (k > 0 && !L[k]) k--;
+      if (ESC_35.test(semAc(L[k])) && L[iEsc].length < 40) iEsc = k; else continue;
+    }
+    let j = iEsc - 1; while (j > 0 && !L[j]) j--;
+    let nome = L[j], ini = j;
+    let k = j - 1; while (k > 0 && !L[k]) k--;
+    if (/\b(em|de|da|do|contra|e)$/.test(L[k]) && nome.split(" ").length <= 2) { nome = L[k] + " " + nome; ini = k; }
+    inicios.push({ i: ini, nome });
+  }
+  return { edicao: "3.5", inicios };
+}
+
+// Junta as linhas de uma magia em parágrafos legíveis
+function formatarTexto(linhas) {
+  const par = [];
+  let atual = "", rotulo = false;
+  const fecha = () => { if (atual.trim()) par.push(atual.trim()); atual = ""; rotulo = false; };
+  linhas.forEach((l, idx) => {
+    if (!l || LIXO.test(l)) return;
+    if (idx === 0) return; // o nome vai no título
+    if (ROTULOS.test(l)) { fecha(); atual = l; rotulo = true; return; }
+    if (rotulo) { // campo da ficha da magia que continua na linha de baixo ("…bola de guano de" / "morcego e enxofre)")
+      if (/^[a-záéíóúâêôãõç0-9(+]/.test(l) || /[-‐,(]$/.test(atual)) { atual = /[-‐]$/.test(atual) ? atual.replace(/[-‐]$/, "") + l : atual + " " + l; return; }
+      fecha(); atual = l; return;
+    }
+    if (!atual) { atual = l; return; }
+    if (/[-‐]$/.test(atual)) atual = atual.replace(/[-‐]$/, "") + l;
+    else if (/[.!?:]$/.test(atual) && /^[A-ZÁÉÍÓÚÂÊÔÃÕÇ"“(]/.test(l)) { fecha(); atual = l; }
+    else atual += " " + l;
+  });
+  fecha();
+  return par.join("\n\n");
+}
+
+// Lê o PDF inteiro e devolve { edicao, magias: {CHAVE: {nome, texto}}, total }
+async function extrairMagiasDoPdf(buffer, progresso) {
+  const L = await linhasDoPdf(buffer, progresso);
+  const { edicao, inicios } = acharMagias(L);
+  const magias = {};
+  inicios.forEach((m, n) => {
+    const fim = n + 1 < inicios.length ? inicios[n + 1].i : Math.min(L.length, m.i + 160);
+    const texto = formatarTexto(L.slice(m.i, fim));
+    const k = chaveNome(m.nome);
+    if (texto && (!magias[k] || texto.length > magias[k].texto.length)) magias[k] = { nome: m.nome, texto };
+  });
+  return { edicao, magias, total: Object.keys(magias).length };
+}
+
+// ---------- guardar no aparelho (IndexedDB) ----------
+function abrirBanco() {
+  return new Promise((ok, erro) => {
+    let r; try { r = indexedDB.open("grimorio-livros", 1); } catch (e) { erro(e); return; }
+    r.onupgradeneeded = () => r.result.createObjectStore("livros");
+    r.onsuccess = () => ok(r.result); r.onerror = () => erro(r.error);
+  });
+}
+async function guardarLivro(ed, dados) {
+  const db = await abrirBanco();
+  await new Promise((ok, erro) => { const t = db.transaction("livros", "readwrite"); t.objectStore("livros").put(dados, ed); t.oncomplete = ok; t.onerror = () => erro(t.error); });
+}
+async function lerLivro(ed) {
+  try {
+    const db = await abrirBanco();
+    return await new Promise(ok => { const r = db.transaction("livros").objectStore("livros").get(ed); r.onsuccess = () => ok(r.result || null); r.onerror = () => ok(null); });
+  } catch (e) { return null; }
+}
+async function apagarLivro(ed) {
+  const db = await abrirBanco();
+  await new Promise(ok => { const t = db.transaction("livros", "readwrite"); t.objectStore("livros").delete(ed); t.oncomplete = ok; t.onerror = ok; });
+}
+
 // Quicksheet: uma imagem 1080×1920 (9:16) com os status principais do personagem, para consulta rápida.
 // Depende de regras.js (derivados, espacosDe, pactoDe, conjuracaoDe) e recebe do app as funções de magia.
 function desenharQuicksheet(p, ctx2) {
@@ -3776,6 +3927,64 @@ function conjurar(p, i) {
     $("#semGasto", f).onclick = () => fim("");
   });
 }
+// ---------- Texto integral (do PDF do próprio usuário) ----------
+const LIVROS = { "5e": null, "3.5": null };
+function textoDe(s, ed) {
+  const l = LIVROS[ed]; if (!l) return null;
+  const nomes = [nomeEd(s, ed), s.pt, s.pt35].concat(String(s.pt).split(" / "));
+  for (const n of nomes) { const m = n && l.magias[chaveNome(n)]; if (m) return m; }
+  return null;
+}
+function escolherPdf(edPedida) {
+  const inp = document.createElement("input"); inp.type = "file"; inp.accept = "application/pdf,.pdf";
+  inp.onchange = async () => {
+    const arq = inp.files && inp.files[0]; if (!arq) return;
+    folha(`<h3>Lendo ${esc(arq.name)}</h3><p class="muted" style="margin:0" id="lvProg">Preparando o leitor de PDF…</p><div class="barra"><i id="lvBarra" style="width:0%;background:var(--gem)"></i></div>
+      <p class="muted" style="margin:0;font-size:.85rem">Leva de alguns segundos a um minuto, conforme o celular. Deixe esta tela aberta.</p>`);
+    try {
+      const buf = await arq.arrayBuffer();
+      const r = await extrairMagiasDoPdf(buf, (n, tot) => { const b = $("#lvBarra"), pg = $("#lvProg"); if (b) b.style.width = (100 * n / tot) + "%"; if (pg) pg.textContent = `Página ${n} de ${tot}`; });
+      if (!r.total) throw new Error("Não encontrei magias neste PDF. Ele precisa ter texto (não pode ser só imagem escaneada).");
+      const dados = { fonte: arq.name, total: r.total, magias: r.magias, data: Date.now() };
+      await guardarLivro(r.edicao, dados); LIVROS[r.edicao] = dados;
+      fechar(); render();
+      aviso(`${r.total} magias do ${r.edicao === "5e" ? "5E" : "3.5"} prontas para leitura.${r.edicao !== edPedida ? " (O PDF era do " + r.edicao + ".)" : ""}`);
+    } catch (e) {
+      const pg = $("#lvProg"); if (pg) { pg.textContent = "Não deu certo: " + (e && e.message ? e.message : e); pg.style.color = "var(--blood)"; }
+    }
+  };
+  inp.click();
+}
+function abrirLeitor(s, ed) {
+  const m = textoDe(s, ed);
+  if (!m) {
+    folha(`<h3>Texto integral de ${esc(nomeEd(s, ed))}</h3>
+      <p style="margin:0">Para ler o texto completo, carregue o PDF do seu Livro do Jogador ${ed === "5e" ? "5E" : "3.5"}. Ele fica guardado só neste aparelho.</p>
+      ${LIVROS[ed] ? `<p class="muted" style="margin:0">O livro carregado não tem esta magia (pode ser de outro livro, ou o nome está diferente).</p>` : ""}
+      <button class="btn pri" id="lvAgora">${LIVROS[ed] ? "Carregar outro PDF" : "Carregar PDF agora"}</button>`, f => { $("#lvAgora", f).onclick = () => escolherPdf(ed); });
+    return;
+  }
+  fechar();
+  const el = document.createElement("div"); el.className = "leitor"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true");
+  const tam = () => E.leitorFonte || 19;
+  const base = (m.texto.match(/(?:^|\n)(?:Como|Essa magia funciona como|Esta magia funciona como)\s+([^,.\n]+?)(?:,|\s+exceto|\s+mas|\.)/) || [])[1];
+  const sBase = base ? MAGIAS.find(x => chaveNome(nomeEd(x, ed)) === chaveNome(base) || chaveNome(x.pt) === chaveNome(base)) : null;
+  const paras = m.texto.split("\n\n").map(pg => {
+    const r = pg.match(/^([^:]{3,40}):\s*([\s\S]*)$/);
+    return r && /^(Tempo|Alcance|Componentes|Duração|Nível|Alvo|Efeito|Área|Teste|Resistência|Em Níveis|Componente|Foco|Custo)/.test(r[1]) ? `<p class="campo-l"><b>${esc(r[1])}:</b> ${esc(r[2])}</p>` : `<p>${esc(pg)}</p>`;
+  }).join("");
+  el.innerHTML = `<div class="leitor-topo"><div class="leitor-tit"><b>${esc(nomeEd(s, ed))}</b><small>Livro do Jogador ${ed === "5e" ? "5E" : "3.5"} · texto do seu PDF</small></div>
+    <button class="btn peq" data-lf="-1" aria-label="Diminuir letra">A−</button><button class="btn peq" data-lf="1" aria-label="Aumentar letra">A+</button><button class="x grande" id="lvFechar" aria-label="Fechar">×</button></div>
+    <article class="leitor-corpo" style="font-size:${tam()}px">${paras}${sBase && sBase.id !== s.id ? `<button class="btn" id="lvBase">Ler ${esc(nomeEd(sBase, ed))}</button>` : ""}</article>`;
+  document.body.appendChild(el);
+  const teclas = e => { if (e.key === "Escape") fecharL(); };
+  const fecharL = () => { el.remove(); document.removeEventListener("keydown", teclas); };
+  document.addEventListener("keydown", teclas);
+  el.querySelector("#lvFechar").onclick = fecharL;
+  el.querySelectorAll("[data-lf]").forEach(b => b.onclick = () => { E.leitorFonte = Math.max(14, Math.min(30, tam() + 2 * (+b.dataset.lf))); salvar(); el.querySelector(".leitor-corpo").style.fontSize = tam() + "px"; });
+  const lb = el.querySelector("#lvBase"); if (lb) lb.onclick = () => { fecharL(); abrirLeitor(sBase, ed); };
+}
+document.addEventListener("click", e => { const b = e.target.closest("[data-integral]"); if (!b) return; const s = IDX[b.dataset.integral]; if (s) abrirLeitor(s, b.dataset.ed); });
 function cartaoMagia(s, ed) {
   const dd = dadoMagia(s, ed); const outra = dadoMagia(s, ed === "5e" ? "3.5" : "5e");
   if (!dd) return `<p class="muted">Esta magia não existe no ${ed}.</p>`;
@@ -3787,7 +3996,8 @@ function cartaoMagia(s, ed) {
     <dl><dt>Nível</dt><dd>${esc(nivel)}</dd><dt>Tempo</dt><dd>${esc(dd.t)}</dd><dt>Alcance</dt><dd>${esc(dd.al)}</dd><dt>Componentes</dt><dd>${esc(dd.c)}</dd><dt>Duração</dt><dd>${esc(dd.d)}</dd>
     ${ed === "3.5" ? `<dt>Resistência</dt><dd>${esc(dd.sv || "—")}</dd>${dd.dom ? `<dt>Domínios</dt><dd>${esc(dd.dom)}</dd>` : ""}` : `<dt>Classes</dt><dd>${esc(classes)}</dd>`}</dl>
     <div class="outra-ed">${outra ? `No ${ed === "5e" ? "3.5" : "5e"}${nomeEd(s, ed === "5e" ? "3.5" : "5e") !== nomeEd(s, ed) ? ` (${esc(nomeEd(s, ed === "5e" ? "3.5" : "5e"))})` : ""}: ${esc(outra.r)}` : s.so5e ? "Versão 3.5 ainda não cadastrada no app." : `Não existe no ${ed === "5e" ? "3.5" : "5e"}.`}</div>
-    <p class="muted" style="margin:0;font-size:.8rem">${esc(s.en)} · resumo próprio; confira o texto completo no livro.</p></div>`;
+    <button class="btn integral ${textoDe(s, ed) ? "pri" : ""}" data-integral="${s.id}" data-ed="${ed}">📖 Texto integral${textoDe(s, ed) ? "" : " (carregar livro)"}</button>
+    <p class="muted" style="margin:0;font-size:.8rem">${esc(s.en)} · resumo próprio.</p></div>`;
 }
 function verMagiaGrimorio(p, i) {
   const m = p.magias[i];
@@ -3915,6 +4125,11 @@ function telaMais(p) {
     <p class="muted" style="margin:0">Gera uma cópia do personagem na outra edição e mostra o que mudou e o que precisa de conversa com o mestre. O original fica intacto.</p>
     ${E.pers.length ? `<div class="linha"><select id="convSel" style="flex:1;min-width:180px" aria-label="Personagem a converter">${E.pers.map(x => `<option value="${x.id}" ${p && x.id === p.id ? "selected" : ""}>${esc(x.nome)} (${x.ed})</option>`).join("")}</select>
     <button class="btn pri" id="convOk">Converter</button></div>` : ""}</section>
+  <section class="bloco"><div class="tit">Livros (texto integral das magias)</div>
+    <p class="muted" style="margin:0">Carregue o PDF do seu Livro do Jogador. O app separa o texto de cada magia e guarda só neste aparelho; nada é enviado para fora.</p>
+    ${["5e", "3.5"].map(ed => { const l = LIVROS[ed]; return `<div class="pers"><div><b>Livro do Jogador ${ed === "5e" ? "5E" : "3.5"}</b><br><small class="muted">${l ? `${l.total} magias · ${esc(l.fonte)}` : "não carregado"}</small></div>
+      <div class="linha">${l ? `<button class="btn peq perigo" data-lvdel="${ed}">Remover</button>` : ""}<button class="btn peq ${l ? "" : "pri"}" data-lvadd="${ed}">${l ? "Trocar PDF" : "Carregar PDF"}</button></div></div>`; }).join("")}
+  </section>
   <section class="bloco"><div class="tit">Cópia de segurança</div>
     <p class="muted" style="margin:0">Seus personagens ficam só neste aparelho. Copie o texto e guarde (nota, e-mail, nuvem) para levar a outro celular.</p>
     <div class="linha"><button class="btn" id="bkCopiar">Copiar backup</button><button class="btn" id="bkImportar">Importar backup</button></div>
@@ -3923,6 +4138,8 @@ function telaMais(p) {
     <p class="muted" style="margin:0;font-size:.92rem">${MAGIAS.length} magias com resumos próprios, baseadas nas regras abertas (SRD 5.1 sob CC-BY-4.0 e SRD 3.5 sob OGL). Os nomes seguem as traduções brasileiras mais usadas; confira o texto completo no livro. App não oficial, sem ligação com a Wizards of the Coast.</p></section>`;
 }
 ligar.mais = p => {
+  document.querySelectorAll("[data-lvadd]").forEach(b => b.onclick = () => escolherPdf(b.dataset.lvadd));
+  document.querySelectorAll("[data-lvdel]").forEach(b => b.onclick = () => confirmar(`Remover o livro ${b.dataset.lvdel}?`, "O texto integral das magias sai deste aparelho. O PDF original não é afetado.", "Remover", async () => { await apagarLivro(b.dataset.lvdel); LIVROS[b.dataset.lvdel] = null; render(); }));
   const t = $("#tela");
   $("#novoP").onclick = () => editarPersonagem(null);
   t.querySelectorAll("[data-abrir]").forEach(b => b.onclick = () => { E.ativo = b.dataset.abrir; E.aba = "ficha"; salvar(); render(); });
@@ -4199,6 +4416,7 @@ function trocarPersonagem() {
 // ---------- início ----------
 carregar();
 E.pers.forEach(normalizar);
+["5e", "3.5"].forEach(ed => lerLivro(ed).then(l => { if (l) { LIVROS[ed] = l; if (E.aba === "mais") render(); } }));
 if (location.hash && ["ficha", "mesa", "magias", "compendio", "dados", "mais"].includes(location.hash.slice(1))) E.aba = location.hash.slice(1);
 render();
 window.__grimorio = { E, MAGIAS, converter, espacosDe, derivados };
