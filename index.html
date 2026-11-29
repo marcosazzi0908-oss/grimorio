@@ -262,6 +262,14 @@ a.btn.pri { color: var(--accent-ink); }
 .ic.zerado { opacity: .45; }
 .ic-usar:active { background: var(--gem-soft); }
 .toast-acao { margin-top: 6px; background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 8px; padding: 6px 14px; font-weight: 700; justify-self: center; }
+/* escolhas dentro das habilidades */
+.escs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; align-items: center; }
+.esc-chip { display: inline-flex; align-items: center; gap: 2px; background: var(--gem-soft); color: var(--ink); border: 1px solid var(--gem); border-radius: 99px; padding: 2px 4px 2px 10px; font-size: .85rem; font-weight: 600; }
+.esc-x { background: none; border: 0; color: var(--muted); width: 22px; height: 22px; padding: 0; }
+.esc-add { border: 1.5px dashed var(--gem); background: none; color: var(--gem); border-radius: 99px; padding: 3px 12px; font-size: .85rem; font-weight: 700; min-height: 30px; }
+.esc-add.leve { border-style: solid; border-color: var(--line); color: var(--muted); padding: 3px 10px; }
+.esc-aviso { color: var(--warn); font-size: .82rem; }
+.cond button.on-acc { background: var(--gem); border-color: var(--gem); color: var(--surface); }
 /* mesa */
 .rodada { font: 600 1.5rem/1.1 var(--f-display); }
 .vez-de { font-size: 1.1rem; }
@@ -2731,6 +2739,63 @@ function habilidadesDaClasse(p) {
   return out.sort((a, b) => a.nv - b.nv);
 }
 
+// Escolhas dentro das habilidades de classe (subitens): estilo de luta, subclasse, invocações, metamagia, talentos…
+// Nomes conferidos no Livro do Jogador 5e (Galápagos) e 3.5 (Devir).
+// chave: "Classe:Habilidade" (específica) ou "Habilidade" (qualquer classe). qtd(n) = quantas escolhas no nível n
+// (null = o número vem do nome da habilidade, ex. "Talentos: 3"). sub: a escolha vira a subclasse da ficha.
+// pericia: a escolha vira especialização (proficiência dobrada) na perícia.
+const PER5 = ["Acrobacia", "Arcanismo", "Atletismo", "Atuação", "Enganação", "Furtividade", "História", "Intimidação", "Intuição", "Investigação", "Adestrar Animais", "Medicina", "Natureza", "Percepção", "Persuasão", "Prestidigitação", "Religião", "Sobrevivência"];
+const qtdPor = tabela => n => { let q = 0; tabela.forEach(([l, v]) => { if (n >= l) q = v; }); return q; };
+const TALENTOS_5E = ["Adepto Elemental", "Adepto Marcial", "Alerta", "Ambidestro", "Atacante Bestial", "Atirador Aguçado", "Atirador de Magia", "Atleta", "Ator", "Combatente Montado", "Conjurador de Guerra", "Conjurador de Ritual", "Curandeiro", "Duelista Defensivo", "Especialista em Besta", "Especialista em Briga", "Explorador de Cavernas", "Imobilizador", "Iniciado em Magia", "Investida Poderosa", "Líder Inspirador", "Maestria em Arma de Haste", "Maestria em Armadura Média", "Maestria em Armadura Pesada", "Matador de Conjuradores", "Mente Afiada", "Mestre de Armas", "Mestre de Armas Grandes", "Mestre de Escudo", "Mobilidade", "Observador", "Perito", "Poliglota", "Proteção Leve", "Proteção Moderada", "Proteção Pesada", "Resiliente", "Resistente", "Robusto", "Sentinela", "Sorrateiro", "Sortudo"];
+const TALENTOS_35 = ["Acelerar Magia", "Acrobático", "Agarrar Aprimorado", "Ampliar Magia", "Aptidão Mágica", "Ataque Desarmado Aprimorado", "Ataque Giratório", "Ataque Poderoso", "Atlético", "Atropelar Aprimorado", "Combate Montado", "Combater com Duas Armas", "Corrida", "Criar Item Maravilhoso", "Criar Varinha", "Desarme Aprimorado", "Duro de Matar", "Encontrão Aprimorado", "Escrever Pergaminho", "Especialização em Arma", "Especialização em Combate", "Esquiva", "Estender Magia", "Expulsão Adicional", "Expulsão Aprimorada", "Foco em Arma", "Foco em Magia", "Fortitude Maior", "Iniciativa Aprimorada", "Investida Montada", "Investigador", "Liderança", "Magia em Combate", "Magia Natural", "Magia Penetrante", "Magia Silenciosa", "Maximizar Magia", "Mobilidade", "Negociador", "Persuasivo", "Potencializar Magia", "Prontidão", "Rastrear", "Reflexos de Combate", "Reflexos Rápidos", "Sucesso Decisivo Aprimorado", "Tiro Certeiro", "Tiro Preciso", "Tiro Rápido", "Tolerância", "Trespassar", "Vitalidade", "Vontade de Ferro"];
+const ESCOLHAS = {
+  "5e": {
+    "Guerreiro:Estilo de Luta": { qtd: () => 1, opcoes: ["Arquearia", "Defesa", "Duelismo", "Combate com Armas Grandes", "Proteção", "Combate com Duas Armas"] },
+    "Paladino:Estilo de Luta": { qtd: () => 1, opcoes: ["Defesa", "Duelismo", "Combate com Armas Grandes", "Proteção"] },
+    "Patrulheiro:Estilo de Luta": { qtd: () => 1, opcoes: ["Arquearia", "Defesa", "Duelismo", "Combate com Duas Armas"] },
+    "Caminho Primitivo": { qtd: () => 1, sub: true, opcoes: ["Caminho do Furioso", "Caminho do Guerreiro Totêmico"] },
+    "Colégio de Bardo": { qtd: () => 1, sub: true, opcoes: ["Colégio do Conhecimento", "Colégio da Bravura"] },
+    "Patrono Transcendental": { qtd: () => 1, sub: true, opcoes: ["A Arquifada", "O Corruptor", "O Grande Antigo"] },
+    "Dádiva do Pacto": { qtd: () => 1, opcoes: ["Pacto da Corrente", "Pacto da Lâmina", "Pacto do Tomo"] },
+    "Invocações Místicas": { qtd: qtdPor([[2, 2], [5, 3], [7, 4], [9, 5], [12, 6], [15, 7], [18, 8]]), opcoes: ["Armadura de Sombras", "Correntes de Cárceri", "Encharcar a Mente", "Escultor de Carne", "Explosão Agonizante", "Explosão Repulsiva", "Idioma Bestial", "Influência Enganadora", "Lacaios do Caos", "Lâmina Sedenta", "Lança Mística", "Larápio dos Cinco Destinos", "Livro de Segredos Antigos", "Máscara das Muitas Faces", "Mestre das Infindáveis Formas", "Olhar de Duas Mentes", "Olhos do Guardião das Runas", "Palavra Terrível", "Passo Ascendente", "Salto Transcendental", "Sinal de Mau Agouro", "Sorvedor de Vida", "Sussurros da Sepultura", "Sussurros Sedutores", "Uno com as Sombras", "Vigor Abissal", "Visão da Bruxa", "Visão Diabólica", "Visão Mística", "Visões de Reinos Distantes", "Visões nas Brumas", "Voz do Mestre das Correntes"] },
+    "Domínio Divino": { qtd: () => 1, sub: true, opcoes: ["Domínio do Conhecimento", "Domínio da Enganação", "Domínio da Guerra", "Domínio da Luz", "Domínio da Natureza", "Domínio da Tempestade", "Domínio da Vida"] },
+    "Círculo Druídico": { qtd: () => 1, sub: true, opcoes: ["Círculo da Terra", "Círculo da Lua"] },
+    "Origem de Feitiçaria": { qtd: () => 1, sub: true, opcoes: ["Linhagem Dracônica", "Magia Selvagem"] },
+    "Metamagia": { qtd: qtdPor([[3, 2], [10, 3], [17, 4]]), opcoes: ["Magia Acelerada", "Magia Aumentada", "Magia Cuidadosa", "Magia Distante", "Magia Duplicada", "Magia Estendida", "Magia Potencializada", "Magia Sutil"] },
+    "Arquétipo Marcial": { qtd: () => 1, sub: true, opcoes: ["Campeão", "Mestre de Batalha", "Cavaleiro Arcano"] },
+    "Arquétipo de Ladino": { qtd: () => 1, sub: true, opcoes: ["Ladrão", "Assassino", "Trapaceiro Arcano"] },
+    "Tradição Arcana": { qtd: () => 1, sub: true, opcoes: ["Escola de Abjuração", "Escola de Adivinhação", "Escola de Conjuração", "Escola de Encantamento", "Escola de Evocação", "Escola de Ilusão", "Escola de Necromancia", "Escola de Transmutação"] },
+    "Tradição Monástica": { qtd: () => 1, sub: true, opcoes: ["Caminho da Mão Aberta", "Caminho da Sombra", "Caminho dos Quatro Elementos"] },
+    "Juramento Sagrado": { qtd: () => 1, sub: true, opcoes: ["Juramento de Devoção", "Juramento dos Anciões", "Juramento de Vingança"] },
+    "Arquétipo de Patrulheiro": { qtd: () => 1, sub: true, opcoes: ["Caçador", "Mestre das Bestas"] },
+    "Inimigo Favorito": { qtd: qtdPor([[1, 1], [6, 2], [14, 3]]), opcoes: ["Aberrações", "Bestas", "Celestiais", "Constructos", "Dragões", "Elementais", "Fadas", "Corruptores", "Gigantes", "Monstruosidades", "Limos", "Plantas", "Mortos-vivos", "Dois tipos de humanoide"] },
+    "Explorador Natural": { qtd: qtdPor([[1, 1], [6, 2], [10, 3]]), opcoes: ["Ártico", "Costa", "Deserto", "Floresta", "Montanha", "Pântano", "Planície", "Subterrâneo"] },
+    "Ladino:Especialização": { qtd: qtdPor([[1, 2], [6, 4]]), pericia: true, opcoes: PER5.concat(["Ferramentas de ladrão"]) },
+    "Aptidão": { qtd: qtdPor([[3, 2], [10, 4]]), pericia: true, opcoes: PER5 },
+    "Segredos Mágicos": { qtd: qtdPor([[10, 2], [14, 4], [18, 6]]), opcoes: [], dica: "Escreva o nome de magias de qualquer classe." },
+    "Incremento no Valor de Habilidade": { qtd: null, opcoes: ["+2 em FOR", "+2 em DES", "+2 em CON", "+2 em INT", "+2 em SAB", "+2 em CAR", "+1 em dois atributos"].concat(TALENTOS_5E), dica: "Anote o ajuste de atributo também em “Editar ficha”." }
+  },
+  "3.5": {
+    "Domínios": { qtd: () => 2, sub: true, opcoes: ["Água", "Animal", "Ar", "Bem", "Caos", "Conhecimento", "Cura", "Destruição", "Enganação", "Força", "Fogo", "Guerra", "Magia", "Mal", "Morte", "Ordem", "Planta", "Proteção", "Sol", "Sorte", "Terra", "Viagem"] },
+    "Estilo de Combate": { qtd: () => 1, opcoes: ["Arquearia", "Combater com Duas Armas"] },
+    "Inimigo Predileto": { qtd: n => 1 + Math.floor(n / 5), opcoes: ["Aberrações", "Animais", "Bestas Mágicas", "Constructos", "Dragões", "Elementais", "Fadas", "Gigantes", "Humanoides (escolha o subtipo)", "Humanoides Monstruosos", "Limos", "Extraplanares (escolha o subtipo)", "Plantas", "Mortos-vivos", "Vermes"] },
+    "Habilidade Especial": { qtd: qtdPor([[10, 1], [13, 2], [16, 3], [19, 4]]), opcoes: ["Ataque Incapacitante", "Rolamento Defensivo", "Evasão Aprimorada", "Oportunismo", "Mente Escorregadia", "Talento"] },
+    "Talentos": { qtd: null, opcoes: TALENTOS_35 },
+    "Talentos Adicionais": { qtd: n => 1 + Math.floor(n / 2), opcoes: ["Ataque Poderoso", "Trespassar", "Esquiva", "Mobilidade", "Iniciativa Aprimorada", "Foco em Arma", "Especialização em Arma", "Tiro Certeiro", "Tiro Preciso", "Tiro Rápido", "Combater com Duas Armas", "Reflexos de Combate", "Ataque Giratório", "Sucesso Decisivo Aprimorado", "Agarrar Aprimorado", "Desarme Aprimorado", "Encontrão Aprimorado", "Atropelar Aprimorado", "Combate Montado", "Investida Montada", "Ataque Desarmado Aprimorado", "Especialização em Combate"] },
+    "Talento Adicional": { qtd: n => Math.floor(n / 5), opcoes: ["Acelerar Magia", "Ampliar Magia", "Estender Magia", "Maximizar Magia", "Potencializar Magia", "Magia Silenciosa", "Criar Varinha", "Criar Item Maravilhoso", "Escrever Pergaminho"] }
+  }
+};
+// Definição de escolha de uma habilidade e quantas escolhas cabem no nível
+function escolhaDe(ed, classe, nome, nivel) {
+  const base = String(nome).replace(/\s*×\d+$/, "").replace(/:\s*\d.*$/, "").replace(/\s*\([^)]*\)$/, "").trim();
+  const t = ESCOLHAS[ed] || {};
+  const def = t[classe + ":" + base] || t[base];
+  if (!def) return null;
+  let qtd = def.qtd ? def.qtd(nivel) : null;
+  if (qtd == null) { const m = String(nome).match(/(?:×|:\s*)(\d+)/); qtd = m ? +m[1] + (/humano/i.test(nome) ? 1 : 0) : 1; }
+  return Object.assign({}, def, { total: qtd, base });
+}
+
 // Quicksheet: uma imagem 1080×1920 (9:16) com os status principais do personagem, para consulta rápida.
 // Depende de regras.js (derivados, espacosDe, pactoDe, conjuracaoDe) e recebe do app as funções de magia.
 function desenharQuicksheet(p, ctx2) {
@@ -2988,7 +3053,7 @@ function normalizar(p) {
   p.pv = p.pv || { max: 10, atual: 10, temp: 0 }; p.morte = p.morte || { ok: 0, mal: 0 }; p.condicoes = p.condicoes || [];
   p.ataques = p.ataques || []; p.recursos = p.recursos || []; p.magias = p.magias || []; p.slotsUsados = p.slotsUsados || {};
   p.arcanosUsados = p.arcanosUsados || []; p.dinheiro = p.dinheiro || { po: 0, pp: 0, pc: 0 }; p.pericias = p.pericias || {};
-  p.dvUsados = p.dvUsados || 0; p.itens = p.itens || []; p.habOcultas = p.habOcultas || []; p.textos = p.textos || {}; p.xp = +p.xp || 0; p.inspiracao = !!p.inspiracao;
+  p.dvUsados = p.dvUsados || 0; p.itens = p.itens || []; p.habOcultas = p.habOcultas || []; p.escolhas = p.escolhas || {}; p.textos = p.textos || {}; p.xp = +p.xp || 0; p.inspiracao = !!p.inspiracao;
   if (p.ed === "5e" && p.pericias["Lidar com Animais"] != null) { p.pericias["Adestrar Animais"] = p.pericias["Lidar com Animais"]; delete p.pericias["Lidar com Animais"]; }
   sincronizarRecursos(p); return p;
 }
@@ -3241,20 +3306,69 @@ function htmlHabilidades(p) {
     const r = ri >= 0 ? p.recursos[ri] : null;
     if (r) ligados.add(ri);
     const extra = r ? (r.max ? `<small class="hab-rec">${esc(r.nome)} · volta: ${recTxt(r)}</small>` : `<small class="hab-rec">${esc(r.nome)}</small>`) : "";
-    return `<div class="hab"><div class="hab-txt"><span><b>${esc(h.nome)}</b> <span class="tag num">${h.nv}º</span></span><small class="muted">${esc(h.desc)}</small>${extra}</div>
+    return `<div class="hab"><div class="hab-txt"><span><b>${esc(h.nome)}</b> <span class="tag num">${h.nv}º</span></span><small class="muted">${esc(h.desc)}</small>${extra}${htmlEscolhas(p, h.chave, h.nome, p.classe)}</div>
       <div class="linha">${r && r.max ? ctlRecurso(r, ri) : ""}<button class="x" data-ochab="${esc(h.chave)}" aria-label="Esconder ${esc(h.nome)}">×</button></div></div>`;
   }).join("");
   const outras = p.recursos.map((r, i) => {
     if (ligados.has(i)) return "";
     const tag = r.auto ? `<span class="tag cls">${esc(p.classe)}</span>` : `<span class="tag">manual</span>`;
     const sub = [r.desc || r.info, r.max ? "volta: " + recTxt(r) : ""].filter(Boolean).join(" · ");
-    return `<div class="hab"><div class="hab-txt"><button class="hab-nome" data-edhab="${i}"><b>${esc(r.nome)}</b> ${tag}</button>${sub ? `<small class="muted">${esc(sub)}</small>` : ""}</div>
+    const clsM = String(r.nome).match(/\(([^)]+)\)$/);
+    return `<div class="hab"><div class="hab-txt"><button class="hab-nome" data-edhab="${i}"><b>${esc(r.nome)}</b> ${tag}</button>${sub ? `<small class="muted">${esc(sub)}</small>` : ""}${r.auto ? "" : htmlEscolhas(p, "n:" + r.nome, r.nome, clsM ? clsM[1] : p.classe)}</div>
       <div class="linha">${r.max ? ctlRecurso(r, i) : ""}<button class="x" data-delrec="${i}" aria-label="Remover ${esc(r.nome)}">×</button></div></div>`;
   }).join("");
   const ocultas = p.habOcultas.length || (p.recursosOcultos || []).length ? `<button class="btn peq" id="habRestaura">Mostrar de novo as habilidades escondidas</button>` : "";
   return `<div class="lista">${auto + outras || `<p class="muted" style="margin:0">Nenhuma habilidade. Use “+ Habilidade”.</p>`}</div>${ocultas}`;
 }
+// Subitens escolhidos dentro de uma habilidade (estilo de luta, invocações, metamagia, subclasse, talentos…)
+const ESC_TELA = {};
+function htmlEscolhas(p, chave, nome, classe) {
+  const def = escolhaDe(p.ed, classe, nome, p.nivel); if (!def) return "";
+  p.escolhas = p.escolhas || {};
+  if (!p.escolhas[chave] && def.sub && p.subclasse) { // aproveita a subclasse já escrita na ficha
+    const achou = def.opcoes.filter(o => semAcento(p.subclasse).includes(semAcento(o)));
+    if (achou.length) p.escolhas[chave] = achou.slice(0, def.total);
+  }
+  ESC_TELA[chave] = { def, nome };
+  const sel = p.escolhas[chave] || [];
+  const chips = sel.map((s, k) => `<span class="esc-chip">${esc(s)}<button class="esc-x" data-escdel="${esc(chave)}" data-k="${k}" aria-label="Tirar ${esc(s)}">×</button></span>`).join("");
+  const falta = def.total - sel.length;
+  const btn = falta > 0 ? `<button class="esc-add" data-escadd="${esc(chave)}">+ Escolher <span class="num">${sel.length}/${def.total}</span></button>`
+    : falta < 0 ? `<span class="esc-aviso">${sel.length}/${def.total}: escolhas a mais</span>` : `<button class="esc-add leve" data-escadd="${esc(chave)}" aria-label="Trocar escolhas">✎</button>`;
+  return `<div class="escs">${chips}${btn}</div>`;
+}
+function marcarEscolha(p, chave, opcao, ligar) {
+  const { def } = ESC_TELA[chave] || {}; if (!def) return;
+  const sel = p.escolhas[chave] = p.escolhas[chave] || [];
+  const k = sel.indexOf(opcao);
+  if (ligar && k < 0) sel.push(opcao); else if (!ligar && k >= 0) sel.splice(k, 1); else return;
+  if (def.pericia && PER5.includes(opcao)) p.pericias[opcao] = ligar ? 2 : Math.min(p.pericias[opcao] | 0, 1);
+  if (def.sub) p.subclasse = sel.length ? (p.ed === "3.5" && sel.length > 1 ? "Domínios: " + sel.join(" e ") : sel.join(" / ")) : p.subclasse;
+}
+function escolherSubitens(p, chave) {
+  const { def, nome } = ESC_TELA[chave] || {}; if (!def) return;
+  const desenhar = () => {
+    const sel = p.escolhas[chave] || [];
+    const extras = sel.filter(s => !def.opcoes.includes(s));
+    return `<h3>${esc(def.base || nome)}</h3>
+      <p class="muted" style="margin:0">Escolha <b class="num">${def.total}</b> no ${p.nivel}º nível · marcadas <b class="num">${sel.length}</b>${def.pericia ? ". A perícia escolhida fica com proficiência dobrada." : ""}${def.sub ? ". A escolha também vira a subclasse da ficha." : ""}</p>
+      ${def.dica ? `<p class="muted" style="margin:0;font-size:.88rem">${esc(def.dica)}</p>` : ""}
+      <div class="cond">${def.opcoes.concat(extras).map(o => `<button class="${sel.includes(o) ? "on-acc" : ""}" data-op="${esc(o)}" aria-pressed="${sel.includes(o)}">${esc(o)}</button>`).join("")}</div>
+      <div class="linha"><input type="text" id="escOutra" placeholder="Outra (de suplemento, homebrew…)" style="flex:1;min-width:160px"><button class="btn" id="escAddOutra">Adicionar</button></div>
+      <button class="btn pri" id="escPronto">Pronto</button>`;
+  };
+  const montar = f => {
+    f.querySelectorAll("[data-op]").forEach(b => b.onclick = () => { const o = b.dataset.op; marcarEscolha(p, chave, o, !(p.escolhas[chave] || []).includes(o)); salvar(); f.innerHTML = '<div class="alca"></div>' + desenhar(); montar(f); });
+    const add = () => { const v = $("#escOutra", f).value.trim(); if (!v) return; marcarEscolha(p, chave, v, true); salvar(); f.innerHTML = '<div class="alca"></div>' + desenhar(); montar(f); };
+    $("#escAddOutra", f).onclick = add; $("#escOutra", f).onkeydown = e => { if (e.key === "Enter") add(); };
+    $("#escPronto", f).onclick = () => { fechar(); render(); };
+  };
+  folha(desenhar(), montar);
+  const v = $("#veu"); if (v) v.addEventListener("click", e => { if (e.target === v) render(); });
+}
 function ligarHabilidades(p, t) {
+  t.querySelectorAll("[data-escadd]").forEach(b => b.onclick = () => escolherSubitens(p, b.dataset.escadd));
+  t.querySelectorAll("[data-escdel]").forEach(b => b.onclick = () => { const ch = b.dataset.escdel, s = (p.escolhas[ch] || [])[+b.dataset.k]; if (s != null) marcarEscolha(p, ch, s, false); salvar(); render(); });
   t.querySelectorAll("[data-ochab]").forEach(b => b.onclick = () => { p.habOcultas.push(b.dataset.ochab); salvar(); render(); aviso("Habilidade escondida. Dá para mostrar de novo no fim da lista."); });
   const hr = t.querySelector("#habRestaura"); if (hr) hr.onclick = () => { p.habOcultas = []; p.recursosOcultos = []; salvar(); render(); };
   t.querySelectorAll("[data-edhab]").forEach(b => b.onclick = () => editarHabilidade(p, +b.dataset.edhab));
